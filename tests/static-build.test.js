@@ -7,6 +7,26 @@ import { preview } from 'vite';
 import { companyInfo } from '../src/data/companyData.js';
 import { pages } from '../src/data/pages.js';
 
+test('Vercel uses the full build and maps each non-homepage URL to its prerendered HTML', async () => {
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  const output = Object.values(pages).map(({ path }) => ({
+    source: path,
+    destination: path === '/' ? '/index.html' : path + '.html',
+  }));
+
+  assert.equal(config.framework, 'vite');
+  assert.equal(config.buildCommand, 'npm run build');
+  assert.equal(config.outputDirectory, 'dist');
+  assert.equal(config.cleanUrls, false);
+  assert.equal(config.trailingSlash, false);
+  assert.deepEqual(config.rewrites, output.slice(1));
+  for (const { source, destination } of output) {
+    const html = await readFile(config.outputDirectory + destination, 'utf8');
+    assert.ok(html.includes('data-prerendered="true"'), source);
+    assert.ok(html.includes(`<link rel="canonical" href="${companyInfo.website}${source}">`), source);
+  }
+});
+
 test('serves eight prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {

@@ -11,7 +11,7 @@ npm test
 npm audit
 ```
 
-For a Vercel preview, use the repository root, the Vite preset, `npm run build`, and the `dist` output directory. The checked-in `vercel.json` enables clean URLs. The build generates the sitemap, metadata and prerendered HTML. Confirm the homepage, Contact, About, catalog, all four catalog categories, and an unknown URL. Verify the canonical host and Search Console verification. Leave the production alias on the currently approved deployment until the owner approves promotion.
+For a Vercel preview, use the repository root, the Vite preset, `npm run build`, and the `dist` output directory. The checked-in `vercel.json` specifies the build command and maps each non-homepage URL to its own generated HTML file. A plain `vite build` skips prerendering and emits only `index.html`. There is no catch-all rewrite. Vercel serves `dist/404.html` for missing paths with HTTP 404. The full build also generates the sitemap and page metadata. Confirm the homepage, Contact, About, catalog, all four catalog categories, and an unknown URL. Verify the canonical host and Search Console verification. Leave the production alias on the currently approved deployment until the owner approves promotion.
 
 ## Customer inquiries
 
