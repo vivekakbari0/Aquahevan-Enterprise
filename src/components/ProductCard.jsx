@@ -45,7 +45,7 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
           <button
             type="button"
             className="btn-quickview"
-            onClick={() => onQuickView(product)}
+            onClick={(event) => onQuickView(product, event.currentTarget)}
             aria-label={`Quick view: ${product.name}`}
           >
             <Eye size={16} />

@@ -467,3 +467,43 @@
     padding: 1.25rem 0.9rem !important;
   }
 }
+
+
+/* Keep the native quick-view dialog within the existing modal gutters. */
+.product-dialog {
+  margin: auto;
+  width: calc(100% - 3rem);
+  color: inherit;
+}
+
+.product-dialog:not([open]) {
+  display: none;
+}
+
+.product-dialog::backdrop {
+  background: rgba(5, 7, 10, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 768px) {
+  .product-dialog {
+    width: calc(100% - 1.5rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .navbar-container .brand-logo {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .navbar-container .brand-name,
+  .footer-grid .brand-name {
+    white-space: normal;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+}

@@ -34,5 +34,13 @@ Thumbs.db
 .gemini/
 
 # Private inquiry records
-/data/inquiries.json
+/data/
+/exports/
+/backups/
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.jsonl
+*.ndjson
 /.env.*

@@ -12,7 +12,7 @@ const ProductModal = lazy(() => import('./components/ProductModal'));
 const InquiryModal = lazy(() => import('./components/InquiryModal'));
 
 export default function App({ page }) {
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [quickView, setQuickView] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
@@ -20,7 +20,10 @@ export default function App({ page }) {
     setInquiryData(data);
   };
 
-  const productActions = { onQuickView: setSelectedProduct, onInquire: openInquiry };
+  const productActions = {
+    onQuickView: (product, opener) => setQuickView({ product, opener }),
+    onInquire: openInquiry,
+  };
 
   return (
     <div className="app-root">
@@ -50,12 +53,13 @@ export default function App({ page }) {
       <WhatsAppFloating />
 
       <Suspense fallback={null}>
-        {selectedProduct && (
+        {quickView && (
           <ProductModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
+            product={quickView.product}
+            opener={quickView.opener}
+            onClose={() => setQuickView(null)}
             onInquire={(data) => {
-              setSelectedProduct(null);
+              setQuickView(null);
               openInquiry(data);
             }}
           />

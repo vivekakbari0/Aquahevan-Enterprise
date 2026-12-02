@@ -343,7 +343,7 @@
   backdrop-filter: blur(8px);
   transition: all var(--transition-fast);
   text-align: center;
-  overflow: hidden;
+  container-type: inline-size;
 }
 
 .hero-stat-motion:hover {
@@ -355,14 +355,12 @@
 
 .hero-stat-value {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-size: clamp(1rem, min(2vw, 11cqi), 1.7rem);
   font-weight: 700;
   color: var(--accent-champagne-light);
   line-height: 1.1;
   margin-bottom: 0.35rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .hero-stat-label {
