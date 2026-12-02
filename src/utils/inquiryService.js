@@ -1,10 +1,11 @@
-import { companyInfo, whatsappLink } from '../data/companyData.js';
+import { whatsappLink } from '../data/companyData.js';
 
 const errors = {
   name: 'Enter your name before sending the inquiry.',
   phone: 'Enter a valid mobile number. For an Indian mobile, use 10 digits or add +91.',
   invalid: 'Check the details you entered and try again.',
-  activation: 'Email inquiries are temporarily unavailable. You can send your details on WhatsApp.',
+  configuration: 'Email inquiries are temporarily unavailable. You can send your details on WhatsApp.',
+  busy: 'An inquiry is already sending. Please wait for it to finish.',
   verification: 'The email service could not verify this request. You can send your details on WhatsApp.',
   rateLimit: 'The email service is receiving too many requests. Please wait a moment or use WhatsApp.',
   rejected: 'The email service did not accept your inquiry. You can send your details on WhatsApp.',
@@ -39,43 +40,46 @@ export function inquiryWhatsAppUrl(formData) {
   return whatsappLink(['Hello Aquahevan Enterprise, I have an inquiry from your website.', ...details].join('\n'));
 }
 
-export async function submitInquiry(formData, honeypot = '') {
+let submissionPending = false;
+
+export async function submitInquiry(formData, botcheck = false, accessKey = import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY) {
   const name = formData.name?.trim();
-  if (honeypot) return failure('invalid');
+  if (botcheck) return failure('invalid');
   if (!name) return failure('name');
 
   const phone = normalizePhone(formData.phone);
   if (!phone) return failure('phone');
 
-  // Match the provider's form-encoded AJAX example. This content type does not
-  // require a browser preflight. The inline form uses the honeypot for spam checks.
-  const body = new URLSearchParams({
-    _subject: 'New Factory Inquiry - Aquahevan Website',
-    _template: 'table',
-    _captcha: 'false',
-    _honey: '',
+  const key = accessKey?.trim();
+  if (!key) return failure('configuration');
+  if (submissionPending) return failure('busy');
+
+  const body = {
+    access_key: key,
+    subject: 'New Factory Inquiry - Aquahevan Website',
+    from_name: 'Aquahevan Enterprise Website',
     name,
     phone,
-  });
+  };
   for (const field of ['email', 'city', 'brand', 'product', 'inquiryType', 'message']) {
     const value = formData[field]?.trim();
-    if (value) body.set(field, value);
+    if (value) body[field] = value;
   }
 
+  submissionPending = true;
   try {
-    const response = await fetch(`https://formsubmit.co/ajax/${companyInfo.email}`, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { Accept: 'application/json' },
-      body,
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
       credentials: 'omit',
       redirect: 'manual',
       signal: AbortSignal.timeout(15000),
     });
 
     if (response.status === 429) return failure('rateLimit');
-    if (response.status >= 500) return failure('unavailable');
-    if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
-      return failure('verification');
+    if (response.status >= 500 || response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
+      return failure('unavailable');
     }
 
     const text = await response.text();
@@ -83,25 +87,22 @@ export async function submitInquiry(formData, honeypot = '') {
     try {
       data = JSON.parse(text);
     } catch {
-      if (response.status === 403) return failure('verification');
-      return failure('unavailable');
+      return failure(response.status === 403 ? 'verification' : 'unavailable');
     }
-    const providerMessage = [data?.message, data?.error?.message, data?.error?.code, data?.error]
+    const providerMessage = [data?.message, data?.body?.message, data?.error?.message, data?.error]
       .filter((value) => typeof value === 'string').join(' ');
 
-    if (/activation[ _-]?(?:email|pending|required)|not[ _-]activated|activate (?:your |the )?form|confirm your email|check your email to confirm/i.test(providerMessage)) {
-      return failure('activation');
+    if (/access[ _-]?key|form id|domain (?:is )?not allowed/i.test(providerMessage) || response.status === 401) {
+      return failure('configuration');
     }
-    if (/captcha|verification[ _-]required|security check/i.test(providerMessage) || response.status === 403) {
+    if (/captcha|spam|botcheck|verification[ _-]required/i.test(providerMessage) || response.status === 403) {
       return failure('verification');
     }
-    if (/too many requests|rate[ _-]limit/i.test(providerMessage)) return failure('rateLimit');
 
-    if (response.ok && (data?.success === true || data?.success === 'true')) {
-      return { success: true };
-    }
-    return failure('rejected');
+    return response.status === 200 && data?.success === true ? { success: true } : failure('rejected');
   } catch (error) {
     return failure(error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'timeout' : 'network');
+  } finally {
+    submissionPending = false;
   }
 }

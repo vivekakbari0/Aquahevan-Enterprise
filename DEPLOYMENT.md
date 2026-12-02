@@ -15,9 +15,13 @@ For a Vercel preview, use the repository root, the Vite preset, `npm run build`,
 
 ## Customer inquiries
 
-The static site posts Contact and product inquiry forms to FormSubmit's AJAX endpoint for `aquahevanenterprise@gmail.com`. No backend service, API rewrite, credential, or database is needed. The site offers direct email, phone and WhatsApp as alternatives. Form submissions are handled by FormSubmit and delivered to the business inbox.
+The Contact and product inquiry forms send JSON to Web3Forms from the browser. The access key determines the receiving address. No additional backend, database or API rewrite is required. Call, email and WhatsApp links remain available.
 
-Before production approval, confirm the recipient is activated with FormSubmit. If the owner has not confirmed the recipient, FormSubmit may send an activation email after the first authorized test submission. The owner should open that message and confirm the recipient, then verify delivery with a follow-up test if needed. Check the inbox and spam folder. Treat an accepted response from FormSubmit as acceptance by the provider. Use inbox receipt to verify delivery.
+1. In [Web3Forms](https://app.web3forms.com/), create a form for `aquahevanenterprise@gmail.com`. Verify that email address when prompted and copy the form's access key.
+2. In the Vercel project, open **Settings → Environment Variables**. Add `VITE_WEB3FORMS_ACCESS_KEY` with the issued value and scope it to **Preview**. Rebuild the latest PR #1 preview so Vite can include the setting. For local development, the variable can go in ignored `.env.local`.
+3. With owner approval, send one test through the protected preview and verify the actual message reaches the business inbox. When production is separately approved, configure the production environment variable before the production build.
+
+Web3Forms documents its access key as a public client identifier. Keep the value out of source control. If the preview has no key, the forms preserve the entered details and offer WhatsApp. Use the [official API reference](https://docs.web3forms.com/getting-started/api-reference) and [troubleshooting guide](https://docs.web3forms.com/getting-started/troubleshooting) for provider response or delivery issues.
 
 Keep Vercel Deployment Protection on for preview URLs. Verify all eight direct routes on the authenticated preview and confirm old inquiry administration URLs return 404. Remove any stale API rewrites or admin environment settings in the Vercel project if they were configured previously. No admin infrastructure is used by this release.
 

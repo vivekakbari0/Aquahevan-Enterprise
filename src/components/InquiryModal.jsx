@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import CustomSelect from './CustomSelect';
-import { inquiryWhatsAppUrl, submitInquiry } from '../utils/inquiryService';
+import { inquiryWhatsAppUrl } from '../utils/inquiryService';
+import { useInquiryForm } from '../utils/useInquiryForm';
 
 export default function InquiryModal({ initialData, onClose }) {
   const [formData, setFormData] = useState({
@@ -14,9 +15,7 @@ export default function InquiryModal({ initialData, onClose }) {
     message: ''
   });
 
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+  const { loading, submitted, error, handleSubmit } = useInquiryForm(formData);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -39,21 +38,6 @@ export default function InquiryModal({ initialData, onClose }) {
   };
 
   const whatsappUrl = inquiryWhatsAppUrl(formData);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const honeypot = event.currentTarget.elements.namedItem('_honey').value;
-    setLoading(true);
-    setError('');
-
-    try {
-      const result = await submitInquiry(formData, honeypot);
-      if (result.success) setSubmitted(true);
-      else setError(result.message);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -118,7 +102,7 @@ export default function InquiryModal({ initialData, onClose }) {
             )}
 
             <form method="post" onSubmit={handleSubmit}>
-              <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
               <div className="form-grid-2">
                 <div>
                   <label htmlFor="inquiry-name" className="form-label">Full Name *</label>

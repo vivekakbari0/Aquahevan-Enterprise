@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/companyData';
 import CustomSelect from '../components/CustomSelect';
-import { inquiryWhatsAppUrl, submitInquiry } from '../utils/inquiryService';
+import { inquiryWhatsAppUrl } from '../utils/inquiryService';
+import { useInquiryForm } from '../utils/useInquiryForm';
 
 const InstagramIcon = ({ size = 18, ...props }) => (
   <svg
@@ -42,30 +43,13 @@ export default function Contact() {
     message: ''
   });
 
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+  const { loading, submitted, error, handleSubmit, resetSubmission } = useInquiryForm(formData);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const whatsappUrl = inquiryWhatsAppUrl(formData);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const honeypot = event.currentTarget.elements.namedItem('_honey').value;
-    setLoading(true);
-    setError('');
-
-    try {
-      const result = await submitInquiry(formData, honeypot);
-      if (result.success) setSubmitted(true);
-      else setError(result.message);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="page-wrapper">
@@ -225,7 +209,7 @@ export default function Contact() {
                       type="button"
                       className="btn-secondary"
                       onClick={() => {
-                        setSubmitted(false);
+                        resetSubmission();
                         setFormData({
                           name: '',
                           phone: '',
@@ -265,7 +249,7 @@ export default function Contact() {
                   )}
 
                   <form method="post" onSubmit={handleSubmit}>
-                    <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
+                    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                     <div className="form-grid-2">
                       <div>
                         <label htmlFor="contact-name" className="form-label">Full Name *</label>

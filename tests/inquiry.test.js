@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { inquiryWhatsAppUrl, submitInquiry } from '../src/utils/inquiryService.js';
 
+// This sentinel is only used with intercepted fetch calls. It is not a Web3Forms key.
+const mockToken = 'test-only-intercepted-value';
 const inquiry = {
   name: '  Synthetic QA  ',
   phone: '+91 8511657132',
@@ -13,57 +15,50 @@ const inquiry = {
   message: 'Synthetic submission intercepted by test.',
 };
 
-test('sends one form-encoded AJAX request per attempt and normalizes Indian mobile numbers', async (t) => {
-  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: 'true' }));
+test('sends the Web3Forms JSON contract and normalizes both Indian mobile formats', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true }));
   for (const phone of ['+918511657132', '8511657132', '+91 85116-57132', '08511657132']) {
-    assert.deepEqual(await submitInquiry({ ...inquiry, phone }), { success: true });
+    assert.deepEqual(await submitInquiry({ ...inquiry, phone }, false, mockToken), { success: true });
   }
   assert.equal(fetch.mock.calls.length, 4);
   for (const { arguments: [url, options] } of fetch.mock.calls) {
-    assert.equal(url, 'https://formsubmit.co/ajax/aquahevanenterprise@gmail.com');
+    assert.equal(url, 'https://api.web3forms.com/submit');
     assert.equal(options.method, 'POST');
     assert.equal(options.credentials, 'omit');
     assert.equal(options.redirect, 'manual');
-    assert.deepEqual(options.headers, { Accept: 'application/json' });
-    assert.ok(options.body instanceof URLSearchParams);
-    assert.deepEqual(Object.fromEntries(options.body), {
+    assert.deepEqual(options.headers, { Accept: 'application/json', 'Content-Type': 'application/json' });
+    assert.deepEqual(JSON.parse(options.body), {
       ...inquiry,
       name: 'Synthetic QA',
       phone: '+918511657132',
-      _subject: 'New Factory Inquiry - Aquahevan Website',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
+      access_key: mockToken,
+      subject: 'New Factory Inquiry - Aquahevan Website',
+      from_name: 'Aquahevan Enterprise Website',
     });
   }
 });
 
-test('also accepts an international number with an explicit country code', async (t) => {
+test('supports international numbers and omits blank optional fields', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true }));
-  assert.deepEqual(await submitInquiry({ ...inquiry, phone: '+1 (202) 555-0147' }), { success: true });
-  assert.equal(fetch.mock.calls[0].arguments[1].body.get('phone'), '+12025550147');
-});
-
-test('omits blank optional fields from the provider request', async (t) => {
-  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true }));
-  const result = await submitInquiry({ name: inquiry.name, phone: inquiry.phone, email: ' ', city: '' });
+  const result = await submitInquiry({ name: inquiry.name, phone: '+1 (202) 555-0147', email: ' ', city: '' }, false, mockToken);
   assert.deepEqual(result, { success: true });
-  const body = fetch.mock.calls[0].arguments[1].body;
-  assert.equal(body.has('email'), false);
-  assert.equal(body.has('city'), false);
+  const body = JSON.parse(fetch.mock.calls[0].arguments[1].body);
+  assert.equal(body.phone, '+12025550147');
+  assert.equal(Object.hasOwn(body, 'email'), false);
+  assert.equal(Object.hasOwn(body, 'city'), false);
 });
 
-test('rejects invalid details and honeypot input before any request', async (t) => {
+test('rejects invalid details, a checked honeypot, and missing configuration without a request', async (t) => {
   const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected request'); });
-  for (const [data, honeypot, code] of [
-    [{ ...inquiry, name: ' ' }, '', 'name'],
-    [{ ...inquiry, phone: 'letters' }, '', 'phone'],
-    [{ ...inquiry, phone: '+91851165713' }, '', 'phone'],
-    [{ ...inquiry, phone: '123' }, '', 'phone'],
-    [{ ...inquiry, phone: '1111111111' }, '', 'phone'],
-    [inquiry, 'filled', 'invalid'],
+  for (const [data, botcheck, token, code] of [
+    [{ ...inquiry, name: ' ' }, false, mockToken, 'name'],
+    [{ ...inquiry, phone: 'letters' }, false, mockToken, 'phone'],
+    [{ ...inquiry, phone: '+91851165713' }, false, mockToken, 'phone'],
+    [{ ...inquiry, phone: '1111111111' }, false, mockToken, 'phone'],
+    [inquiry, true, mockToken, 'invalid'],
+    [inquiry, false, '', 'configuration'],
   ]) {
-    const result = await submitInquiry(data, honeypot);
+    const result = await submitInquiry(data, botcheck, token);
     assert.equal(result.success, false);
     assert.equal(result.code, code);
     assert.ok(result.message);
@@ -71,19 +66,33 @@ test('rejects invalid details and honeypot input before any request', async (t) 
   assert.equal(fetch.mock.calls.length, 0);
 });
 
-test('distinguishes provider, verification, activation, HTTP, and network failures', async (t) => {
+test('prevents overlapping requests and unlocks after failure', async (t) => {
+  let respond;
+  const fetch = t.mock.method(globalThis, 'fetch', () => new Promise((resolve) => { respond = resolve; }));
+  const first = submitInquiry(inquiry, false, mockToken);
+  const duplicate = await submitInquiry(inquiry, false, mockToken);
+  assert.equal(duplicate.code, 'busy');
+  assert.equal(fetch.mock.calls.length, 1);
+  respond(Response.json({ success: false }, { status: 400 }));
+  assert.equal((await first).code, 'rejected');
+
+  const retry = submitInquiry(inquiry, false, mockToken);
+  assert.equal(fetch.mock.calls.length, 2);
+  respond(Response.json({ success: true }));
+  assert.deepEqual(await retry, { success: true });
+});
+
+test('requires a positive API response and distinguishes provider and network errors', async (t) => {
   const cases = [
     ['rejected', () => Response.json({ success: false })],
-    ['rejected', () => Response.json({ success: 'false' })],
-    ['rejected', () => Response.json({ success: true }, { status: 422 })],
-    ['activation', () => Response.json({ success: true, message: 'Check your activation email' })],
-    ['activation', () => Response.json({ success: false, message: 'Please activate the form' }, { status: 403 })],
-    ['verification', () => Response.json({ success: false, error: { code: 'captcha_required' } })],
-    ['verification', () => Response.redirect('https://formsubmit.co/')],
+    ['rejected', () => Response.json({ success: 'true' })],
+    ['rejected', () => Response.json({ success: true }, { status: 400 })],
+    ['configuration', () => Response.json({ success: false, body: { message: 'Invalid access key' } }, { status: 400 })],
+    ['verification', () => Response.json({ success: false, message: 'Spam detected' })],
     ['verification', () => new Response('<html>Denied</html>', { status: 403 })],
-    ['rateLimit', () => Response.json({ success: false, message: 'Too many requests' })],
     ['rateLimit', () => new Response(null, { status: 429 })],
     ['unavailable', () => Response.json({ success: true }, { status: 503 })],
+    ['unavailable', () => Response.redirect('https://web3forms.com/')],
     ['unavailable', () => new Response('<html>Unavailable</html>')],
     ['timeout', () => { throw new DOMException('Timed out', 'TimeoutError'); }],
     ['network', () => { throw new TypeError('Failed to fetch'); }],
@@ -92,7 +101,7 @@ test('distinguishes provider, verification, activation, HTTP, and network failur
   const fetch = t.mock.method(globalThis, 'fetch', async () => response());
   for (const [code, outcome] of cases) {
     response = outcome;
-    const result = await submitInquiry(inquiry);
+    const result = await submitInquiry(inquiry, false, mockToken);
     assert.equal(result.success, false, code);
     assert.equal(result.code, code);
     assert.ok(result.message);

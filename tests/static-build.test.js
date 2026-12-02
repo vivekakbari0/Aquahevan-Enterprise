@@ -86,6 +86,6 @@ test('excludes records, secrets and retired backend code from the static artifac
     assert.doesNotMatch(file, /(?:^|[\/\\])(?:\.env(?:\.|$)|inquiries\.json$|AdminInquiries-|server(?:[\/\\]|$))/);
     if (!/\.(?:js|html)$/.test(file)) continue;
     const contents = await readFile(resolve('dist', file), 'utf8');
-    assert.doesNotMatch(contents, /\/api\/(?:admin|inquiries|export-inquiries|test-error|health)|aquahevan_inquiries|AQUAHEVAN_ADMIN_PASSWORD|XiQeHSAWTaRwbY5EA/);
+    assert.doesNotMatch(contents, /\/api\/(?:admin|inquiries|export-inquiries|test-error|health)|aquahevan_inquiries|AQUAHEVAN_ADMIN_PASSWORD|XiQeHSAWTaRwbY5EA|formsubmit\.co|test-only-intercepted-value/);
   }
 });
