@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { productsData } from '../data/productsData';
+import { whatsappLink } from '../data/companyData';
+import { categoryPages, pages } from '../data/pages';
 import ProductCard from '../components/ProductCard';
 
-export default function Products({ onQuickView, onInquire }) {
+export default function Products({ page, onQuickView, onInquire }) {
   const [selectedBrand, setSelectedBrand] = useState('ALL');
-  const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [selectedCategory, setSelectedCategory] = useState(page.category || 'ALL');
 
   // Filter logic
   const filteredProducts = productsData.filter((product) => {
@@ -45,19 +47,23 @@ export default function Products({ onQuickView, onInquire }) {
         <div className="container">
           <span className="badge-gold">Architectural Specification Showcase</span>
           <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', marginTop: '0.85rem', marginBottom: '1rem' }}>
-            The <span className="text-gold-gradient">Masterpiece</span> & <span style={{ color: '#72b3d8' }}>Aquahevan</span> Catalog
+            {page.heading ? (
+              <span className="text-gold-gradient">{page.heading}</span>
+            ) : (
+              <>The <span className="text-gold-gradient">Masterpiece</span> &amp; <span style={{ color: '#72b3d8' }}>Aquahevan</span> Catalog</>
+            )}
           </h1>
           <div className="gold-divider gold-divider-center"></div>
           <p style={{ maxWidth: '720px', margin: '0 auto 2rem auto', color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.7 }}>
-            Explore our curated factory-direct collection of solid brass door handles, precision locks, luxury overhead showers, and architectural faucets. Inquire directly with our Jamnagar factory desk for technical brochures and dealer distribution.
+            {page.description}
           </p>
 
           <div style={{ display: 'inline-flex', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--accent-border)', padding: '0.5rem 1.25rem', borderRadius: 'var(--radius-full)', fontSize: '0.82rem', color: 'var(--accent-champagne-light)', flexWrap: 'wrap', justifyContent: 'center' }}>
             <span>🔒 Direct Factory Showcase</span>
             <span>•</span>
-            <span>Technical OEM Inquiries</span>
+            <span>Wholesale Inquiries</span>
             <span>•</span>
-            <span>100% Quality Assurance</span>
+            <span>Retail Inquiries</span>
           </div>
         </div>
       </section>
@@ -69,6 +75,7 @@ export default function Products({ onQuickView, onInquire }) {
           <div className="brand-toggle-bar">
             <button
               type="button"
+              aria-pressed={selectedBrand === 'ALL'}
               className={`brand-toggle-btn ${selectedBrand === 'ALL' ? 'active' : ''}`}
               onClick={() => {
                 setSelectedBrand('ALL');
@@ -79,6 +86,7 @@ export default function Products({ onQuickView, onInquire }) {
             </button>
             <button
               type="button"
+              aria-pressed={selectedBrand === 'masterpiece'}
               className={`brand-toggle-btn ${selectedBrand === 'masterpiece' ? 'active' : ''}`}
               onClick={() => {
                 setSelectedBrand('masterpiece');
@@ -89,6 +97,7 @@ export default function Products({ onQuickView, onInquire }) {
             </button>
             <button
               type="button"
+              aria-pressed={selectedBrand === 'aquahevan'}
               className={`brand-toggle-btn ${selectedBrand === 'aquahevan' ? 'active' : ''}`}
               onClick={() => {
                 setSelectedBrand('aquahevan');
@@ -101,24 +110,39 @@ export default function Products({ onQuickView, onInquire }) {
 
           {/* Subcategory Filter Chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
-            {getSubcategories().map((cat, idx) => (
-              <button
-                type="button"
-                key={idx}
-                className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
-              >
-                {cat === 'ALL' ? 'All Categories' : cat}
-              </button>
-            ))}
+            {getSubcategories().map((category) => {
+              const categoryPage = category === 'ALL'
+                ? pages.products
+                : categoryPages.find((entry) => entry.category === category);
+              const isSelected = selectedCategory === category;
+              const label = category === 'ALL' ? 'All Categories' : categoryPage?.heading || category;
+              const className = `filter-chip ${isSelected ? 'active' : ''}`;
+
+              if (categoryPage && selectedBrand === 'ALL') {
+                return (
+                  <a key={category} className={className} href={categoryPage.path}
+                    aria-current={page === categoryPage && isSelected ? 'page' : undefined}>
+                    {label}
+                  </a>
+                );
+              }
+
+              return (
+                <button key={category} type="button" className={className}
+                  aria-pressed={isSelected} onClick={() => setSelectedCategory(category)}>
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
+        <h2 className="visually-hidden">Catalog results</h2>
         {/* Product Cards Grid */}
         {filteredProducts.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-dark)' }}>
             <p style={{ fontSize: '1.1rem', color: '#94a3b8' }}>
-              No products found for the selected category.
+              No products are listed for this selection. <a href={pages.contact.path}>Ask us about availability.</a>
             </p>
             <button
               type="button"
@@ -134,10 +158,11 @@ export default function Products({ onQuickView, onInquire }) {
           </div>
         ) : (
           <div className="products-grid">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
+                eager={index === 0}
                 onQuickView={onQuickView}
                 onInquire={onInquire}
               />
@@ -151,11 +176,11 @@ export default function Products({ onQuickView, onInquire }) {
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem' }}>
           <div style={{ maxWidth: '650px' }}>
             <span className="badge-gold">Custom Manufacturing & Dealerships</span>
-            <h3 style={{ fontSize: '1.8rem', marginTop: '0.5rem', marginBottom: '0.75rem', fontFamily: 'var(--font-serif)' }}>
+            <h2 style={{ fontSize: '1.8rem', marginTop: '0.5rem', marginBottom: '0.75rem', fontFamily: 'var(--font-serif)' }}>
               Need Custom Finishes or Bulk Project Specifications?
-            </h3>
+            </h2>
             <p style={{ color: '#cbd5e1', fontSize: '0.98rem', lineHeight: 1.6 }}>
-              We offer bespoke brass finishes (Antique Copper, Matt Black, Champagne PVD, Brushed Bronze) for luxury bungalows, hotel chains, and major architectural projects with direct factory support.
+              Ask our Jamnagar team about available finishes, bathroom fittings or brass hardware for your project. You can also <a href={pages.contact.path}>contact us</a> for wholesale and retail inquiries.
             </p>
           </div>
 
@@ -169,7 +194,7 @@ export default function Products({ onQuickView, onInquire }) {
             </button>
 
             <a
-              href="https://wa.me/919978716168?text=Hello%20Vivek%20bhai,%20I%20am%20interested%20in%20custom%20brass%20finishes%20and%20bulk%20specifications."
+              href={whatsappLink('Hello Aquahevan Enterprise, I am interested in finishes and bulk orders.')}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp"

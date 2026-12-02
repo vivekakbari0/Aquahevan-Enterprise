@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { companyInfo } from '../data/companyData';
+import { whatsappLink } from '../data/companyData';
 import CustomSelect from './CustomSelect';
 import { submitInquiry } from '../utils/inquiryService';
 
-export default function InquiryModal({ initialData, onClose, onTriggerServerError }) {
+export default function InquiryModal({ initialData, onClose }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -41,7 +41,7 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) {
+    if (!formData.name.trim() || !formData.phone.trim()) {
       setError('Please provide both your Name and Contact Phone Number.');
       return;
     }
@@ -54,27 +54,23 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
       if (res.success) {
         setSubmitted(true);
       } else {
-        setError('Failed to submit inquiry. Please try again.');
+        setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
       }
-    } catch (err) {
-      console.warn('Inquiry submission fallback:', err);
-      setSubmitted(true);
+    } catch {
+      setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
     } finally {
       setLoading(false);
     }
   };
 
   const handleSendToWhatsApp = () => {
-    const text = encodeURIComponent(
-      `Hello Vivek Ji (Aquahevan Enterprise),\n\nI am sending a factory inquiry from your website:\n• Name: ${formData.name || 'Visitor'}\n• Phone: ${formData.phone}\n• Email: ${formData.email || 'N/A'}\n• Brand: ${formData.brand}\n• Product / Requirement: ${formData.product}\n• Type: ${formData.inquiryType}\n• Message: ${formData.message || 'Please send catalog & factory pricing.'}`
-    );
-    window.open(`https://wa.me/${companyInfo.whatsapp}?text=${text}`, '_blank');
+    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am sending a factory inquiry from your website:\n• Name: ${formData.name || 'Visitor'}\n• Phone: ${formData.phone}\n• Email: ${formData.email || 'N/A'}\n• Brand: ${formData.brand}\n• Product / Requirement: ${formData.product}\n• Type: ${formData.inquiryType}\n• Message: ${formData.message || 'Please send catalog & factory pricing.'}`), '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content inquiry-modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close">
+      <div className="modal-content inquiry-modal-content" role="dialog" aria-modal="true" aria-labelledby="inquiry-dialog-title" onClick={(e) => e.stopPropagation()}>
+        <button autoFocus className="modal-close-btn" onClick={onClose} aria-label="Close">
           <X size={18} />
         </button>
 
@@ -83,11 +79,11 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
             <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(222, 211, 196, 0.12)', border: '2px solid var(--accent-champagne)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
               <CheckCircle2 size={36} color="var(--accent-champagne)" />
             </div>
-            <h3 style={{ fontSize: '1.75rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
+            <h2 id="inquiry-dialog-title" style={{ fontSize: '1.75rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
               Inquiry Received
-            </h3>
+            </h2>
             <p style={{ color: '#cbd5e1', fontSize: '0.95rem', marginBottom: '2rem', lineHeight: 1.6 }}>
-              Thank you for reaching out to <strong>Aquahevan Enterprise</strong>. Vivek Akbari and our Jamnagar factory desk have received your requirements.
+              Thank you for reaching out to <strong>Aquahevan Enterprise</strong>. You can follow up with our Jamnagar team on WhatsApp.
             </p>
 
             <div className="form-actions-row" style={{ flexDirection: 'column' }}>
@@ -116,7 +112,7 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
               <span className="badge-gold">Direct Factory Inquiry</span>
             </div>
-            <h2 style={{ fontSize: '1.65rem', fontFamily: 'var(--font-serif)', marginBottom: '0.4rem' }}>
+            <h2 id="inquiry-dialog-title" style={{ fontSize: '1.65rem', fontFamily: 'var(--font-serif)', marginBottom: '0.4rem' }}>
               Connect with Aquahevan
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
@@ -124,17 +120,18 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
             </p>
 
             {error && (
-              <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-                {error}
+              <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+                {error} <button type="button" onClick={handleSendToWhatsApp} className="btn-whatsapp">Open WhatsApp</button>
               </div>
             )}
 
-            <form onSubmit={handleSubmit}>
+            <form method="post" onSubmit={handleSubmit}>
               <div className="form-grid-2">
                 <div>
-                  <label className="form-label">Full Name *</label>
+                  <label htmlFor="inquiry-name" className="form-label">Full Name *</label>
                   <input
                     type="text"
+                    id="inquiry-name"
                     name="name"
                     required
                     placeholder="e.g. Rahul Sharma"
@@ -144,9 +141,10 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
                   />
                 </div>
                 <div>
-                  <label className="form-label">Mobile / WhatsApp *</label>
+                  <label htmlFor="inquiry-phone" className="form-label">Mobile / WhatsApp *</label>
                   <input
                     type="tel"
+                    id="inquiry-phone"
                     name="phone"
                     required
                     placeholder="+91 98765 43210"
@@ -159,9 +157,10 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
 
               <div className="form-grid-2">
                 <div>
-                  <label className="form-label">Email Address</label>
+                  <label htmlFor="inquiry-email" className="form-label">Email Address</label>
                   <input
                     type="email"
+                    id="inquiry-email"
                     name="email"
                     placeholder="rahul.sharma@example.com"
                     value={formData.email}
@@ -184,9 +183,10 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
               </div>
 
               <div className="form-group">
-                <label className="form-label">Product of Interest</label>
+                <label htmlFor="inquiry-product" className="form-label">Product of Interest</label>
                 <input
                   type="text"
+                  id="inquiry-product"
                   name="product"
                   value={formData.product}
                   onChange={handleChange}
@@ -195,8 +195,9 @@ export default function InquiryModal({ initialData, onClose, onTriggerServerErro
               </div>
 
               <div className="form-group">
-                <label className="form-label">Message / Details</label>
+                <label htmlFor="inquiry-message" className="form-label">Message / Details</label>
                 <textarea
+                  id="inquiry-message"
                   name="message"
                   placeholder="Provide any quantity requirements, city/state, or specific finishes..."
                   value={formData.message}

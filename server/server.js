@@ -3,13 +3,14 @@ import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getPage } from '../src/data/pages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const DATA_FILE = path.join(__dirname, '..', 'data', 'inquiries.json');
+const DATA_FILE = process.env.AQUAHEVAN_INQUIRIES_FILE || path.join(__dirname, '..', 'data', 'inquiries.json');
 
 // Ensure data directory and inquiries.json exists
 const ensureDataFile = () => {
@@ -67,9 +68,9 @@ app.get('/api/health', (req, res) => {
 // API: Submit new inquiry
 app.post('/api/inquiries', (req, res) => {
   try {
-    const { name, phone, email, brand, product, inquiryType, message } = req.body;
+    const { name, phone, email, brand, product, inquiryType, city, message } = req.body;
 
-    if (!name || !phone) {
+    if (typeof name !== 'string' || !name.trim() || typeof phone !== 'string' || !phone.trim()) {
       return res.status(400).json({ success: false, error: 'Name and Phone Number are required.' });
     }
 
@@ -82,6 +83,7 @@ app.post('/api/inquiries', (req, res) => {
       brand: brand || 'General Inquiry',
       product: product || 'General',
       inquiryType: inquiryType || 'Direct Inquiry',
+      city: typeof city === 'string' ? city.trim() : '',
       message: message ? message.trim() : '',
       createdAt: new Date().toISOString(),
     };
@@ -171,10 +173,26 @@ app.get('/api/test-error', (req, res) => {
 // Serve static frontend in production build
 const distPath = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'));
+  app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'API endpoint not found.' }));
+  app.get('/404.html', (req, res) => res.status(404).sendFile(path.join(distPath, '404.html')));
+  app.get('*', (req, res, next) => {
+    const requestPath = req.path;
+    const cleanPath = requestPath === '/index.html' ? '/' : requestPath.replace(/\.html$/, '');
+    const page = getPage(cleanPath);
+    if (page.noindex) return next();
+
+    if (requestPath !== page.path) {
+      const query = req.originalUrl.slice(requestPath.length);
+      return res.redirect(308, page.path + query);
+    }
+    const file = page.path === '/' ? 'index.html' : page.path.slice(1) + '.html';
+    return res.sendFile(path.join(distPath, file));
   });
+  app.use(express.static(distPath, { index: false, redirect: false }));
+  app.get('*', (req, res) => {
+    res.status(404).sendFile(path.join(distPath, '404.html'));
+  });
+
 }
 
 // Global 500 error handler middleware

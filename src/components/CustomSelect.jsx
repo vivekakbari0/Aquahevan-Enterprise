@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useId } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 
 export default function CustomSelect({
@@ -13,6 +13,8 @@ export default function CustomSelect({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
+  const triggerRef = useRef(null);
+  const controlId = useId();
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -34,20 +36,30 @@ export default function CustomSelect({
   const handleSelect = (optionValue) => {
     onChange({ target: { name, value: optionValue } });
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   return (
-    <div className={`custom-select-container ${className}`} ref={containerRef}>
-      {label && <label className="form-label">{label}</label>}
+    <div className={`custom-select-container ${className}`} ref={containerRef}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && isOpen) {
+          event.stopPropagation();
+          setIsOpen(false);
+          triggerRef.current?.focus();
+        }
+      }}
+    >
+      {label && <label className="form-label" htmlFor={controlId}>{label}</label>}
 
       {/* Trigger Box */}
       <button
         type="button"
-        id={`select-${name}`}
+        id={controlId}
+        ref={triggerRef}
         disabled={disabled}
         onClick={() => setIsOpen((prev) => !prev)}
         className={`custom-select-trigger ${isOpen ? 'active' : ''}`}
-        aria-haspopup="listbox"
+        aria-controls={isOpen ? controlId + "-options" : undefined}
         aria-expanded={isOpen}
       >
         <span className="custom-select-label">
@@ -61,15 +73,14 @@ export default function CustomSelect({
 
       {/* Luxury Rounded Dropdown Menu */}
       {isOpen && (
-        <div className="custom-select-menu" role="listbox">
+        <div className="custom-select-menu" id={controlId + "-options"}>
           {options.map((opt) => {
             const isSelected = opt.value === value;
             return (
               <button
                 key={opt.value}
                 type="button"
-                role="option"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 onClick={() => handleSelect(opt.value)}
                 className={`custom-select-option ${isSelected ? 'selected' : ''}`}
               >

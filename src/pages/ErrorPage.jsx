@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   ServerOff, 
   AlertTriangle, 
@@ -11,10 +11,9 @@ import {
   ChevronUp, 
   CheckCircle2, 
   XCircle, 
-  HelpCircle, 
   WifiOff 
 } from 'lucide-react';
-import { companyInfo } from '../data/companyData';
+import { whatsappLink } from '../data/companyData';
 
 export default function ErrorPage({ 
   errorCode = '500',
@@ -86,10 +85,7 @@ export default function ErrorPage({
   };
 
   const handleWhatsAppSupport = () => {
-    const text = encodeURIComponent(
-      `Hello Vivek Ji (Aquahevan Enterprise),\n\nI am experiencing a server error on the website:\n• Error Code: ${errorCode}\n• Status: ${serverStatus}\n• Time: ${new Date().toLocaleString('en-IN')}\n\nPlease look into this requirement.`
-    );
-    window.open(`https://wa.me/${companyInfo.whatsapp}?text=${text}`, '_blank');
+    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am experiencing a server error on the website:\n• Error Code: ${errorCode}\n• Status: ${serverStatus}\n• Time: ${new Date().toLocaleString('en-IN')}\n\nPlease look into this requirement.`), '_blank', 'noopener,noreferrer');
   };
 
   return (

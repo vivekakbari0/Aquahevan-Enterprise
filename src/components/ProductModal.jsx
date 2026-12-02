@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { companyInfo } from '../data/companyData';
+import { whatsappLink } from '../data/companyData';
 
 export default function ProductModal({ product, onClose, onInquire }) {
   if (!product) return null;
@@ -24,19 +24,19 @@ export default function ProductModal({ product, onClose, onInquire }) {
   }, [onClose]);
 
   const handleWhatsAppDirect = () => {
-    const text = encodeURIComponent(
-      `Hello Vivek Ji (Aquahevan Enterprise),\n\nI am viewing your website product:\n• Brand: ${product.brand}\n• Product: ${product.name}\n• Category: ${product.category}\n\nPlease share the technical specifications, catalog and factory dealer terms.`
-    );
-    window.open(`https://wa.me/${companyInfo.whatsapp}?text=${text}`, '_blank');
+    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am viewing your website product:\n• Brand: ${product.brand}\n• Product: ${product.name}\n• Category: ${product.category}\n\nPlease share the technical specifications, catalog and factory dealer terms.`), '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div 
-        className="modal-content product-modal-content" 
+        className="modal-content product-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-dialog-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+        <button autoFocus className="modal-close-btn" onClick={onClose} aria-label="Close modal">
           <X size={18} />
         </button>
 
@@ -45,12 +45,8 @@ export default function ProductModal({ product, onClose, onInquire }) {
           <div className="product-modal-image-col">
             <img
               src={product.image}
-              alt={product.name}
+              alt={product.imageAlt}
               className="product-modal-img"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80';
-              }}
             />
             <div className="product-modal-brand-badge">
               <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
@@ -63,7 +59,7 @@ export default function ProductModal({ product, onClose, onInquire }) {
           <div className="product-modal-details-col">
             <div className="product-modal-details-inner">
               <div className="product-category-sub">{product.category}</div>
-              <h2 className="product-modal-title">
+              <h2 id="product-dialog-title" className="product-modal-title">
                 {product.name}
               </h2>
               <p className="product-modal-desc">

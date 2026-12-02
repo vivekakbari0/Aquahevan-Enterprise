@@ -1,19 +1,34 @@
+const phone = '+918511657132';
+const streetAddress = 'Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared';
+
+export function whatsappLink(message) {
+  return `https://wa.me/${phone.slice(1)}?text=${encodeURIComponent(message)}`;
+}
+
 export const companyInfo = {
   name: "Aquahevan Enterprise",
   tagline: "Precision Brass Architecture & Luxury Bath Solutions",
   subTagline: "Direct Factory Manufacturer & Supplier | Jamnagar, Gujarat",
   location: "Jamnagar, Gujarat, India",
-  fullAddress: "GIDC Phase-III, Brass City Industrial Area, Jamnagar, Gujarat 361004, India",
+  website: 'https://aquahevan-enterprise.vercel.app',
+  mapUrl: 'https://maps.app.goo.gl/XiQeHSAWTaRwbY5EA',
+  address: {
+    streetAddress,
+    addressLocality: 'Jamnagar',
+    addressRegion: 'Gujarat',
+    postalCode: '361004',
+    addressCountry: 'IN',
+  },
+  fullAddress: `${streetAddress}, Jamnagar, Gujarat 361004, India`,
   contactPerson: "Vivek Akbari",
   designation: "Founder & Managing Director",
-  phone: "+91 8511657132",
-  phoneDisplay: "+91 85116 57132",
-  whatsapp: "918511657132",
-  whatsappUrl: "https://wa.me/918511657132?text=Hello%20Aquahevan%20Enterprise,%20I%20am%20interested%20in%20your%20products.",
+  phone,
+  phoneDisplay: '+91 8511657132',
+  whatsappUrl: whatsappLink('Hello Aquahevan Enterprise, I am interested in your products.'),
   instagram: "https://www.instagram.com/aquahevanenterprise?stkn=NDlvbTB2eG42Z2Q1",
   instagramHandle: "@aquahevanenterprise",
   email: "aquahevanenterprise@gmail.com",
-  businessType: "Manufacturer & Direct Factory Supplier",
+  businessType: "Manufacturing, Wholesale and Retail",
   manufacturingHub: "Jamnagar — The Brass City of India",
   yearEstablished: "2018",
   guaranteeText: "100% Replacement Guarantee on Any Manufacturing Defect",
@@ -67,67 +82,19 @@ export const brands = [
 ];
 
 export const strengths = [
-  {
-    id: "factory-direct",
-    title: "Direct Factory Manufacturing",
-    short: "Direct Factory Supply",
-    desc: "100% in-house manufacturing in Jamnagar ensuring zero middleman costs and complete quality ownership.",
-    icon: "Factory"
-  },
-  {
-    id: "raw-material",
-    title: "High Quality Raw Material",
-    short: "Virgin Grade Alloys",
-    desc: "Forged with superior virgin-grade brass and marine-grade stainless steel for enduring structural integrity.",
-    icon: "ShieldCheck"
-  },
-  {
-    id: "triple-coating",
-    title: "Triple Coating for Long Life",
-    short: "PVD Triple Plating",
-    desc: "Advanced multi-stage electroplating and PVD layer technology preventing corrosion, tarnishing, and moisture oxidation.",
-    icon: "Layers"
-  },
-  {
-    id: "smooth-finishing",
-    title: "Smooth Precision Finishing",
-    short: "Ultra-Smooth Touch",
-    desc: "Hand-buffed micro-finishing combined with automated CNC polish delivers a mirror-smooth tactile experience.",
-    icon: "Sparkles"
-  },
-  {
-    id: "replacement-guarantee",
-    title: "100% Replacement Guarantee",
-    short: "100% Replacement",
-    desc: "Uncompromising quality assurance with no-questions-asked replacement against any manufacturing flaw.",
-    icon: "BadgeCheck"
-  },
-  {
-    id: "dealer-margins",
-    title: "Dealer Friendly Pricing & Margins",
-    short: "Best Dealer Margins",
-    desc: "Designed to empower wholesalers, distributors, retail showrooms, and architects with highly profitable margins.",
-    icon: "TrendingUp"
-  },
-  {
-    id: "timely-delivery",
-    title: "Timely Delivery System",
-    short: "Fast Nationwide Dispatch",
-    desc: "Robust inventory management and dedicated logistics network ensure on-schedule delivery across India.",
-    icon: "Truck"
-  },
-  {
-    id: "innovation",
-    title: "New Designs & Product Innovation",
-    short: "Modern Trendsetting Designs",
-    desc: "Continuous R&D in minimalist aesthetics, ergonomic grips, and contemporary luxury hardware trends.",
-    icon: "Lightbulb"
-  }
+  { id: "factory-direct", title: "Jamnagar Manufacturing", desc: "Contact our team in Dared for product information and manufacturing inquiries.", icon: "Factory" },
+  { id: "brass-hardware", title: "Masterpiece Brass Hardware", desc: "Browse the brass door hardware collection and ask about options for your project.", icon: "ShieldCheck" },
+  { id: "bathroom", title: "Bathroom Fittings", desc: "Explore overhead showers, hand showers and health faucets in the Aquahevan catalog.", icon: "Layers" },
+  { id: "plumbing", title: "Plumbing Accessories", desc: "Ask our team about plumbing accessories, faucets and body jets.", icon: "Sparkles" },
+  { id: "product-help", title: "Product Inquiries", desc: "Check finishes, dimensions and availability before ordering.", icon: "BadgeCheck" },
+  { id: "trade", title: "Wholesale Inquiries", desc: "Use our inquiry form to share catalog or bulk order requirements.", icon: "TrendingUp" },
+  { id: "retail", title: "Retail Inquiries", desc: "Call or message us about fittings for your home or renovation.", icon: "Truck" },
+  { id: "designs", title: "Project Inquiries", desc: "Share your bathroom or hardware requirements with our Jamnagar team.", icon: "Lightbulb" },
 ];
 
 export const trustHighlights = [
-  { value: "100%", label: "Direct Factory Supply" },
-  { value: "3x PVD", label: "Coating Protection" },
-  { value: "100%", label: "Replacement Pledge" },
-  { value: "All-India", label: "Dealer Distribution" }
+  { value: "Jamnagar", label: "Manufacturing" },
+  { value: "Wholesale", label: "Trade Inquiries" },
+  { value: "Retail", label: "Product Inquiries" },
+  { value: "Dared", label: "Factory Location" },
 ];

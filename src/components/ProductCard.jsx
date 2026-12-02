@@ -1,7 +1,6 @@
-import React from 'react';
 import { Eye, Send } from 'lucide-react';
 
-export default function ProductCard({ product, onQuickView, onInquire }) {
+export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
   const isMasterpiece = product.brandId === 'masterpiece';
 
   return (
@@ -12,13 +11,10 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
         </span>
         <img
           src={product.image}
-          alt={product.name}
+          alt={product.imageAlt}
           className="product-img"
-          loading="lazy"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80';
-          }}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
         />
       </div>
 
@@ -54,7 +50,7 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
             type="button"
             className="btn-inquire"
             onClick={() => onInquire({ brand: product.brand, product: product.name })}
-            title="Inquire about this product directly from factory"
+            aria-label={`Inquire about ${product.name}`}
           >
             <Send size={14} />
             <span>Inquire Product</span>
@@ -64,7 +60,7 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
             type="button"
             className="btn-quickview"
             onClick={() => onQuickView(product)}
-            title="View Full Specifications"
+            aria-label={`Quick view: ${product.name}`}
           >
             <Eye size={16} />
           </button>

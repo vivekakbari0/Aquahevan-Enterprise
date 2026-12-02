@@ -15,6 +15,7 @@ export const productsData = [
     sizes: ["12 Inch (300mm)", "18 Inch (450mm)", "24 Inch (600mm)"],
     applications: ["Main Entrance Doors", "Villa Pivot Doors", "Luxury Corporate Entrances"],
     features: ["Solid brass back-to-back mounting", "Triple layer electroplating", "Corrosion proof for 10+ years"],
+    imageAlt: "Royal Crest brass-coloured door lever beside a keyhole plate",
     image: "/assets/products/Door handle 1.png",
     featured: false
   },
@@ -37,6 +38,7 @@ export const productsData = [
     sizes: ["4 x 4 Inch", "6 x 6 Inch", "8 x 8 Inch", "10 x 10 Inch", "12 x 12 Inch"],
     applications: ["Master Bathrooms", "Luxury Villas", "5-Star Hotel Suites"],
     features: ["Ultra-slim 2mm laser edge", "Anti-clog rub-clean silicone nozzles", "Air-boosted rainfall flow"],
+    imageAlt: "AquaLux slim square overhead shower head",
     image: "/assets/products/IMG-20250122-WA0135.jpg",
     featured: true
   },
@@ -53,6 +55,7 @@ export const productsData = [
     sizes: ["4 x 4 Inch", "6 x 6 Inch", "8 x 8 Inch"],
     applications: ["Residential Master Showers", "Boutique Resort Bathrooms"],
     features: ["Cushion arc contour for wider coverage", "Self-cleaning silicone jets", "Uniform low-pressure booster"],
+    imageAlt: "AquaCurv curved square overhead shower head",
     image: "/assets/products/IMG-20250122-WA0136.jpg",
     featured: false
   },
@@ -69,6 +72,7 @@ export const productsData = [
     sizes: ["4 x 4 Inch", "6 x 6 Inch", "8 x 8 Inch", "10 x 10 Inch", "12 x 12 Inch"],
     applications: ["Modern Apartment Bathrooms", "Luxury Suite Showers"],
     features: ["Precision grid nozzle matrix", "Zero-drip chamber technology", "Universal 1/2-inch BSP connection"],
+    imageAlt: "AquaQuad square overhead shower head",
     image: "/assets/products/IMG-20250122-WA0137.jpg",
     featured: false
   },
@@ -85,6 +89,7 @@ export const productsData = [
     sizes: ["4 x 4 Inch", "6 x 6 Inch"],
     applications: ["High-Pressure Water Systems", "Premium Residential Baths"],
     features: ["Center pressure balancing valve", "Deep chamfered luxury rim", "Heavy solid brass swivel stem"],
+    imageAlt: "AquaBox overhead shower head with a bevelled square rim",
     image: "/assets/products/IMG-20250122-WA0139.jpg",
     featured: false
   },
@@ -101,6 +106,7 @@ export const productsData = [
     sizes: ["5 x 5 Inch"],
     applications: ["Contemporary Designer Bathrooms", "Modern Villas"],
     features: ["Dual-tone luxury contrast", "Aerated soothing droplet flow", "Anti-scale easy wipe surface"],
+    imageAlt: "AquaDual square overhead shower head with a blue face",
     image: "/assets/products/IMG-20250122-WA0140.jpg",
     featured: false
   },
@@ -117,6 +123,7 @@ export const productsData = [
     sizes: ["4 x 4 Inch"],
     applications: ["Hydrotherapy Showers", "Luxury Master Bathrooms"],
     features: ["Vortex radial nozzle geometry", "High-velocity water conservation", "Corrosion-proof build"],
+    imageAlt: "AquaVortex square overhead shower head with a spiral spray pattern",
     image: "/assets/products/IMG-20250122-WA0141.jpg",
     featured: false
   },
@@ -133,6 +140,7 @@ export const productsData = [
     sizes: ["3-Inch Bell"],
     applications: ["Compact Modern Bathrooms", "Guest Showers", "Hotels"],
     features: ["High-velocity bell chamber", "360° omni-directional brass joint", "Smooth satin droplet spray"],
+    imageAlt: "Aquaselect round overhead shower head with a bell-shaped profile",
     image: "/assets/products/IMG-20250122-WA0142.jpg",
     featured: false
   },
@@ -149,6 +157,7 @@ export const productsData = [
     sizes: ["5-Inch Round"],
     applications: ["Luxury Master Suites", "Clubhouse Shower Rooms"],
     features: ["Concentric 3-ring nozzle layout", "High flow rate delivery", "Heavy solid brass chamber"],
+    imageAlt: "AquaRound round overhead shower head with concentric spray rings",
     image: "/assets/products/IMG-20250122-WA0144.jpg",
     featured: false
   },
@@ -167,6 +176,7 @@ export const productsData = [
     sizes: ["Standard Handset (220mm Length)"],
     applications: ["Shower Cubicles", "Bathtub Fillers", "En-Suite Bathrooms"],
     features: ["Slim featherweight paddle handle", "Rub-clean silicone nozzles", "Universal 1/2-inch BSP thread"],
+    imageAlt: "AquaPaddle rectangular paddle hand shower",
     image: "/assets/products/IMG-20250122-WA0107.jpg",
     featured: false
   },
@@ -183,6 +193,7 @@ export const productsData = [
     sizes: ["Standard Handset (220mm Length)"],
     applications: ["Family Bathrooms", "Master En-Suites", "Hotels"],
     features: ["One-touch thumb toggle lever", "Multi-zone pulsating massage jets", "Anti-twist hose connector"],
+    imageAlt: "AquaSwitch round hand shower with a selector lever",
     image: "/assets/products/IMG-20250122-WA0108.jpg",
     featured: false
   },
@@ -199,6 +210,7 @@ export const productsData = [
     sizes: ["Standard Handset (220mm Length)"],
     applications: ["Luxury Spa Bathrooms", "Master Suite Showers"],
     features: ["Twin atomized rain booster outlets", "Concentrated center massage", "Velvet-soft water rain"],
+    imageAlt: "AquaPanda round hand shower with grouped spray outlets",
     image: "/assets/products/IMG-20250122-WA0109.jpg",
     featured: true
   },
@@ -215,6 +227,7 @@ export const productsData = [
     sizes: ["Standard Handset (220mm Length)"],
     applications: ["Contemporary Master Showers", "Villa En-Suites"],
     features: ["Dark slate contrast faceplate", "Precision parallel flow nozzles", "Ergonomic square grip"],
+    imageAlt: "AquaSlate square hand shower with a charcoal face",
     image: "/assets/products/IMG-20250122-WA0113.jpg",
     featured: false
   },
@@ -231,6 +244,7 @@ export const productsData = [
     sizes: ["Standard Handset (220mm Length)"],
     applications: ["High-End Residential Baths", "Luxury Hotel Showers"],
     features: ["Unique spray configurations", "Smooth thumb rocker selector", "Pressure-compensating flow regulator"],
+    imageAlt: "AquaMassage round hand shower with concentric spray rings",
     image: "/assets/products/IMG-20250122-WA0116.jpg",
     featured: false
   },
@@ -249,6 +263,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Luxury WC Areas", "Modern Master Bathrooms", "Commercial Restrooms"],
     features: ["Solid brass heavy weight feel", "Feather-touch thumb trigger", "500,000-cycle tested brass cartridge"],
+    imageAlt: "AquaSquare angular health faucet",
     image: "/assets/products/IMG-20250122-WA0103.jpg",
     featured: false
   },
@@ -265,6 +280,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Commercial Restrooms", "Residential Bathrooms", "Villas"],
     features: ["Heavy forged ABS durability", "Mineral-resistant aerator face", "Zero-drip shutoff seal"],
+    imageAlt: "AquaDelux health faucet with a grey spray face",
     image: "/assets/products/IMG-20250122-WA0119.jpg",
     featured: false
   },
@@ -281,6 +297,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Modern Homes", "Apartments"],
     features: ["Slim wand profile", "Extended ergonomic head angle", "Velvet-smooth trigger response"],
+    imageAlt: "AquaSlim round health faucet with a white lever",
     image: "/assets/products/IMG-20250122-WA0121.jpg",
     featured: false
   },
@@ -297,6 +314,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Designer Black-Theme Bathrooms", "Luxury Villas"],
     features: ["Dual-tone luxury contrast", "Soft-touch grip handle", "Anti-scuff durable finish"],
+    imageAlt: "AquaPrimium health faucet with a black handle and chrome-coloured head",
     image: "/assets/products/IMG-20250122-WA0122.jpg",
     featured: true
   },
@@ -313,6 +331,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["High-Pressure Bidet Systems", "Commercial Suites"],
     features: ["Integrated sediment mesh filter", "Laminar soft-touch flow", "Heavy brass casing"],
+    imageAlt: "AquaMesh health faucet with a T-shaped head and reflective finish",
     image: "/assets/products/IMG-20250122-WA0124.jpg",
     featured: false
   },
@@ -329,6 +348,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Modern Cubix Bathrooms", "Executive Suites"],
     features: ["Sharp geometric lines", "Contrast black spray face", "High-burst pressure tolerance"],
+    imageAlt: "AquaQuad-Noir square health faucet with a black spray face",
     image: "/assets/products/IMG-20250122-WA0129.jpg",
     featured: false
   },
@@ -345,6 +365,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Family Bathrooms", "Master En-Suites"],
     features: ["Tapered cone stem ergonomics", "Multi-orifice white spray face", "Long-life internal spring"],
+    imageAlt: "AquaCuba tapered health faucet with a white spray face",
     image: "/assets/products/IMG-20250122-WA0130.jpg",
     featured: false
   },
@@ -361,6 +382,7 @@ export const productsData = [
     sizes: ["Standard Bidet Fitting with 1mtr S.S. Hose & Wall Bracket"],
     applications: ["Premium Residential Bathrooms", "Commercial Facilities"],
     features: ["Concentric micro-orifice nozzle plate", "100% solid forged ABS body"],
+    imageAlt: "AquaCreta health faucet with concentric spray rings",
     image: "/assets/products/IMG-20250122-WA0133.jpg",
     featured: false
   }

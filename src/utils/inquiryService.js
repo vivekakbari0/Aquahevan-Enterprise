@@ -1,6 +1,8 @@
-import { companyInfo } from '../data/companyData';
+import { companyInfo } from '../data/companyData.js';
 
 export async function submitInquiry(formData) {
+  if (!formData.name?.trim() || !formData.phone?.trim()) return { success: false };
+
   const timestamp = new Date().toLocaleString('en-IN', { 
     timeZone: 'Asia/Kolkata',
     day: '2-digit', 
@@ -24,27 +26,6 @@ export async function submitInquiry(formData) {
     createdAt: new Date().toISOString()
   };
 
-  // 1. Save in browser localStorage for Management/Admin Portal
-  try {
-    const existing = JSON.parse(localStorage.getItem('aquahevan_inquiries') || '[]');
-    existing.unshift(newRecord);
-    localStorage.setItem('aquahevan_inquiries', JSON.stringify(existing));
-  } catch (err) {
-    console.warn('LocalStorage save warning:', err);
-  }
-
-  // 2. Attempt local backend save if running with Express server
-  try {
-    fetch('/api/inquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    }).catch(() => {});
-  } catch (err) {
-    // silently ignore backend offline on static Vercel
-  }
-
-  // 3. Send email to Gmail via FormSubmit
   const emailPayload = {
     _subject: `New Factory Lead: ${newRecord.name} (${newRecord.phone}) - Aquahevan Website`,
     _template: 'table',
@@ -60,23 +41,44 @@ export async function submitInquiry(formData) {
     'Submitted At': timestamp
   };
 
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${companyInfo.email}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(emailPayload)
-    });
+  const [backend, email] = await Promise.all([
+    postInquiry('/api/inquiries', newRecord),
+    postInquiry(`https://formsubmit.co/ajax/${companyInfo.email}`, emailPayload),
+  ]);
+  const success = Boolean(backend || email);
+  const record = backend?.inquiry || newRecord;
 
-    if (!response.ok) {
-      console.warn('FormSubmit email returned non-200:', response.status);
-    }
-    return { success: true, record: newRecord };
-  } catch (error) {
-    console.warn('FormSubmit network error, fallback to successful client capture:', error);
-    return { success: true, record: newRecord };
+  // Keep the browser record for the existing management view, including offline attempts.
+  try {
+    const existing = getStoredInquiries();
+    const updated = existing.filter((item) => !(
+      item.deliveryPending &&
+      ['name', 'phone', 'email', 'brand', 'product', 'inquiryType', 'city', 'message']
+        .every((field) => item[field] === record[field])
+    ));
+    updated.unshift({ ...record, deliveryPending: !success });
+    localStorage.setItem('aquahevan_inquiries', JSON.stringify(updated));
+  } catch {
+    // A blocked storage API does not determine whether the business received an inquiry.
+  }
+
+  return { success };
+}
+
+async function postInquiry(url, payload) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) return null;
+
+    const data = await response.json();
+    return data.success === true || data.success === 'true' ? data : null;
+  } catch {
+    return null;
   }
 }
 

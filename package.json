@@ -7,7 +7,7 @@
     "dev": "concurrently -n \"SERVER,CLIENT\" -c \"yellow,cyan\" \"node server/server.js\" \"vite\"",
     "dev:client": "vite",
     "dev:server": "node server/server.js",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir node_modules/.cache/aquahevan-ssr --emptyOutDir && node scripts/prerender.mjs",
     "preview": "vite preview",
     "start": "node server/server.js"
   },

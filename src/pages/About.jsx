@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   CheckCircle2, 
   ArrowRight,
@@ -8,7 +7,7 @@ import {
   BadgeCheck
 } from 'lucide-react';
 
-export default function About({ setActivePage, onInquire }) {
+export default function About({ onInquire }) {
   return (
     <div className="page-wrapper">
       {/* Header Banner */}
@@ -73,12 +72,14 @@ export default function About({ setActivePage, onInquire }) {
           <div className="about-image-card">
             <img
               src="/assets/hero/factory_craft_hero.jpg"
-              alt="Jamnagar Brass Metallurgy Factory"
+              alt="Brass casting beside a finished handle and hardware"
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              srcSet="/assets/hero/factory-craft-768.webp 768w, /assets/hero/factory-craft-960.webp 960w, /assets/hero/factory-craft-1376.webp 1376w"
+              sizes="(max-width: 768px) 100vw, 50vw"
               style={{ width: '100%', height: 'auto', display: 'block' }}
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80';
-              }}
             />
             <div style={{ padding: '1.25rem', background: 'var(--bg-card)', borderTop: '1px solid var(--border-dark)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.35rem' }}>

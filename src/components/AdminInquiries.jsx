@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Download, Trash2, RefreshCw, Lock, Search, Phone, Mail, Calendar, AlertTriangle, KeyRound } from 'lucide-react';
 import CustomSelect from './CustomSelect';
 import { getStoredInquiries, deleteStoredInquiry } from '../utils/inquiryService';
