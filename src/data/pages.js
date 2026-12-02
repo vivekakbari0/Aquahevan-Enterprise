@@ -47,7 +47,7 @@ export const pages = {
     category: 'Door Handles',
     heading: 'Masterpiece Brass Door Handles',
     title: 'Masterpiece Brass Door Handles in Jamnagar',
-    description: 'Explore Masterpiece brass door hardware, including the Royal Crest entrance pull handle. Contact Aquahevan Enterprise in Jamnagar for product details.',
+    description: 'Explore the Royal Crest door handle in the Masterpiece Brass Hardware collection. Contact Aquahevan Enterprise in Jamnagar to confirm the model and availability.',
   },
 };
 

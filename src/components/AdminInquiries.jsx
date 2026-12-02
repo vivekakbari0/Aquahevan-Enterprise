@@ -1,60 +1,89 @@
 import { useState, useEffect } from 'react';
 import { X, Download, Trash2, RefreshCw, Lock, Search, Phone, Mail, Calendar, AlertTriangle, KeyRound } from 'lucide-react';
 import CustomSelect from './CustomSelect';
-import { getStoredInquiries, deleteStoredInquiry } from '../utils/inquiryService';
-
-const ADMIN_PASSCODE = '85116'; // Factory Owner PIN (last 5 digits of factory phone)
+const adminHeaders = { 'X-Aquahevan-Admin': '1' };
 
 export default function AdminInquiries({ onClose, onTriggerServerError }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState('');
+  const [password, setPassword] = useState('');
+  const [signingIn, setSigningIn] = useState(false);
+  const [error, setError] = useState('');
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [brandFilter, setBrandFilter] = useState('ALL');
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (pinInput.trim() === ADMIN_PASSCODE || pinInput.trim() === 'aquahevan2026') {
-      setIsAuthenticated(true);
-      setPinError('');
-    } else {
-      setPinError('Invalid Admin Passcode. Access restricted to factory owners.');
-    }
+  const resetSession = () => {
+    setIsAuthenticated(false);
+    setInquiries([]);
   };
 
-  const fetchInquiries = async () => {
-    setLoading(true);
-    const localItems = getStoredInquiries();
-    let combined = [...localItems];
+  const checkUnauthorized = (response) => {
+    if (response.status !== 401) return false;
+    resetSession();
+    setError('Your session has ended. Sign in again.');
+    return true;
+  };
 
+  const fetchInquiries = async (signal) => {
+    setLoading(true);
+    setError('');
     try {
-      const res = await fetch('/api/inquiries');
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && Array.isArray(data.inquiries)) {
-          const map = new Map();
-          // Add local ones first
-          localItems.forEach(item => map.set(item.id || item.phone + item.createdAt, item));
-          // Add server ones
-          data.inquiries.forEach(item => map.set(item.id || item.phone + item.createdAt, item));
-          combined = Array.from(map.values()).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-        }
-      }
-    } catch (err) {
-      console.warn('Backend offline, displaying browser stored inquiries:', err);
+      const response = await fetch('/api/inquiries', { signal, cache: 'no-store' });
+      if (checkUnauthorized(response)) return;
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (!Array.isArray(data.inquiries)) throw new Error();
+      setInquiries(data.inquiries);
+    } catch {
+      if (!signal?.aborted) setError('Could not load inquiries. Try refreshing.');
     } finally {
-      setInquiries(combined);
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   };
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchInquiries();
-    }
+    const controller = new AbortController();
+    fetch('/api/admin/session', { signal: controller.signal, cache: 'no-store' })
+      .then((response) => {
+        if (response.ok && response.headers.get('Content-Type')?.includes('application/json')) {
+          setIsAuthenticated(true);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const controller = new AbortController();
+    fetchInquiries(controller.signal);
+    return () => controller.abort();
   }, [isAuthenticated]);
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setSigningIn(true);
+    setError('');
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { ...adminHeaders, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: password.trim() }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.success) {
+        setError(data?.error || 'Admin sign-in is unavailable on this host.');
+        return;
+      }
+      setIsAuthenticated(true);
+    } catch {
+      setError('Could not reach the admin server.');
+    } finally {
+      setPassword('');
+      setSigningIn(false);
+    }
+  };
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -72,50 +101,53 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
     };
   }, [onClose]);
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this inquiry record?')) return;
-    deleteStoredInquiry(id);
-    setInquiries(prev => prev.filter(item => item.id !== id));
+  const handleLogout = async () => {
     try {
-      await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
-    } catch (err) {
-      // ignore
+      const response = await fetch('/api/admin/logout', { method: 'POST', headers: adminHeaders });
+      if (!response.ok) throw new Error();
+      resetSession();
+      setError('');
+    } catch {
+      setError('Could not sign out. Try again.');
     }
   };
 
-  const handleExportCSV = () => {
-    if (!inquiries || inquiries.length === 0) {
-      alert('No inquiries to export.');
-      return;
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this inquiry record?')) return;
+    setError('');
+    try {
+      const response = await fetch(`/api/inquiries/${encodeURIComponent(id)}`, {
+        method: 'DELETE', headers: adminHeaders,
+      });
+      if (checkUnauthorized(response)) return;
+      if (!response.ok) throw new Error();
+      setInquiries((previous) => previous.filter((record) => record.id !== id));
+    } catch {
+      setError('Could not delete the inquiry. Refresh the list and try again.');
     }
+  };
 
-    const headers = ['ID', 'Date', 'Name', 'Phone', 'Email', 'City', 'Brand', 'Product', 'Inquiry Type', 'Message'];
-    const rows = inquiries.map(inq => [
-      `"${inq.id || ''}"`,
-      `"${inq.createdAt ? new Date(inq.createdAt).toLocaleString('en-IN') : ''}"`,
-      `"${(inq.name || '').replace(/"/g, '""')}"`,
-      `"${(inq.phone || '').replace(/"/g, '""')}"`,
-      `"${(inq.email || '').replace(/"/g, '""')}"`,
-      `"${(inq.city || '').replace(/"/g, '""')}"`,
-      `"${(inq.brand || '').replace(/"/g, '""')}"`,
-      `"${(inq.product || '').replace(/"/g, '""')}"`,
-      `"${(inq.inquiryType || '').replace(/"/g, '""')}"`,
-      `"${(inq.message || '').replace(/"/g, '""')}"`
-    ]);
-
-    const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Aquahevan_Inquiries_${Date.now()}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleExportCSV = async () => {
+    setError('');
+    try {
+      const response = await fetch('/api/export-inquiries', { cache: 'no-store' });
+      if (checkUnauthorized(response)) return;
+      if (!response.ok) throw new Error();
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Aquahevan_Inquiries.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setError('Could not export inquiries. Try again.');
+    }
   };
 
   const handleTestErrorPage = async () => {
     try {
       const res = await fetch('/api/test-error');
+      if (checkUnauthorized(res)) return;
       const data = await res.json();
       if (onTriggerServerError) {
         onClose();
@@ -172,29 +204,31 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
               Factory Admin Access
             </h2>
             <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-              This portal contains confidential factory customer leads. Enter your Admin Passcode to continue.
+              This portal contains confidential factory customer leads. Enter your admin passphrase to continue.
             </p>
 
-            {pinError && (
-              <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#fca5a5', padding: '0.65rem 0.85rem', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', marginBottom: '1.25rem' }}>
-                {pinError}
+            {error && (
+              <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#fca5a5', padding: '0.65rem 0.85rem', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', marginBottom: '1.25rem' }}>
+                {error}
               </div>
             )}
 
-            <form onSubmit={handleLogin}>
+            <form method="post" onSubmit={handleLogin}>
               <div style={{ marginBottom: '1.25rem' }}>
                 <input
                   type="password"
-                  placeholder="Enter Admin PIN"
-                  value={pinInput}
-                  onChange={(e) => setPinInput(e.target.value)}
+                  placeholder="Admin passphrase"
+                  aria-label="Admin passphrase"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="form-input"
                   style={{ textAlign: 'center', letterSpacing: '0.2em', fontSize: '1.05rem' }}
                   autoFocus
                   required
                 />
               </div>
-              <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
+              <button type="submit" disabled={signingIn} className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 <span>Unlock Inquiries</span>
               </button>
             </form>
@@ -212,7 +246,7 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
                   Inquiry Records & Leads
                 </h2>
                 <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-                  Real-time inquiries stored securely in local database (<code>data/inquiries.json</code>).
+                  View and manage inquiries received by the Aquahevan server.
                 </p>
               </div>
 
@@ -230,7 +264,7 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
 
             <button
               type="button"
-              onClick={fetchInquiries}
+              onClick={() => fetchInquiries()}
               className="btn-secondary"
               style={{ padding: '0.55rem 0.95rem', fontSize: '0.82rem' }}
               title="Refresh Inquiries"
@@ -248,8 +282,14 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
               <Download size={13} />
               <span>Export CSV</span>
             </button>
+            <button type="button" onClick={handleLogout} className="btn-secondary"
+              style={{ padding: '0.55rem 0.9rem', fontSize: '0.82rem' }}>
+              Sign Out
+            </button>
           </div>
         </div>
+
+        {error && <p role="alert" style={{ color: "#fca5a5", marginBottom: "1rem" }}>{error}</p>}
 
         {/* Filter / Search Bar */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
@@ -281,7 +321,7 @@ export default function AdminInquiries({ onClose, onTriggerServerError }) {
         {loading ? (
           <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8' }}>
             <RefreshCw size={28} className="pulse-glow" style={{ margin: '0 auto 1rem auto' }} />
-            <p>Loading inquiries from local database...</p>
+            <p>Loading inquiries…</p>
           </div>
         ) : filteredInquiries.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '3rem', background: 'rgba(255, 255, 255, 0.02)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-dark)' }}>

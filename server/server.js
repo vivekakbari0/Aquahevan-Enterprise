@@ -1,179 +1,99 @@
 import express from 'express';
-import cors from 'cors';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { getPage } from '../src/data/pages.js';
+import { createAdminAuth } from './admin-auth.js';
+import { createInquiryStore, exportInquiries, normalizeInquiry } from './inquiries.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
+const root = fileURLToPath(new URL('../', import.meta.url));
 const app = express();
-const PORT = process.env.PORT || 5000;
-const DATA_FILE = process.env.AQUAHEVAN_INQUIRIES_FILE || path.join(__dirname, '..', 'data', 'inquiries.json');
+const port = process.env.PORT ?? 5000;
+const distPath = path.join(root, 'dist');
+const inquiryFile = path.resolve(process.env.AQUAHEVAN_INQUIRIES_FILE || path.join(root, 'data/inquiries.json'));
+const publicDirectories = [distPath, path.join(root, 'public')];
+if (publicDirectories.some((directory) => inquiryFile === directory || inquiryFile.startsWith(directory + path.sep))) {
+  throw new Error('Inquiry storage must be outside the public asset directories.');
+}
+const store = createInquiryStore(inquiryFile);
+const admin = createAdminAuth({
+  passwordHash: process.env.AQUAHEVAN_ADMIN_PASSWORD_SHA256,
+  secureCookies: process.env.NODE_ENV === 'production',
+});
 
-// Ensure data directory and inquiries.json exists
-const ensureDataFile = () => {
-  const dir = path.dirname(DATA_FILE);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
-  if (!fs.existsSync(DATA_FILE)) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2), 'utf-8');
-  }
-};
+app.disable('x-powered-by');
+app.disable('query parser');
+const trustedProxies = process.env.AQUAHEVAN_TRUST_PROXY;
+if (trustedProxies) app.set('trust proxy', trustedProxies);
+app.use('/api', (req, res, next) => {
+  res.set({
+    'Cache-Control': 'private, no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  next();
+});
+const json = express.json({ limit: '16kb', inflate: false });
 
-ensureDataFile();
-
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-// Helper to read inquiries
-const getInquiries = () => {
-  try {
-    ensureDataFile();
-    const data = fs.readFileSync(DATA_FILE, 'utf-8');
-    return JSON.parse(data || '[]');
-  } catch (err) {
-    console.error('Error reading inquiries:', err);
-    return [];
-  }
-};
-
-// Helper to write inquiries
-const saveInquiries = (inquiries) => {
-  try {
-    ensureDataFile();
-    fs.writeFileSync(DATA_FILE, JSON.stringify(inquiries, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    console.error('Error saving inquiries:', err);
-    return false;
-  }
-};
-
-// API: Health check
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
     company: 'Aquahevan Enterprise',
     location: 'Jamnagar, Gujarat',
     brands: ['MASTERPIECE', 'Aquahevan'],
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
   });
 });
 
-// API: Submit new inquiry
-app.post('/api/inquiries', (req, res) => {
-  try {
-    const { name, phone, email, brand, product, inquiryType, city, message } = req.body;
-
-    if (typeof name !== 'string' || !name.trim() || typeof phone !== 'string' || !phone.trim()) {
-      return res.status(400).json({ success: false, error: 'Name and Phone Number are required.' });
-    }
-
-    const inquiries = getInquiries();
-    const newInquiry = {
-      id: `inq_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email ? email.trim() : '',
-      brand: brand || 'General Inquiry',
-      product: product || 'General',
-      inquiryType: inquiryType || 'Direct Inquiry',
-      city: typeof city === 'string' ? city.trim() : '',
-      message: message ? message.trim() : '',
-      createdAt: new Date().toISOString(),
-    };
-
-    inquiries.unshift(newInquiry); // newest first
-    const saved = saveInquiries(inquiries);
-
-    if (!saved) {
-      return res.status(500).json({ success: false, error: 'Failed to write to local storage.' });
-    }
-
-    console.log(`[INQUIRY RECEIVED] From: ${newInquiry.name} (${newInquiry.phone}) for ${newInquiry.brand}`);
-    return res.status(201).json({
-      success: true,
-      message: 'Inquiry saved successfully! Our team will contact you shortly.',
-      inquiry: newInquiry
-    });
-  } catch (err) {
-    console.error('Error in /api/inquiries POST:', err);
-    return res.status(500).json({ success: false, error: 'Internal server error.' });
+app.post('/api/inquiries', json, (req, res) => {
+  if (!req.is('application/json')) {
+    return res.status(415).json({ success: false, error: 'Send inquiry data as JSON.' });
   }
+  const inquiry = normalizeInquiry(req.body);
+  if (!inquiry) {
+    return res.status(400).json({ success: false, error: 'Enter a valid name and phone number and check the field lengths.' });
+  }
+  const records = store.read();
+  store.write([inquiry, ...records]);
+  return res.status(201).json({ success: true });
 });
 
-// API: Get all inquiries (Admin / Management View)
-app.get('/api/inquiries', (req, res) => {
-  const inquiries = getInquiries();
+app.post('/api/admin/login', admin.requireAdminRequest, json, admin.login);
+app.get('/api/admin/session', admin.requireAdmin, (req, res) => res.json({ success: true }));
+app.post('/api/admin/logout', admin.requireAdminRequest, admin.logout);
+
+app.get('/api/inquiries', admin.requireAdmin, (req, res) => {
+  const inquiries = store.read();
   res.json({ success: true, count: inquiries.length, inquiries });
 });
 
-// API: Delete inquiry
-app.delete('/api/inquiries/:id', (req, res) => {
-  try {
-    const { id } = req.params;
-    let inquiries = getInquiries();
-    const initialLength = inquiries.length;
-    inquiries = inquiries.filter(item => item.id !== id);
-
-    if (inquiries.length === initialLength) {
-      return res.status(404).json({ success: false, error: 'Inquiry not found' });
-    }
-
-    saveInquiries(inquiries);
-    res.json({ success: true, message: 'Inquiry removed.' });
-  } catch (err) {
-    res.status(500).json({ success: false, error: 'Failed to delete inquiry.' });
+app.delete('/api/inquiries/:id', admin.requireAdmin, admin.requireAdminRequest, (req, res) => {
+  const inquiries = store.read();
+  const remaining = inquiries.filter(({ id }) => id !== req.params.id);
+  if (remaining.length === inquiries.length) {
+    return res.status(404).json({ success: false, error: 'Inquiry not found.' });
   }
+  store.write(remaining);
+  return res.json({ success: true });
 });
 
-// API: Export Inquiries to CSV
-app.get('/api/export-inquiries', (req, res) => {
-  try {
-    const inquiries = getInquiries();
-    const headers = ['ID', 'Date', 'Name', 'Phone', 'Email', 'Brand', 'Product', 'Inquiry Type', 'Message'];
-    
-    const rows = inquiries.map(inq => [
-      `"${inq.id}"`,
-      `"${new Date(inq.createdAt).toLocaleString('en-IN')}"`,
-      `"${(inq.name || '').replace(/"/g, '""')}"`,
-      `"${(inq.phone || '').replace(/"/g, '""')}"`,
-      `"${(inq.email || '').replace(/"/g, '""')}"`,
-      `"${(inq.brand || '').replace(/"/g, '""')}"`,
-      `"${(inq.product || '').replace(/"/g, '""')}"`,
-      `"${(inq.inquiryType || '').replace(/"/g, '""')}"`,
-      `"${(inq.message || '').replace(/"/g, '""')}"`
-    ]);
-
-    const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', `attachment; filename=Aquahevan_Inquiries_${Date.now()}.csv`);
-    res.send(csvContent);
-  } catch (err) {
-    res.status(500).json({ success: false, error: 'Failed to export CSV.' });
-  }
+app.get('/api/export-inquiries', admin.requireAdmin, (req, res) => {
+  res.attachment(`Aquahevan_Inquiries_${Date.now()}.csv`);
+  res.send(exportInquiries(store.read()));
 });
 
-// API: Simulate server error for error-page testing
-app.get('/api/test-error', (req, res) => {
+app.get('/api/test-error', admin.requireAdmin, (req, res) => {
   res.status(500).json({
     success: false,
     error: 'Simulated 500 Internal Server Error',
-    message: 'This is a test 500 server error triggered for testing the Aquahevan Error Page.',
-    timestamp: new Date().toISOString()
+    message: 'This is a test of the Aquahevan error page.',
+    timestamp: new Date().toISOString(),
   });
 });
 
+app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'API endpoint not found.' }));
+
 // Serve static frontend in production build
-const distPath = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(distPath)) {
-  app.use('/api', (req, res) => res.status(404).json({ success: false, error: 'API endpoint not found.' }));
   app.get('/404.html', (req, res) => res.status(404).sendFile(path.join(distPath, '404.html')));
   app.get('*', (req, res, next) => {
     const requestPath = req.path;
@@ -192,24 +112,22 @@ if (fs.existsSync(distPath)) {
   app.get('*', (req, res) => {
     res.status(404).sendFile(path.join(distPath, '404.html'));
   });
-
 }
 
-// Global 500 error handler middleware
-app.use((err, req, res, next) => {
-  console.error('[UNHANDLED SERVER ERROR]:', err);
-  res.status(500).json({
-    success: false,
-    error: 'Internal Server Error',
-    message: err?.message || 'Unexpected server fault encountered.',
-    timestamp: new Date().toISOString()
-  });
+app.use((error, req, res, next) => {
+  if (error.type === 'entity.too.large') {
+    return res.status(413).json({ success: false, error: 'Request is too large.' });
+  }
+  if (error.status === 415) {
+    return res.status(415).json({ success: false, error: 'Unsupported request encoding.' });
+  }
+  if (error.status === 400 && error.type === 'entity.parse.failed') {
+    return res.status(400).json({ success: false, error: 'Invalid JSON.' });
+  }
+  console.error('Aquahevan request failed:', error.code || error.name);
+  return res.status(500).json({ success: false, error: 'Internal server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`=========================================`);
-  console.log(` Aquahevan Enterprise Server Active`);
-  console.log(` Running on: http://localhost:${PORT}`);
-  console.log(` Location: Jamnagar, Gujarat, India`);
-  console.log(`=========================================`);
+const server = app.listen(port, () => {
+  console.log(`Aquahevan Enterprise server listening on port ${server.address().port}`);
 });

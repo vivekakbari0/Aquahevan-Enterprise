@@ -32,3 +32,7 @@ Thumbs.db
 *.sln
 *.sw?
 .gemini/
+
+# Private inquiry records
+/data/inquiries.json
+/.env.*

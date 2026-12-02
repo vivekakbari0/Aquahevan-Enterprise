@@ -19,7 +19,7 @@ export default function About({ onInquire }) {
           </h1>
           <div className="gold-divider gold-divider-center"></div>
           <p style={{ maxWidth: '760px', margin: '0 auto', color: '#cbd5e1', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            Rooted in Jamnagar — the internationally recognized <em>Brass City of India</em> — Aquahevan Enterprise stands at the intersection of traditional brass metallurgy and modern high-precision engineering.
+            Aquahevan Enterprise is a manufacturer, wholesaler and retailer of bathroom fittings and Masterpiece Brass Hardware in Dared, Jamnagar, Gujarat.
           </p>
         </div>
       </section>
@@ -30,13 +30,13 @@ export default function About({ onInquire }) {
           <div>
             <span className="badge-gold" style={{ marginBottom: '1rem' }}>Direct Factory Lineage</span>
             <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', marginBottom: '1.25rem', fontFamily: 'var(--font-serif)' }}>
-              From Molten Virgin Brass to Architectural Elegance
+              Bathroom Fittings and Hardware from Jamnagar
             </h2>
             <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-              Founded with the vision to deliver uncompromising quality directly from the factory floor, <strong>Aquahevan Enterprise</strong> is driven by <strong>Vivek Akbari</strong> in Jamnagar, Gujarat.
+              <strong>Aquahevan Enterprise</strong> serves trade and retail customers from Jamnagar, Gujarat.
             </p>
             <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.8, marginBottom: '1.75rem' }}>
-              Unlike trading houses or intermediaries, we maintain complete end-to-end control over our manufacturing processes: from raw ingot smelting and gravity die casting to robotic CNC milling, multi-tier hand buffing, and advanced PVD electro-coating.
+              Our product range includes showers, body jets, faucets, plumbing accessories and Masterpiece Brass Hardware. Contact our team for current model and ordering information.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
@@ -46,15 +46,15 @@ export default function About({ onInquire }) {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>100% Solid Brass Casting with Zero Porosity</span>
+                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Masterpiece Brass Hardware</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Multi-Stage Triple Layer Electroplating Protection</span>
+                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Aquahevan Bathroom Fittings and Plumbing Accessories</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Complete Dealer & Distributor Network Empowerment</span>
+                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Wholesale and Retail Inquiries</span>
               </div>
             </div>
 
@@ -89,7 +89,7 @@ export default function About({ onInquire }) {
                 </span>
               </div>
               <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
-                The epicenter of world-class brass manufacturing, hardware exports, and precision metallurgy.
+                GIDC Phase 2, Dared
               </p>
             </div>
           </div>
@@ -100,12 +100,12 @@ export default function About({ onInquire }) {
       <section className="section-spacing" style={{ background: 'rgba(13, 16, 23, 0.75)', borderTop: '1px solid var(--border-dark)', borderBottom: '1px solid var(--border-dark)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem auto' }}>
-            <span className="badge-gold">Quality Assured</span>
+            <span className="badge-gold">Product and Trade Information</span>
             <h2 style={{ fontSize: 'clamp(1.9rem, 3vw, 2.4rem)', marginTop: '0.5rem', marginBottom: '0.75rem' }}>
-              The 3 Pillars of Aquahevan Craftsmanship
+              Planning Your Product Inquiry
             </h2>
             <p style={{ color: 'var(--text-muted)' }}>
-              How our products consistently exceed industry benchmarks in durability, aesthetics, and tactile luxury.
+              Share your requirements with our Jamnagar team before you order.
             </p>
           </div>
 
@@ -115,10 +115,10 @@ export default function About({ onInquire }) {
                 <Flame size={24} color="var(--accent-champagne)" />
               </div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                1. Virgin Grade Alloy Smelting
+                Materials and Dimensions
               </h3>
               <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                We use pure IS 319 Grade-I brass ingots and marine-grade SS-304. This guarantees zero micro-voids, optimal tensile strength, and superior resistance to mechanical fatigue.
+                Identify the model you are considering and ask for its material, dimensions and installation details.
               </p>
             </div>
 
@@ -127,10 +127,10 @@ export default function About({ onInquire }) {
                 <Layers size={24} color="#72b3d8" />
               </div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                2. Triple PVD Electro-Coating
+                Finish Options
               </h3>
               <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                Our 3-tier coating process (Nickel base + Chromium / Titanium PVD + Baked Anti-Tarnish Lacquer) forms a molecular bond that repels oxidation, saltwater air, and harsh cleaning agents.
+                Ask which finishes are available for the model you have selected.
               </p>
             </div>
 
@@ -139,10 +139,10 @@ export default function About({ onInquire }) {
                 <BadgeCheck size={24} color="#4ade80" />
               </div>
               <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                3. 100% Replacement Guarantee
+                Order Details
               </h3>
               <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                Every single handle, lock, shower, and faucet undergoes manual quality inspection. We back every unit with an unconditional replacement guarantee on manufacturing defects.
+                Contact our team to confirm availability, quantities and any applicable terms before placing an order.
               </p>
             </div>
           </div>
@@ -153,12 +153,12 @@ export default function About({ onInquire }) {
       <section className="container section-spacing">
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--accent-border)', borderRadius: 'var(--radius-md)', padding: 'clamp(2rem, 4vw, 3.5rem)', position: 'relative', overflow: 'hidden' }}>
           <div style={{ maxWidth: '750px' }}>
-            <span className="badge-gold" style={{ marginBottom: '1rem' }}>Leadership & Vision</span>
+            <span className="badge-gold" style={{ marginBottom: '1rem' }}>Factory Contact</span>
             <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', marginBottom: '1rem', fontFamily: 'var(--font-serif)' }}>
-              "Quality is Not an Accident, It is Pure Factory Discipline."
+              Talk to Our Jamnagar Team
             </h2>
             <p style={{ fontSize: '1.05rem', color: '#cbd5e1', lineHeight: 1.8, marginBottom: '2rem' }}>
-              "At Aquahevan Enterprise, our goal has always been crystal clear: create hardware and bath fittings so robust and beautiful that dealers sell them with pride, and architects specify them with complete confidence. When you deal with Aquahevan, you deal directly with the factory that shapes the metal."
+              We welcome inquiries from retail customers, dealers, architects and project teams. Tell us what you need and which products you are considering.
             </p>
             <div>
               <div style={{ fontSize: '1.2rem', fontWeight: '700', color: '#f8fafc' }}>

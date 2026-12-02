@@ -22,26 +22,12 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
         <div>
           <div className="product-category-sub">{product.category}</div>
           <h3 className="product-title">{product.name}</h3>
-          <p className="product-desc">{product.tagline || product.description}</p>
-          
-          {/* Finishes Available */}
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>
-              Finishes Available:
+          <p className="product-desc">Contact Aquahevan for model details and availability.</p>
+          {product.photoReview && (
+            <div className="product-spec-pills" style={{ marginBottom: '1.25rem' }}>
+              <span className="spec-pill">Photo and model under review</span>
             </div>
-            <div className="product-spec-pills">
-              {product.finishes.slice(0, 3).map((finish, idx) => (
-                <span key={idx} className="spec-pill">
-                  {finish}
-                </span>
-              ))}
-              {product.finishes.length > 3 && (
-                <span className="spec-pill" style={{ color: 'var(--accent-champagne)' }}>
-                  +{product.finishes.length - 3} more
-                </span>
-              )}
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Action Buttons */}

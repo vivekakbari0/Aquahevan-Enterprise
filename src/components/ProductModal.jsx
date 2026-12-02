@@ -63,53 +63,26 @@ export default function ProductModal({ product, onClose, onInquire }) {
                 {product.name}
               </h2>
               <p className="product-modal-desc">
-                {product.description}
+                Ask the Aquahevan team for current product information before ordering.
               </p>
-
-              {/* Specifications Block */}
-              <div className="product-modal-specs">
-                <div className="product-modal-spec-row">
-                  <strong>Material:</strong> {product.material}
+              {product.photoReview && (
+                <div className="product-modal-specs">
+                  <p className="product-modal-spec-row">
+                    Photo and model under review. Please confirm the model with us before ordering.
+                  </p>
                 </div>
-                {product.sizes && (
-                  <div className="product-modal-spec-row">
-                    <strong>Sizes / Options:</strong> {product.sizes.join(', ')}
-                  </div>
-                )}
+              )}
+              <div className="product-modal-section">
+                <div className="product-modal-section-title">Product Inquiry</div>
+                <div className="product-modal-features-list">
+                  {['Dimensions and compatibility', 'Materials and finish options', 'Availability and order details'].map((topic) => (
+                    <div key={topic} className="product-modal-feature-item">
+                      <CheckCircle2 size={14} color="var(--accent-champagne)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <span>{topic}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              {/* Finishes List */}
-              {product.finishes && product.finishes.length > 0 && (
-                <div className="product-modal-section">
-                  <div className="product-modal-section-title">
-                    Available Finishes
-                  </div>
-                  <div className="product-modal-finishes-list">
-                    {product.finishes.map((finish, idx) => (
-                      <span key={idx} className="spec-pill" style={{ color: '#e2e8f0' }}>
-                        {finish}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Key Features */}
-              {product.features && product.features.length > 0 && (
-                <div className="product-modal-section">
-                  <div className="product-modal-section-title">
-                    Engineering Highlights
-                  </div>
-                  <div className="product-modal-features-list">
-                    {product.features.map((feat, idx) => (
-                      <div key={idx} className="product-modal-feature-item">
-                        <CheckCircle2 size={14} color="var(--accent-champagne)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Direct Inquire & WhatsApp CTA */}
