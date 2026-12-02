@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { companyInfo, whatsappLink } from '../data/companyData';
 import CustomSelect from './CustomSelect';
-import { submitInquiry } from '../utils/inquiryService';
+import { inquiryWhatsAppUrl, submitInquiry } from '../utils/inquiryService';
 
 export default function InquiryModal({ initialData, onClose }) {
   const [formData, setFormData] = useState({
@@ -39,33 +38,21 @@ export default function InquiryModal({ initialData, onClose }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) {
-      setError('Please provide both your Name and Contact Phone Number.');
-      return;
-    }
+  const whatsappUrl = inquiryWhatsAppUrl(formData);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const honeypot = event.currentTarget.elements.namedItem('_honey').value;
     setLoading(true);
     setError('');
 
     try {
-      const honeypot = e.currentTarget.elements.namedItem('_honey').value;
-      const res = await submitInquiry(formData, honeypot);
-      if (res.success) {
-        setSubmitted(true);
-      } else {
-        setError('We could not send your inquiry. Check your phone number or contact us directly.');
-      }
-    } catch {
-      setError('We could not send your inquiry. Check your phone number or contact us directly.');
+      const result = await submitInquiry(formData, honeypot);
+      if (result.success) setSubmitted(true);
+      else setError(result.message);
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleSendToWhatsApp = () => {
-    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am sending a factory inquiry from your website:\n• Name: ${formData.name || 'Visitor'}\n• Phone: ${formData.phone}\n• Email: ${formData.email || 'N/A'}\n• Brand: ${formData.brand}\n• Product / Requirement: ${formData.product}\n• Type: ${formData.inquiryType}\n• Message: ${formData.message || 'Please send catalog & factory pricing.'}`), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -88,15 +75,16 @@ export default function InquiryModal({ initialData, onClose }) {
             </p>
 
             <div className="form-actions-row" style={{ flexDirection: 'column' }}>
-              <button
-                type="button"
+              <a
                 className="btn-whatsapp"
-                onClick={handleSendToWhatsApp}
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{ width: '100%', justifyContent: 'center' }}
               >
                 <MessageSquare size={16} />
-                <span>Open in WhatsApp for Instant Response</span>
-              </button>
+                <span>Open in WhatsApp</span>
+              </a>
 
               <button
                 type="button"
@@ -117,13 +105,15 @@ export default function InquiryModal({ initialData, onClose }) {
               Connect with Aquahevan
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-              Ask about products or trade orders. Your inquiry details are sent through FormSubmit.
+              Ask about products or trade orders by email or WhatsApp.
             </p>
 
             {error && (
               <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-                {error}{' '}
-                <a href={companyInfo.emailUrl}>Email us</a> or <a href={companyInfo.callUrl}>call {companyInfo.phoneDisplay}</a>.
+                <p>{error}</p>
+                <a className="btn-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageSquare size={16} /> Continue on WhatsApp
+                </a>
               </div>
             )}
 
@@ -226,15 +216,16 @@ export default function InquiryModal({ initialData, onClose }) {
                   <span>{loading ? 'Submitting...' : 'Submit to Factory'}</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleSendToWhatsApp}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-whatsapp"
                   title="Send via WhatsApp"
                 >
                   <MessageSquare size={16} />
                   <span>WhatsApp</span>
-                </button>
+                </a>
               </div>
             </form>
           </div>

@@ -8,9 +8,9 @@ import {
   CheckCircle2, 
   Building2 
 } from 'lucide-react';
-import { companyInfo, whatsappLink } from '../data/companyData';
+import { companyInfo } from '../data/companyData';
 import CustomSelect from '../components/CustomSelect';
-import { submitInquiry } from '../utils/inquiryService';
+import { inquiryWhatsAppUrl, submitInquiry } from '../utils/inquiryService';
 
 const InstagramIcon = ({ size = 18, ...props }) => (
   <svg
@@ -50,33 +50,21 @@ export default function Contact() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim()) {
-      setError('Please provide your Name and Mobile Number.');
-      return;
-    }
+  const whatsappUrl = inquiryWhatsAppUrl(formData);
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const honeypot = event.currentTarget.elements.namedItem('_honey').value;
     setLoading(true);
     setError('');
 
     try {
-      const honeypot = e.currentTarget.elements.namedItem('_honey').value;
-      const res = await submitInquiry(formData, honeypot);
-      if (res.success) {
-        setSubmitted(true);
-      } else {
-        setError('We could not send your inquiry. Check your phone number or contact us directly.');
-      }
-    } catch {
-      setError('We could not send your inquiry. Check your phone number or contact us directly.');
+      const result = await submitInquiry(formData, honeypot);
+      if (result.success) setSubmitted(true);
+      else setError(result.message);
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleWhatsAppSend = () => {
-    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am contacting you from the official website:\n• Name: ${formData.name || 'Visitor'}\n• Phone: ${formData.phone || 'N/A'}\n• City: ${formData.city || 'N/A'}\n• Brand: ${formData.brand}\n• Product Requirement: ${formData.product}\n• Inquiry Type: ${formData.inquiryType}\n• Message: ${formData.message || 'Please send catalog and factory dealer terms.'}`), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -222,15 +210,16 @@ export default function Contact() {
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    <button
-                      type="button"
+                    <a
                       className="btn-whatsapp"
-                      onClick={handleWhatsAppSend}
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       style={{ width: '100%', justifyContent: 'center' }}
                     >
                       <MessageSquare size={16} />
                       <span>Send a Copy via WhatsApp Directly</span>
-                    </button>
+                    </a>
 
                     <button
                       type="button"
@@ -262,13 +251,16 @@ export default function Contact() {
                       Send Direct Requirement
                     </h2>
                     <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
-                      Your inquiry details are sent to Aquahevan Enterprise through FormSubmit.
+                      Send your inquiry to Aquahevan Enterprise by email or WhatsApp.
                     </p>
                   </div>
 
                   {error && (
                     <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-                      {error}
+                      <p>{error}</p>
+                      <a className="btn-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <MessageSquare size={16} /> Continue on WhatsApp
+                      </a>
                     </div>
                   )}
 
@@ -385,15 +377,16 @@ export default function Contact() {
                         <span>{loading ? 'Sending Inquiry...' : 'Submit Inquiry to Factory'}</span>
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={handleWhatsAppSend}
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="btn-whatsapp"
                         title="Send directly over WhatsApp"
                       >
                         <MessageSquare size={16} />
                         <span>WhatsApp</span>
-                      </button>
+                      </a>
                     </div>
                   </form>
                 </div>
