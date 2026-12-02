@@ -36,7 +36,7 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
             type="button"
             className="btn-inquire"
             onClick={() => onInquire({ brand: product.brand, product: product.name })}
-            aria-label={`Inquire about ${product.name}`}
+            aria-label={`Inquire Product: ${product.name}`}
           >
             <Send size={14} />
             <span>Inquire Product</span>

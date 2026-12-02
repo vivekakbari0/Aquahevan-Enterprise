@@ -39,14 +39,10 @@ export default function ErrorPage({
     const startTime = performance.now();
 
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
-
-      const res = await fetch('/api/health', { 
-        method: 'GET',
-        signal: controller.signal 
+      const res = await fetch('/', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(4000),
       });
-      clearTimeout(timeoutId);
 
       const duration = Math.round(performance.now() - startTime);
 
@@ -125,21 +121,20 @@ export default function ErrorPage({
           {/* Error Description (Hindi & English) */}
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--border-dark)', borderRadius: 'var(--radius-sm)', padding: '1.25rem', marginBottom: '2rem', textAlign: 'left' }}>
             <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '0.75rem' }}>
-              We are currently experiencing a temporary communication issue with our factory backend server in Jamnagar. 
-              Your data is safe and our engineering desk is actively monitoring the status.
+              There was a problem loading the website. You can retry or contact Aquahevan Enterprise directly.
             </p>
             <p style={{ fontSize: '0.88rem', color: 'var(--accent-champagne-light)', lineHeight: 1.6 }}>
               {errorMessage}
             </p>
           </div>
 
-          {/* Real-time Server Health Diagnostics Widget */}
+          {/* Real-time Website Status Diagnostics Widget */}
           <div style={{ background: 'rgba(16, 20, 28, 0.65)', border: '1px solid var(--accent-border)', borderRadius: 'var(--radius-sm)', padding: '1.25rem', marginBottom: '2rem', textAlign: 'left' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Activity size={16} color="var(--accent-champagne)" />
                 <span style={{ fontWeight: '600', fontSize: '0.88rem', color: '#f8fafc' }}>
-                  Live Factory Server Diagnostics
+                  Website Connection Status
                 </span>
               </div>
               
@@ -149,7 +144,7 @@ export default function ErrorPage({
                 disabled={checkingServer}
                 className="btn-secondary"
                 style={{ padding: '0.35rem 0.85rem', fontSize: '0.78rem' }}
-                title="Ping server status"
+                title="Check website status"
               >
                 <RefreshCw size={12} className={checkingServer ? 'spin-animation' : ''} />
                 <span>{checkingServer ? 'Pinging...' : 'Check Status'}</span>
@@ -159,7 +154,7 @@ export default function ErrorPage({
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem', fontSize: '0.82rem' }}>
               {/* Status Indicator */}
               <div>
-                <span style={{ color: '#94a3b8', display: 'block', marginBottom: '0.2rem' }}>Server Health</span>
+                <span style={{ color: '#94a3b8', display: 'block', marginBottom: '0.2rem' }}>Website Status</span>
                 <div>
                   {serverStatus === 'checking' && <span style={{ color: '#fcd34d' }}>Testing Connection...</span>}
                   {serverStatus === 'online' && <span style={{ color: '#4ade80', display: 'flex', alignItems: 'center', gap: '0.3rem' }}><CheckCircle2 size={13} /> Online ({latency}ms)</span>}
@@ -171,7 +166,7 @@ export default function ErrorPage({
               {/* Endpoint */}
               <div>
                 <span style={{ color: '#94a3b8', display: 'block', marginBottom: '0.2rem' }}>Monitored Service</span>
-                <span style={{ color: '#cbd5e1' }}>/api/health</span>
+                <span style={{ color: '#cbd5e1' }}>Homepage</span>
               </div>
 
               {/* Node Location */}

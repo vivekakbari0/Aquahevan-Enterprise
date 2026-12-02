@@ -1,4 +1,5 @@
 const phone = '+918511657132';
+const email = 'aquahevanenterprise@gmail.com';
 const streetAddress = 'Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared';
 
 export function whatsappLink(message) {
@@ -11,7 +12,8 @@ export const companyInfo = {
   subTagline: "Direct Factory Manufacturer & Supplier | Jamnagar, Gujarat",
   location: "Jamnagar, Gujarat, India",
   website: 'https://aquahevan-enterprise.vercel.app',
-  mapUrl: 'https://maps.app.goo.gl/XiQeHSAWTaRwbY5EA',
+  mapUrl: 'https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac',
+  mapEmbedUrl: 'https://maps.google.com/maps?cid=14496648221512948145&output=embed',
   address: {
     streetAddress,
     addressLocality: 'Jamnagar',
@@ -23,11 +25,13 @@ export const companyInfo = {
   contactPerson: "Vivek Akbari",
   designation: "Founder & Managing Director",
   phone,
+  callUrl: `tel:${phone}`,
   phoneDisplay: '+91 8511657132',
   whatsappUrl: whatsappLink('Hello Aquahevan Enterprise, I am interested in your products.'),
   instagram: "https://www.instagram.com/aquahevanenterprise?stkn=NDlvbTB2eG42Z2Q1",
   instagramHandle: "@aquahevanenterprise",
-  email: "aquahevanenterprise@gmail.com",
+  email,
+  emailUrl: `mailto:${email}`,
   businessType: "Manufacturing, Wholesale and Retail",
   manufacturingHub: "Jamnagar — The Brass City of India",
   yearEstablished: "2018",

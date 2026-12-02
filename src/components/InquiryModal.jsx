@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { whatsappLink } from '../data/companyData';
+import { companyInfo, whatsappLink } from '../data/companyData';
 import CustomSelect from './CustomSelect';
 import { submitInquiry } from '../utils/inquiryService';
 
@@ -50,14 +50,15 @@ export default function InquiryModal({ initialData, onClose }) {
     setError('');
 
     try {
-      const res = await submitInquiry(formData);
+      const honeypot = e.currentTarget.elements.namedItem('_honey').value;
+      const res = await submitInquiry(formData, honeypot);
       if (res.success) {
         setSubmitted(true);
       } else {
-        setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
+        setError('We could not send your inquiry. Check your phone number or contact us directly.');
       }
     } catch {
-      setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
+      setError('We could not send your inquiry. Check your phone number or contact us directly.');
     } finally {
       setLoading(false);
     }
@@ -80,7 +81,7 @@ export default function InquiryModal({ initialData, onClose }) {
               <CheckCircle2 size={36} color="var(--accent-champagne)" />
             </div>
             <h2 id="inquiry-dialog-title" style={{ fontSize: '1.75rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
-              Inquiry Received
+              Inquiry Submitted
             </h2>
             <p style={{ color: '#cbd5e1', fontSize: '0.95rem', marginBottom: '2rem', lineHeight: 1.6 }}>
               Thank you for reaching out to <strong>Aquahevan Enterprise</strong>. You can follow up with our Jamnagar team on WhatsApp.
@@ -116,16 +117,18 @@ export default function InquiryModal({ initialData, onClose }) {
               Connect with Aquahevan
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-              Request technical catalogs, dealer partnerships, and factory direct quotations from Jamnagar.
+              Ask about products or trade orders. Your inquiry details are sent through FormSubmit.
             </p>
 
             {error && (
               <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-                {error} <button type="button" onClick={handleSendToWhatsApp} className="btn-whatsapp">Open WhatsApp</button>
+                {error}{' '}
+                <a href={companyInfo.emailUrl}>Email us</a> or <a href={companyInfo.callUrl}>call {companyInfo.phoneDisplay}</a>.
               </div>
             )}
 
             <form method="post" onSubmit={handleSubmit}>
+              <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
               <div className="form-grid-2">
                 <div>
                   <label htmlFor="inquiry-name" className="form-label">Full Name *</label>
@@ -133,6 +136,7 @@ export default function InquiryModal({ initialData, onClose }) {
                     type="text"
                     id="inquiry-name"
                     name="name"
+                    maxLength={120}
                     required
                     placeholder="e.g. Rahul Sharma"
                     value={formData.name}
@@ -146,6 +150,7 @@ export default function InquiryModal({ initialData, onClose }) {
                     type="tel"
                     id="inquiry-phone"
                     name="phone"
+                    maxLength={32}
                     required
                     placeholder="+91 98765 43210"
                     value={formData.phone}
@@ -162,6 +167,7 @@ export default function InquiryModal({ initialData, onClose }) {
                     type="email"
                     id="inquiry-email"
                     name="email"
+                    maxLength={254}
                     placeholder="rahul.sharma@example.com"
                     value={formData.email}
                     onChange={handleChange}
@@ -188,6 +194,7 @@ export default function InquiryModal({ initialData, onClose }) {
                   type="text"
                   id="inquiry-product"
                   name="product"
+                  maxLength={250}
                   value={formData.product}
                   onChange={handleChange}
                   className="form-input"
@@ -199,6 +206,7 @@ export default function InquiryModal({ initialData, onClose }) {
                 <textarea
                   id="inquiry-message"
                   name="message"
+                  maxLength={4000}
                   placeholder="Provide any quantity requirements, city/state, or specific finishes..."
                   value={formData.message}
                   onChange={handleChange}

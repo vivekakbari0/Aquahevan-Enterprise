@@ -108,13 +108,13 @@ export default function Footer() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <Phone size={16} color="var(--accent-champagne)" />
-                <a href={`tel:${companyInfo.phone}`} style={{ color: '#f8fafc' }}>
+                <a href={companyInfo.callUrl} style={{ color: '#f8fafc' }}>
                   {companyInfo.phoneDisplay} (Vivek Akbari)
                 </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <Mail size={16} color="var(--accent-champagne)" />
-                <a href={`mailto:${companyInfo.email}`} style={{ color: '#f8fafc' }}>
+                <a href={companyInfo.emailUrl} style={{ color: '#f8fafc' }}>
                   {companyInfo.email}
                 </a>
               </div>

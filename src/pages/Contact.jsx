@@ -61,14 +61,15 @@ export default function Contact() {
     setError('');
 
     try {
-      const res = await submitInquiry(formData);
+      const honeypot = e.currentTarget.elements.namedItem('_honey').value;
+      const res = await submitInquiry(formData, honeypot);
       if (res.success) {
         setSubmitted(true);
       } else {
-        setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
+        setError('We could not send your inquiry. Check your phone number or contact us directly.');
       }
     } catch {
-      setError('We could not send your inquiry. Please try again or contact us on WhatsApp.');
+      setError('We could not send your inquiry. Check your phone number or contact us directly.');
     } finally {
       setLoading(false);
     }
@@ -119,7 +120,7 @@ export default function Contact() {
                       Call & WhatsApp
                     </div>
                     <a
-                      href={`tel:${companyInfo.phone}`}
+                      href={companyInfo.callUrl}
                       style={{ fontSize: '1.1rem', fontWeight: '600', color: '#f8fafc', display: 'block', marginTop: '0.15rem' }}
                     >
                       {companyInfo.phoneDisplay}
@@ -137,7 +138,7 @@ export default function Contact() {
                       Official Email
                     </div>
                     <a
-                      href={`mailto:${companyInfo.email}`}
+                      href={companyInfo.emailUrl}
                       style={{ fontSize: '1rem', fontWeight: '600', color: '#f8fafc', display: 'block', marginTop: '0.15rem' }}
                     >
                       {companyInfo.email}
@@ -214,7 +215,7 @@ export default function Contact() {
                     <CheckCircle2 size={36} color="var(--accent-champagne)" />
                   </div>
                   <h2 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
-                    Inquiry Submitted Successfully
+                    Inquiry Submitted
                   </h2>
                   <p style={{ color: '#cbd5e1', fontSize: '1rem', marginBottom: '2rem', lineHeight: 1.6 }}>
                     Thank you for contacting Aquahevan Enterprise. You can also follow up with our Jamnagar team on WhatsApp.
@@ -261,7 +262,7 @@ export default function Contact() {
                       Send Direct Requirement
                     </h2>
                     <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
-                      All submissions are recorded directly for immediate factory review.
+                      Your inquiry details are sent to Aquahevan Enterprise through FormSubmit.
                     </p>
                   </div>
 
@@ -272,6 +273,7 @@ export default function Contact() {
                   )}
 
                   <form method="post" onSubmit={handleSubmit}>
+                    <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
                     <div className="form-grid-2">
                       <div>
                         <label htmlFor="contact-name" className="form-label">Full Name *</label>
@@ -279,6 +281,7 @@ export default function Contact() {
                           type="text"
                           id="contact-name"
                           name="name"
+                          maxLength={120}
                           required
                           placeholder="e.g. Rahul Sharma"
                           value={formData.name}
@@ -292,6 +295,7 @@ export default function Contact() {
                           type="tel"
                           id="contact-phone"
                           name="phone"
+                          maxLength={32}
                           required
                           placeholder="+91 98765 43210"
                           value={formData.phone}
@@ -308,6 +312,7 @@ export default function Contact() {
                           type="email"
                           id="contact-email"
                           name="email"
+                          maxLength={254}
                           placeholder="rahul.sharma@example.com"
                           value={formData.email}
                           onChange={handleChange}
@@ -320,6 +325,7 @@ export default function Contact() {
                           type="text"
                           id="contact-city"
                           name="city"
+                          maxLength={150}
                           placeholder="e.g. Mumbai, Maharashtra"
                           value={formData.city}
                           onChange={handleChange}
@@ -359,6 +365,7 @@ export default function Contact() {
                       <textarea
                         id="contact-message"
                         name="message"
+                        maxLength={4000}
                         placeholder="Tell us about the products you are interested in, quantity estimates, or dealership region..."
                         value={formData.message}
                         onChange={handleChange}
@@ -375,7 +382,7 @@ export default function Contact() {
                         style={{ flex: 1, minWidth: '200px', justifyContent: 'center' }}
                       >
                         <Send size={16} />
-                        <span>{loading ? 'Saving Inquiry...' : 'Submit Inquiry to Factory'}</span>
+                        <span>{loading ? 'Sending Inquiry...' : 'Submit Inquiry to Factory'}</span>
                       </button>
 
                       <button
@@ -414,7 +421,7 @@ export default function Contact() {
           <div style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-sm)', overflow: 'hidden', border: '1px solid var(--border-dark)' }}>
             <iframe
               title="Aquahevan Enterprise Jamnagar Location"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(companyInfo.name + ", " + companyInfo.fullAddress)}&output=embed`}
+              src={companyInfo.mapEmbedUrl}
               width="100%"
               height="100%"
               style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)' }}

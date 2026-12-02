@@ -19,6 +19,7 @@ const schema = {
       image: logo,
       logo,
       telephone: companyInfo.phone,
+      email: companyInfo.email,
       description: pages.home.description,
       address: { '@type': 'PostalAddress', ...companyInfo.address },
       hasMap: companyInfo.mapUrl,

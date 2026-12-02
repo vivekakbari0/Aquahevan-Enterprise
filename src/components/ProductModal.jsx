@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { whatsappLink } from '../data/companyData';
+import { X, Send, CheckCircle2, MessageSquare, Mail, Phone } from 'lucide-react';
+import { companyInfo, whatsappLink } from '../data/companyData';
 
 export default function ProductModal({ product, onClose, onInquire }) {
   if (!product) return null;
@@ -23,9 +23,8 @@ export default function ProductModal({ product, onClose, onInquire }) {
     };
   }, [onClose]);
 
-  const handleWhatsAppDirect = () => {
-    window.open(whatsappLink(`Hello Vivek Ji (Aquahevan Enterprise),\n\nI am viewing your website product:\n• Brand: ${product.brand}\n• Product: ${product.name}\n• Category: ${product.category}\n\nPlease share the technical specifications, catalog and factory dealer terms.`), '_blank', 'noopener,noreferrer');
-  };
+  const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${product.name} (${product.brand}). Please share current product details and availability.`;
+  const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -100,15 +99,20 @@ export default function ProductModal({ product, onClose, onInquire }) {
                 <span>Send Factory Inquiry</span>
               </button>
 
-              <button
-                type="button"
+              <a
                 className="btn-whatsapp"
                 style={{ width: '100%', justifyContent: 'center' }}
-                onClick={handleWhatsAppDirect}
+                href={whatsappLink(inquiryMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <MessageSquare size={15} />
                 <span>Direct WhatsApp Inquiry</span>
-              </button>
+              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                <a className="btn-secondary" href={productEmail}><Mail size={15} /> Email</a>
+                <a className="btn-secondary" href={companyInfo.callUrl}><Phone size={15} /> Call</a>
+              </div>
             </div>
           </div>
         </div>

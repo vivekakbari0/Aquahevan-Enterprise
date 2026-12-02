@@ -97,7 +97,7 @@ export default function Navbar({ activePage, onOpenInquiry }) {
 
           <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <a
-              href={`tel:${companyInfo.phone}`}
+              href={companyInfo.callUrl}
               className="btn-secondary"
               style={{ width: '100%', justifyContent: 'center' }}
             >

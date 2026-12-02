@@ -1,64 +1,42 @@
 import { companyInfo } from '../data/companyData.js';
 
-export async function submitInquiry(formData) {
-  if (!formData.name?.trim() || !formData.phone?.trim()) return { success: false };
+export async function submitInquiry(formData, honeypot = '') {
+  const name = formData.name?.trim();
+  const phone = formData.phone?.trim();
+  const digits = phone?.replace(/\D/g, '').length ?? 0;
+  if (!name || !/^\+?[\d(). -]+$/.test(phone || '') || digits < 7 || digits > 15 || honeypot) {
+    return { success: false };
+  }
 
-  const timestamp = new Date().toLocaleString('en-IN', { 
-    timeZone: 'Asia/Kolkata',
-    day: '2-digit', 
-    month: 'short', 
-    year: 'numeric', 
-    hour: '2-digit', 
-    minute: '2-digit',
-    hour12: true 
-  });
-
-  const inquiry = {
-    name: formData.name ? formData.name.trim() : '',
-    phone: formData.phone ? formData.phone.trim() : '',
-    email: formData.email ? formData.email.trim() : '',
-    brand: formData.brand || 'MASTERPIECE Brass Hardware',
-    product: formData.product || 'General Catalog Inquiry',
-    inquiryType: formData.inquiryType || 'Dealer / Distribution',
-    city: formData.city ? formData.city.trim() : '',
-    message: formData.message ? formData.message.trim() : ''
-  };
-
-  const emailPayload = {
+  const payload = {
     _subject: 'New Factory Inquiry - Aquahevan Website',
     _template: 'table',
-    _captcha: 'false',
-    'Customer Name': inquiry.name,
-    'Mobile / WhatsApp': inquiry.phone,
-    'Email Address': inquiry.email || 'Not Provided',
-    'City & State': inquiry.city || 'Not Provided',
-    'Brand Interested': inquiry.brand,
-    'Product / Requirement': inquiry.product,
-    'Inquiry Type': inquiry.inquiryType,
-    'Message / Specifications': inquiry.message || 'Standard inquiry received from website.',
-    'Submitted At': timestamp
+    _honey: '',
+    name,
+    phone,
+    email: formData.email?.trim() || '',
+    city: formData.city?.trim() || '',
+    brand: formData.brand,
+    product: formData.product?.trim(),
+    inquiryType: formData.inquiryType,
+    message: formData.message?.trim() || '',
   };
 
-  const [backend, email] = await Promise.all([
-    postInquiry('/api/inquiries', inquiry),
-    postInquiry(`https://formsubmit.co/ajax/${companyInfo.email}`, emailPayload),
-  ]);
-  return { success: backend || email };
-}
-
-async function postInquiry(url, payload) {
   try {
-    const response = await fetch(url, {
+    const response = await fetch(`https://formsubmit.co/ajax/${companyInfo.email}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(12000),
     });
-    if (!response.ok) return false;
+
+    if (!response.ok) return { success: false };
 
     const data = await response.json();
-    return data.success === true || data.success === 'true';
+    const accepted = data?.success === true || data?.success === 'true';
+    const activationPending = /not activated|needs? activation|activate your form|activation email|confirm your email/i.test(data?.message || '');
+    return { success: accepted && !activationPending };
   } catch {
-    return false;
+    return { success: false };
   }
 }
