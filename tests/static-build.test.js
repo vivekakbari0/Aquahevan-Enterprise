@@ -5,8 +5,6 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { preview } from 'vite';
 import { companyInfo } from '../src/data/companyData.js';
-import { masterpieceCategories, masterpieceProducts } from '../src/data/masterpiece.js';
-import { productsData } from '../src/data/productsData.js';
 import { pages } from '../src/data/pages.js';
 
 test('Vercel uses the full build and maps each non-homepage URL to its prerendered HTML', async () => {
@@ -29,7 +27,7 @@ test('Vercel uses the full build and maps each non-homepage URL to its prerender
   }
 });
 
-test('serves all prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
+test('serves eight prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {
     httpServer.closeAllConnections();
@@ -64,8 +62,8 @@ test('serves all prerendered public URLs with canonical metadata and consistent 
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
-  assert.equal(titles.size, Object.keys(pages).length);
-  assert.equal(descriptions.size, Object.keys(pages).length);
+  assert.equal(titles.size, 8);
+  assert.equal(descriptions.size, 8);
 
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   assert.deepEqual(
@@ -76,7 +74,7 @@ test('serves all prerendered public URLs with canonical metadata and consistent 
   assert.ok(robots.includes(`Sitemap: ${companyInfo.website}/sitemap.xml`));
   const notFound = await readFile('dist/404.html', 'utf8');
   assert.match(notFound, /content="noindex, follow"/);
-  for (const path of ['/masterpiece/not-a-catalogue-product', '/masterpiece/not-a-catalogue-product.html', '/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
+  for (const path of ['/masterpiece', '/masterpiece/mortise-door-handle-9015', '/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
 });
@@ -92,35 +90,23 @@ test('excludes records, secrets and retired backend code from the static artifac
   }
 });
 
-test('Masterpiece selection has dedicated linked pages and uses only catalogue metadata', async () => {
-  const brandHtml = await readFile('dist/masterpiece.html', 'utf8');
-  const list = JSON.parse(brandHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
-  const catalogueHtml = await readFile('dist/products.html', 'utf8');
-  assert.equal(masterpieceProducts.length, 38);
-  assert.equal(masterpieceCategories.length, 11);
-  assert.equal(new Set(masterpieceProducts.map(({ path }) => path)).size, 38);
-  assert.equal(list.find((node) => node['@type'] === 'ItemList').itemListElement.length, 38);
-  for (const existing of productsData) {
-    assert.ok(catalogueHtml.includes(existing.image), existing.id);
-  }
-  for (const product of masterpieceProducts) {
-    const html = await readFile(`dist${product.path}.html`, 'utf8');
-    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
-    const schema = data.find((node) => node['@type'] === 'Product');
-    assert.ok(schema);
-    assert.equal(schema.brand['@id'], list.find((node) => node['@type'] === 'Brand')['@id']);
-    assert.equal(schema.material, product.material);
-    assert.equal(schema.sku, typeof product.sku === 'string' ? product.sku : undefined);
-    for (const property of ['offers', 'aggregateRating', 'review', 'availability', 'price']) {
-      assert.ok(!(property in schema), `${product.path}: ${property}`);
-    }
-    assert.ok(brandHtml.includes(`href="${product.path}"`), product.path);
-    assert.ok(catalogueHtml.includes(`href="${product.path}"`), product.path);
-    assert.ok(html.includes(`PDF page ${product.page}`), product.path);
-    assert.ok(html.includes('Enquire for Price'), product.path);
-    const asset = await readFile(`dist${product.image}`);
-    assert.equal(asset.subarray(8, 12).toString(), 'WEBP');
-  }
+test('prerenders Masterpiece catalogue items only in the existing product architecture', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const { masterpieceProducts } = await import('../src/data/masterpiece.js');
+  const productHtml = await readFile('dist/products.html', 'utf8');
+  const homeHtml = await readFile('dist/index.html', 'utf8');
   const files = await readdir('dist', { recursive: true });
-  assert.ok(!files.some((file) => /\.pdf$/i.test(file)), 'source catalogue must not be public');
+
+  assert.equal(productsData.length, 48);
+  assert.equal(masterpieceProducts.length, 26);
+  assert.equal(new Set(productsData.map(({ id }) => id)).size, productsData.length);
+  assert.equal(new Set(masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean))).size,
+    masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean)).length);
+  for (const product of masterpieceProducts) {
+    assert.ok(productHtml.includes(product.image), product.name);
+    assert.ok(files.includes(product.image.slice(1)), product.name);
+  }
+  assert.match(homeHtml, /aria-haspopup="dialog".*?View Masterpiece Profile/);
+  assert.doesNotMatch(homeHtml, /href="\/masterpiece(?:\/|")/);
+  assert.ok(!files.some((file) => /^masterpiece(?:\.html$|[\/\\])|\.pdf$/i.test(file)));
 });

@@ -1,3 +1,5 @@
+import { masterpieceProducts } from './masterpiece.js';
+
 export const productsData = [
   {
     id: "mp-door-01",
@@ -222,4 +224,5 @@ export const productsData = [
     image: "/assets/products/IMG-20250122-WA0133.jpg",
     featured: false,
   },
+  ...masterpieceProducts,
 ];

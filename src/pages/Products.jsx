@@ -1,15 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { productsData } from '../data/productsData';
-import { masterpieceCategories, masterpieceProducts } from '../data/masterpiece';
 import { whatsappLink } from '../data/companyData';
 import { categoryPages, pages } from '../data/pages';
 import ProductCard from '../components/ProductCard';
 
-const allProducts = [...productsData, ...masterpieceProducts];
 const aquahevanCategories = ['Overhead Shower', 'Hand Shower', 'Health Faucet', 'Faucets', 'Bathroom Accessories'];
-const brandCategories = ['Door Handles', 'Cabinet Handles', 'Locks', ...masterpieceCategories];
+const brandCategories = [...new Set(productsData.filter(({ brandId }) => brandId === 'masterpiece').map(({ category }) => category))];
 const catalogueCategories = {
-  ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...aquahevanCategories, ...masterpieceCategories])],
+  ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...aquahevanCategories, ...brandCategories])],
   masterpiece: [...new Set(brandCategories)],
   aquahevan: aquahevanCategories,
 };
@@ -18,8 +16,14 @@ export default function Products({ page, onQuickView, onInquire }) {
   const [selectedBrand, setSelectedBrand] = useState('ALL');
   const [selectedCategory, setSelectedCategory] = useState(page.category || 'ALL');
 
+  useEffect(() => {
+    if (page === pages.products && new URLSearchParams(window.location.search).get('brand') === 'masterpiece') {
+      setSelectedBrand('masterpiece');
+    }
+  }, [page]);
+
   // Filter logic
-  const filteredProducts = allProducts.filter((product) => {
+  const filteredProducts = productsData.filter((product) => {
     const matchesBrand =
       selectedBrand === 'ALL' || product.brandId === selectedBrand;
 
@@ -47,7 +51,6 @@ export default function Products({ page, onQuickView, onInquire }) {
             {page.description}
           </p>
 
-          <p><a className="category-pill" href={pages.masterpiece.path}>Explore Masterpiece Collections</a></p>
           <div style={{ display: 'inline-flex', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--accent-border)', padding: '0.5rem 1.25rem', borderRadius: 'var(--radius-full)', fontSize: '0.82rem', color: 'var(--accent-champagne-light)', flexWrap: 'wrap', justifyContent: 'center' }}>
             <span>Jamnagar Product Catalog</span>
             <span>•</span>
@@ -72,7 +75,7 @@ export default function Products({ page, onQuickView, onInquire }) {
                 setSelectedCategory('ALL');
               }}
             >
-              All Brands ({allProducts.length})
+              All Brands ({productsData.length})
             </button>
             <button
               type="button"

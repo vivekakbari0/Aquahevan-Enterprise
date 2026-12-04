@@ -1,21 +1,5 @@
 [
   {
-    "slug": "s-thetic-gold-napkin-ring",
-    "name": "Gold Napkin Ring",
-    "category": "Bathroom Accessories",
-    "collection": "S-Thetic",
-    "page": 6,
-    "description": "An open towel ring with a textured square mounting plate.",
-    "imageAlt": "Gold S-Thetic napkin ring with a textured square mount",
-    "imageWidth": 1000,
-    "imageHeight": 696,
-    "sku": "ASG001",
-    "finishes": [
-      "Gold (PVD)"
-    ],
-    "catalogueName": "Napkin Ring"
-  },
-  {
     "slug": "s-thetic-rose-gold-tumbler-holder",
     "name": "Rose Gold Tumbler Holder",
     "category": "Bathroom Accessories",
@@ -30,22 +14,6 @@
       "Rose Gold (PVD)"
     ],
     "catalogueName": "Tumbler Holder"
-  },
-  {
-    "slug": "fantatik-black-gold-napkin-ring",
-    "name": "Black & Gold Napkin Ring",
-    "category": "Bathroom Accessories",
-    "collection": "Fantatik",
-    "page": 13,
-    "description": "An open gold towel ring set against a black wall mount.",
-    "imageAlt": "Fantatik gold napkin ring with a black mount",
-    "imageWidth": 1000,
-    "imageHeight": 696,
-    "sku": "FPG001",
-    "finishes": [
-      "Piano Black + Gold (PVD)"
-    ],
-    "catalogueName": "Napkin Ring"
   },
   {
     "slug": "fantatik-black-brass-soap-dish",
@@ -81,23 +49,6 @@
     "catalogueName": "Robe Hook – 2 Hooks"
   },
   {
-    "slug": "ikonik-black-liquid-soap-dispenser",
-    "name": "Black Liquid Soap Dispenser",
-    "category": "Bathroom Accessories",
-    "collection": "Ikonik",
-    "page": 19,
-    "description": "A cylindrical wall-mounted dispenser with a press pump and matching black stand.",
-    "imageAlt": "Ikonik black cylindrical liquid soap dispenser on a wall stand",
-    "imageWidth": 1000,
-    "imageHeight": 696,
-    "sku": "IKZ020",
-    "finishes": [
-      "Z Black (2 Ton)"
-    ],
-    "material": "Brass",
-    "catalogueName": "Brass Liquid Soap Dispenser with Stand"
-  },
-  {
     "slug": "royal-valentine-gold-brass-soap-dish",
     "name": "Gold Brass Soap Dish",
     "category": "Bathroom Accessories",
@@ -113,26 +64,6 @@
     ],
     "material": "Brass",
     "catalogueName": "Brass Soap Dish"
-  },
-  {
-    "slug": "royal-valentine-black-towel-rack",
-    "name": "Black Towel Rack",
-    "category": "Bathroom Accessories",
-    "collection": "Royal Valentine",
-    "page": 24,
-    "description": "A wall-mounted black towel rack with an upper shelf and hanging rail.",
-    "imageAlt": "Royal Valentine black towel rack with horizontal rails",
-    "imageWidth": 428,
-    "imageHeight": 168,
-    "sku": [
-      "VPZ009",
-      "VPZ014"
-    ],
-    "finishes": [
-      "Z Black (2 Ton)"
-    ],
-    "size": "24 in (VPZ009) or 18 in (VPZ014)",
-    "catalogueName": "Towel Rack 24″/18″"
   },
   {
     "slug": "qubix-3943-rose-gold-soap-dish",
@@ -152,26 +83,6 @@
     "catalogueName": "Brass Soap Dish"
   },
   {
-    "slug": "qubix-3943-gold-towel-rack",
-    "name": "Gold Towel Rack",
-    "category": "Bathroom Accessories",
-    "collection": "Qubix 3943",
-    "page": 28,
-    "description": "A gold wall-mounted towel rack with a slatted shelf and lower hanging rail.",
-    "imageAlt": "Qubix 3943 gold towel rack with shelf and lower rail",
-    "imageWidth": 428,
-    "imageHeight": 168,
-    "sku": [
-      "SPG009",
-      "SPG014"
-    ],
-    "finishes": [
-      "Gold (PVD)"
-    ],
-    "size": "24 in (SPG009) or 18 in (SPG014)",
-    "catalogueName": "Towel Rack 24″/18″"
-  },
-  {
     "slug": "sere-gold-napkin-ring",
     "name": "Gold Napkin Ring",
     "category": "Bathroom Accessories",
@@ -186,22 +97,6 @@
       "Gold (PVD)"
     ],
     "catalogueName": "Napkin Ring"
-  },
-  {
-    "slug": "sere-rose-gold-combo-holder",
-    "name": "Rose Gold Combo Holder",
-    "category": "Bathroom Accessories",
-    "collection": "Sere",
-    "page": 32,
-    "description": "A wall-mounted holder that brings together a soap dish and tumbler.",
-    "imageAlt": "Sere rose gold combined soap dish and tumbler holder",
-    "imageWidth": 1000,
-    "imageHeight": 696,
-    "sku": "SER011",
-    "finishes": [
-      "Rose Gold (PVD)"
-    ],
-    "catalogueName": "Combo Soap Dish & Tumbler Holder"
   },
   {
     "slug": "creast-3943-liquid-soap-dispenser",
@@ -266,23 +161,6 @@
     ]
   },
   {
-    "slug": "combo-brass-gold-bathroom-organizer",
-    "name": "Gold Bathroom Organizer",
-    "category": "Bathroom Accessories",
-    "collection": "Combo Brass",
-    "page": 39,
-    "description": "A coordinated wall unit with a soap dish, tumbler holder, liquid soap dispenser and napkin ring.",
-    "imageAlt": "Combo Brass bathroom organizer in gold",
-    "imageWidth": 775,
-    "imageHeight": 539,
-    "sku": "VPG025",
-    "finishes": [
-      "Gold (PVD)"
-    ],
-    "material": "Brass",
-    "catalogueName": "Combo Brass Set"
-  },
-  {
     "slug": "combo-brass-z-black-bathroom-organizer",
     "name": "Z Black Bathroom Organizer",
     "category": "Bathroom Accessories",
@@ -324,25 +202,9 @@
     "size": "6 mm glass. Width × depth: 10 × 5 in (SP301), 12 × 5 in (SP302), 14 × 5 in (SP303), 16 × 5 in (SP304), 18 × 5 in (SP305), 20 × 5 in (SP306)."
   },
   {
-    "slug": "shelf-khutti-right-door-hook",
-    "name": "Right Door Hook",
-    "category": "Bathroom Accessories",
-    "collection": "Shelf & Khutti",
-    "page": 43,
-    "description": "A single right-facing door hook supplied with a mirror cap.",
-    "imageAlt": "Shelf & Khutti single right door hook in chrome",
-    "imageWidth": 285,
-    "imageHeight": 180,
-    "sku": "SP155",
-    "finishes": [
-      "Chrome"
-    ],
-    "size": "12 mm mirror cap"
-  },
-  {
     "slug": "mortise-door-handle-9015",
     "name": "Mortise Door Handle 9015",
-    "category": "Mortise Door Handles",
+    "category": "Door Handles",
     "collection": "Mortise Door Handles",
     "page": 52,
     "description": "A straight mortise lever with a black grip and contrasting metal detailing.",
@@ -364,7 +226,7 @@
   {
     "slug": "mortise-door-handle-9031",
     "name": "Mortise Door Handle 9031",
-    "category": "Mortise Door Handles",
+    "category": "Door Handles",
     "collection": "Mortise Door Handles",
     "page": 60,
     "description": "A geometric mortise lever with a patterned face, shown in several finishes.",
@@ -404,28 +266,6 @@
       "Piano Black (PVD)"
     ],
     "size": "11 mm wide. 160, 300, 450, 600 or 900 mm"
-  },
-  {
-    "slug": "long-cabinet-handle-8004",
-    "name": "Long Cabinet Handle 8004",
-    "category": "Long Cabinet Handles",
-    "collection": "Long Cabinet Handles",
-    "page": 65,
-    "description": "An elongated handle design for cabinetry and tall furniture fronts.",
-    "imageAlt": "Masterpiece 8004 long cabinet handles in multiple finishes",
-    "imageWidth": 800,
-    "imageHeight": 540,
-    "sku": "8004",
-    "finishes": [
-      "Antique Matt",
-      "SS Matt",
-      "Matt Black",
-      "Z Black",
-      "Gold (PVD)",
-      "Rose Gold (PVD)",
-      "Piano Black (PVD)"
-    ],
-    "size": "160, 300, 450, 600 or 900 mm"
   },
   {
     "slug": "conceal-handle-7001",
@@ -472,28 +312,6 @@
     "size": "8–36 in in 2 in increments"
   },
   {
-    "slug": "profile-handle-7004",
-    "name": "Profile Handle 7004",
-    "category": "Profile Handles",
-    "collection": "Profile Handles",
-    "page": 67,
-    "description": "An edge-mounted profile handle for cabinetry and furniture.",
-    "imageAlt": "Masterpiece 7004 profile handles shown on cabinet fronts",
-    "imageWidth": 788,
-    "imageHeight": 533,
-    "sku": "7004",
-    "finishes": [
-      "Antique Matt",
-      "SS Matt",
-      "Matt Black",
-      "Z Black",
-      "Gold (PVD)",
-      "Rose Gold (PVD)",
-      "Piano Black (PVD)"
-    ],
-    "size": "8–36 in in 2 in increments"
-  },
-  {
     "slug": "window-handle-4001",
     "name": "Window Handle 4001",
     "category": "Window Handles",
@@ -514,28 +332,6 @@
       "Piano Black (PVD)"
     ],
     "size": "11 mm wide; 4, 6 or 8 in size options"
-  },
-  {
-    "slug": "window-handle-4002",
-    "name": "Window Handle 4002",
-    "category": "Window Handles",
-    "collection": "Window Handles",
-    "page": 69,
-    "description": "A slim window handle with a gently curved grip.",
-    "imageAlt": "Masterpiece 4002 window handles in several finishes",
-    "imageWidth": 775,
-    "imageHeight": 533,
-    "sku": "4002",
-    "finishes": [
-      "Antique Matt",
-      "SS Matt",
-      "Matt Black",
-      "Z Black",
-      "Gold (PVD)",
-      "Rose Gold (PVD)",
-      "Piano Black (PVD)"
-    ],
-    "size": "18 mm wide; 4, 6 or 8 in size options"
   },
   {
     "slug": "cabinet-handle-6001",
@@ -572,24 +368,6 @@
       "Z Black"
     ],
     "size": "96, 160, 224 or 288 mm"
-  },
-  {
-    "slug": "pull-handle-3003",
-    "name": "Pull Handle 3003",
-    "category": "Pull Handles",
-    "collection": "Pull Handles",
-    "page": 74,
-    "description": "A rectangular pull handle shown in multiple finishes for coordinated hardware selections.",
-    "imageAlt": "Masterpiece 3003 rectangular pull handles in metallic and dark finishes",
-    "imageWidth": 787,
-    "imageHeight": 379,
-    "sku": "3003",
-    "finishes": [
-      "Matt",
-      "PVD",
-      "Z Black"
-    ],
-    "size": "300 or 450 mm"
   },
   {
     "slug": "pull-handle-3007",
@@ -648,7 +426,7 @@
   {
     "slug": "lock-body",
     "name": "Lock Body",
-    "category": "Lockbody & Cylinders",
+    "category": "Locks",
     "collection": "Lockbody & Cylinders",
     "page": 79,
     "description": "A mortise lock body shown with its matching face and strike plates.",
@@ -666,7 +444,7 @@
   {
     "slug": "cylinder-key-knob",
     "name": "Cylinder Key & Knob",
-    "category": "Lockbody & Cylinders",
+    "category": "Locks",
     "collection": "Lockbody & Cylinders",
     "page": 79,
     "description": "A cylinder with a key-operated side, thumbturn and five keys as listed in the catalogue.",

@@ -36,7 +36,16 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
     }
   }
 
-  const inquiry = product.path ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
+  const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
+  const details = [
+    ['Collection', product.collection],
+    ['Catalogue name', product.catalogueName],
+    ['Model / SKU', [product.sku].flat().filter(Boolean).join(', ')],
+    ['Material', product.material],
+    ['Catalogue finishes', product.finishes?.join(', ')],
+    ['Size options', product.size],
+    ['Source', product.page && `Masterpiece 2025 catalogue, PDF page ${product.page}`],
+  ];
   const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${inquiry.product} (${inquiry.brand}). Please share current product details and availability.`;
   const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
 
@@ -83,7 +92,15 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
             <p className="product-modal-desc">
               {product.description || 'Ask the Aquahevan team for current product information before ordering.'}
             </p>
-            {product.path && <p><a href={product.path}>View catalogue details</a></p>}
+            {product.page && (
+              <dl className="product-modal-specs">
+                {details.filter(([, value]) => value).map(([label, value]) => (
+                  <div className="product-modal-spec-row" key={label}>
+                    <dt>{label}</dt><dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {product.photoReview && (
               <div className="product-modal-specs">
                 <p className="product-modal-spec-row">
@@ -113,7 +130,7 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
               onClick={() => onInquire(inquiry)}
             >
               <Send size={15} />
-              <span>{product.path ? 'Enquire for Price' : 'Send Factory Inquiry'}</span>
+              <span>{product.page ? 'Enquire for Price' : 'Send Factory Inquiry'}</span>
             </button>
 
             <a

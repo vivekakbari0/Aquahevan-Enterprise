@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
+import { masterpieceProductsHref } from '../data/masterpiece';
 import { companyInfo } from '../data/companyData';
 
 const InstagramIcon = ({ size = 16, ...props }) => (
@@ -78,7 +79,7 @@ export default function Footer() {
             <h2 className="footer-heading">Brands</h2>
             <ul className="footer-links">
               <li style={{ color: 'var(--accent-champagne)', fontWeight: '600', fontSize: '0.92rem' }}>
-                <a href={pages.masterpiece.path} className="footer-link">Masterpiece Collections</a>
+                <a href={masterpieceProductsHref} className="footer-link">Masterpiece Collections</a>
               </li>
               <li style={{ fontSize: '0.85rem', color: '#94a3b8', paddingLeft: '0.5rem' }}>
                 <a className="footer-link" href={pages.doorHandles.path}>Brass Door Handles</a>

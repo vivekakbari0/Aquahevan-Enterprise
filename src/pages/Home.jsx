@@ -9,14 +9,15 @@ import {
   Truck,
   Lightbulb,
   CheckCircle2,
-  Award
+  Award,
+  Eye
 } from 'lucide-react';
 import { companyInfo, strengths, trustHighlights } from '../data/companyData';
 import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 import ProductCard from '../components/ProductCard';
 
-export default function Home({ onQuickView, onInquire }) {
+export default function Home({ onQuickView, onInquire, onOpenMasterpiece }) {
   const featuredProducts = productsData.filter(p => p.featured).slice(0, 3);
 
   const getStrengthIcon = (iconName) => {
@@ -263,14 +264,15 @@ export default function Home({ onQuickView, onInquire }) {
 
               <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(222, 211, 196, 0.18)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                 <span style={{ fontSize: '0.85rem', color: '#ded3c4' }}>Masterpiece Brass Hardware</span>
-                <a
+                <button
                   className="btn-secondary"
-                  style={{ padding: '0.55rem 1.2rem', fontSize: '0.85rem' }}
-                  href={pages.masterpiece.path}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={(event) => onOpenMasterpiece(event.currentTarget)}
                 >
-                  <span>View Masterpiece Line</span>
-                  <ArrowRight size={14} />
-                </a>
+                  <Eye size={17} aria-hidden="true" />
+                  <span>View Masterpiece Profile</span>
+                </button>
               </div>
             </div>
           </div>
