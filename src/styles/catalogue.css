@@ -3,32 +3,8 @@
   padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.catalogue-breadcrumb {
-  padding-block: 1.15rem;
-  font-size: .875rem;
-  color: var(--text-muted);
-}
-
-.catalogue-breadcrumb ol {
-  display: flex;
-  gap: .65rem;
-  list-style: none;
-}
-
-.catalogue-breadcrumb li + li::before {
-  content: "/";
-  margin-inline-end: .65rem;
-}
-
-.catalogue-breadcrumb a,
-.catalogue-drive-link {
-  color: var(--text-secondary);
-  text-decoration: underline;
-  text-underline-offset: .22em;
-}
-
 .catalogue-intro {
-  padding: clamp(1rem, 4vw, 2.3rem) 0 clamp(1.6rem, 4vw, 2.75rem);
+  padding-block: clamp(1.6rem, 4vw, 2.75rem);
   text-align: center;
 }
 
@@ -151,23 +127,9 @@
   color: var(--accent-champagne-light);
 }
 
-.catalogue-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .65rem 1rem;
-}
-
-.catalogue-actions .btn-primary {
+.catalogue-download {
+  align-self: flex-start;
   min-height: 44px;
-}
-
-.catalogue-drive-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  min-height: 44px;
-  font-size: .87rem;
 }
 
 .catalogue-download-note {

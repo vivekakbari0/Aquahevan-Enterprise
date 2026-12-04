@@ -86,13 +86,12 @@ test('publishes the catalogue page with original covers and direct Drive downloa
   assert.match(html, /<meta property="og:title" content="Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece">/);
   assert.match(html, /<meta name="robots" content="index, follow/);
   assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
-  assert.match(html, /aria-label="Breadcrumb"/);
+  assert.doesNotMatch(html, /aria-label="Breadcrumb"|Open in Google Drive/);
 
-  for (const { cover, downloadUrl, previewUrl, size } of catalogues) {
+  for (const { cover, downloadUrl, size } of catalogues) {
     const image = await readFile(`dist${cover.src}`);
     assert.equal(image.subarray(8, 12).toString(), 'WEBP');
     assert.ok(html.includes(`href="${downloadUrl.replaceAll('&', '&amp;')}"`));
-    assert.ok(html.includes(`href="${previewUrl}"`));
     assert.ok(html.includes(size));
   }
 });
