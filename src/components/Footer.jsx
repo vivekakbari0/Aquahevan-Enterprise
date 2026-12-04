@@ -61,6 +61,7 @@ export default function Footer() {
                   Product Catalog
                 </a>
               </li>
+              <li><a href={pages.catalogue.path} className="footer-link">Catalogue</a></li>
               <li>
                 <a href={pages.about.path} className="footer-link">
                   About Our Factory

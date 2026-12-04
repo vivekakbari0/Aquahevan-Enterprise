@@ -4,6 +4,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { preview } from 'vite';
+import { catalogues } from '../src/data/catalogues.js';
 import { companyInfo } from '../src/data/companyData.js';
 import { pages } from '../src/data/pages.js';
 
@@ -27,7 +28,7 @@ test('Vercel uses the full build and maps each non-homepage URL to its prerender
   }
 });
 
-test('serves eight prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
+test('serves nine prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {
     httpServer.closeAllConnections();
@@ -62,8 +63,8 @@ test('serves eight prerendered public URLs with canonical metadata and consisten
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
-  assert.equal(titles.size, 8);
-  assert.equal(descriptions.size, 8);
+  assert.equal(titles.size, 9);
+  assert.equal(descriptions.size, 9);
 
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   assert.deepEqual(
@@ -76,6 +77,23 @@ test('serves eight prerendered public URLs with canonical metadata and consisten
   assert.match(notFound, /content="noindex, follow"/);
   for (const path of ['/masterpiece', '/masterpiece/mortise-door-handle-9015', '/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
+  }
+});
+
+test('publishes the catalogue page with original covers and direct Drive download links', async () => {
+  const html = await readFile('dist/catalogue.html', 'utf8');
+  assert.match(html, /<title>Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece">/);
+  assert.match(html, /<meta name="robots" content="index, follow/);
+  assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
+  assert.match(html, /aria-label="Breadcrumb"/);
+
+  for (const { cover, downloadUrl, previewUrl, size } of catalogues) {
+    const image = await readFile(`dist${cover.src}`);
+    assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+    assert.ok(html.includes(`href="${downloadUrl.replaceAll('&', '&amp;')}"`));
+    assert.ok(html.includes(`href="${previewUrl}"`));
+    assert.ok(html.includes(size));
   }
 });
 
