@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/:page(about|contact|products).html", "destination": "/:page", "permanent": true },
+    { "source": "/:page(about|catalogue|contact|products).html", "destination": "/:page", "permanent": true },
     {
       "source": "/products/:category(overhead-showers|hand-showers|health-faucets|brass-door-handles).html",
       "destination": "/products/:category",
@@ -16,6 +16,7 @@
   ],
   "rewrites": [
     { "source": "/products", "destination": "/products.html" },
+    { "source": "/catalogue", "destination": "/catalogue.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/products/overhead-showers", "destination": "/products/overhead-showers.html" },

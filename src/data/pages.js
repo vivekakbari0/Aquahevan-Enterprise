@@ -11,6 +11,12 @@ export const pages = {
     title: 'Bathroom Fittings & Brass Hardware Catalog',
     description: 'Browse Aquahevan showers and health faucets alongside Masterpiece brass door hardware. Contact our Jamnagar team about fittings, body jets and plumbing accessories.',
   },
+  catalogue: {
+    path: '/catalogue',
+    title: 'Product Catalogues',
+    titleSuffix: 'Aquahevan Enterprise & Masterpiece',
+    description: 'Explore and download Aquahevan Enterprise and Masterpiece product catalogues featuring premium bathroom fittings, architectural hardware and designer accessories in Jamnagar, Gujarat.',
+  },
   about: {
     path: '/about',
     title: 'About Our Jamnagar Manufacturing Business',
@@ -66,5 +72,5 @@ export function getPage(pathname) {
 }
 
 export function pageTitle(page) {
-  return `${page.title} | ${name}`;
+  return `${page.title} | ${page.titleSuffix ?? name}`;
 }
