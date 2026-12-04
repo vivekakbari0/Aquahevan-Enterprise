@@ -44,7 +44,6 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
     ['Material', product.material],
     ['Catalogue finishes', product.finishes?.join(', ')],
     ['Size options', product.size],
-    ['Source', product.page && 'Masterpiece 2025 catalogue'],
   ];
   const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${inquiry.product} (${inquiry.brand}). Please share current product details and availability.`;
   const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
