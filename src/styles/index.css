@@ -528,6 +528,11 @@ a {
   border: 0;
 }
 
+/* Replace the browser's tap overlay while retaining themed press and focus styles. */
+:where(a[href], button, summary, [role="button"], [role="link"], input[type="button"], input[type="submit"], input[type="reset"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent-champagne);
