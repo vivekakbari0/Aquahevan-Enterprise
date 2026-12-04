@@ -1,15 +1,25 @@
 import { useState } from 'react';
 import { productsData } from '../data/productsData';
+import { masterpieceCategories, masterpieceProducts } from '../data/masterpiece';
 import { whatsappLink } from '../data/companyData';
 import { categoryPages, pages } from '../data/pages';
 import ProductCard from '../components/ProductCard';
+
+const allProducts = [...productsData, ...masterpieceProducts];
+const aquahevanCategories = ['Overhead Shower', 'Hand Shower', 'Health Faucet', 'Faucets', 'Bathroom Accessories'];
+const brandCategories = ['Door Handles', 'Cabinet Handles', 'Locks', ...masterpieceCategories];
+const catalogueCategories = {
+  ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...aquahevanCategories, ...masterpieceCategories])],
+  masterpiece: [...new Set(brandCategories)],
+  aquahevan: aquahevanCategories,
+};
 
 export default function Products({ page, onQuickView, onInquire }) {
   const [selectedBrand, setSelectedBrand] = useState('ALL');
   const [selectedCategory, setSelectedCategory] = useState(page.category || 'ALL');
 
   // Filter logic
-  const filteredProducts = productsData.filter((product) => {
+  const filteredProducts = allProducts.filter((product) => {
     const matchesBrand =
       selectedBrand === 'ALL' || product.brandId === selectedBrand;
 
@@ -18,27 +28,6 @@ export default function Products({ page, onQuickView, onInquire }) {
 
     return matchesBrand && matchesCategory;
   });
-
-  // Get active subcategories based on selected brand
-  const getSubcategories = () => {
-    if (selectedBrand === 'masterpiece') {
-      return ['ALL', 'Door Handles', 'Cabinet Handles', 'Locks', 'Bathroom Accessories'];
-    }
-    if (selectedBrand === 'aquahevan') {
-      return ['ALL', 'Overhead Shower', 'Hand Shower', 'Health Faucet', 'Faucets', 'Bathroom Accessories'];
-    }
-    return [
-      'ALL',
-      'Door Handles',
-      'Cabinet Handles',
-      'Locks',
-      'Overhead Shower',
-      'Hand Shower',
-      'Health Faucet',
-      'Faucets',
-      'Bathroom Accessories'
-    ];
-  };
 
   return (
     <div className="page-wrapper">
@@ -58,8 +47,9 @@ export default function Products({ page, onQuickView, onInquire }) {
             {page.description}
           </p>
 
+          <p><a className="category-pill" href={pages.masterpiece.path}>Explore Masterpiece Collections</a></p>
           <div style={{ display: 'inline-flex', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--accent-border)', padding: '0.5rem 1.25rem', borderRadius: 'var(--radius-full)', fontSize: '0.82rem', color: 'var(--accent-champagne-light)', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span>🔒 Direct Factory Showcase</span>
+            <span>Jamnagar Product Catalog</span>
             <span>•</span>
             <span>Wholesale Inquiries</span>
             <span>•</span>
@@ -82,7 +72,7 @@ export default function Products({ page, onQuickView, onInquire }) {
                 setSelectedCategory('ALL');
               }}
             >
-              All Brands ({productsData.length})
+              All Brands ({allProducts.length})
             </button>
             <button
               type="button"
@@ -93,7 +83,7 @@ export default function Products({ page, onQuickView, onInquire }) {
                 setSelectedCategory('ALL');
               }}
             >
-              MASTERPIECE (Brass Hardware)
+              Masterpiece
             </button>
             <button
               type="button"
@@ -110,7 +100,7 @@ export default function Products({ page, onQuickView, onInquire }) {
 
           {/* Subcategory Filter Chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
-            {getSubcategories().map((category) => {
+            {['ALL', ...catalogueCategories[selectedBrand]].map((category) => {
               const categoryPage = category === 'ALL'
                 ? pages.products
                 : categoryPages.find((entry) => entry.category === category);

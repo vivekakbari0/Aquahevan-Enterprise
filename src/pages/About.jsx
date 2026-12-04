@@ -19,7 +19,7 @@ export default function About({ onInquire }) {
           </h1>
           <div className="gold-divider gold-divider-center"></div>
           <p style={{ maxWidth: '760px', margin: '0 auto', color: '#cbd5e1', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            Aquahevan Enterprise is a manufacturer, wholesaler and retailer of bathroom fittings and Masterpiece Brass Hardware in Dared, Jamnagar, Gujarat.
+            Aquahevan Enterprise manufactures, wholesales and retails bathroom fittings in Dared, Jamnagar, Gujarat. Our team also handles enquiries for Masterpiece hardware.
           </p>
         </div>
       </section>

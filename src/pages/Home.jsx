@@ -71,7 +71,7 @@ export default function Home({ onQuickView, onInquire }) {
 
               {/* Subtitle */}
               <p className="hero-subtitle">
-                Aquahevan Enterprise manufactures, wholesales and retails showers, body jets, faucets, plumbing accessories and <strong>Masterpiece Brass Hardware</strong> in Jamnagar, Gujarat.
+                Aquahevan Enterprise manufactures, wholesales and retails showers, body jets, faucets and plumbing accessories in Jamnagar, Gujarat. Enquire with us about <strong>Masterpiece Brass Hardware</strong>.
               </p>
 
               {/* Hero Action Buttons */}
@@ -247,7 +247,7 @@ export default function Home({ onQuickView, onInquire }) {
                   </p>
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  Browse brass entrance hardware from the Masterpiece collection. Ask our Jamnagar team about options for your project.
+                  Browse Masterpiece door handles, furniture hardware and bathroom accessories. Ask our Jamnagar team about options for your project.
                 </p>
 
                 <div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '600' }}>
@@ -266,7 +266,7 @@ export default function Home({ onQuickView, onInquire }) {
                 <a
                   className="btn-secondary"
                   style={{ padding: '0.55rem 1.2rem', fontSize: '0.85rem' }}
-                  href={pages.products.path}
+                  href={pages.masterpiece.path}
                 >
                   <span>View Masterpiece Line</span>
                   <ArrowRight size={14} />

@@ -1,10 +1,12 @@
+import { catalogueLabel, masterpiecePath, masterpieceProducts } from './masterpiece.js';
+
 const name = 'Aquahevan Enterprise';
 
 export const pages = {
   home: {
     path: '/',
     title: 'Bathroom Fittings & Brass Hardware in Jamnagar',
-    description: 'Aquahevan Enterprise manufactures, wholesales and retails bathroom fittings, showers, body jets, faucets, plumbing accessories and Masterpiece Brass Hardware in Jamnagar.',
+    description: 'Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.',
   },
   products: {
     path: '/products',
@@ -14,7 +16,7 @@ export const pages = {
   about: {
     path: '/about',
     title: 'About Our Jamnagar Manufacturing Business',
-    description: 'Meet Aquahevan Enterprise, a manufacturer, wholesaler and retailer of bathroom fittings and Masterpiece Brass Hardware based in Dared, Jamnagar, Gujarat.',
+    description: 'Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware inquiries.',
   },
   contact: {
     path: '/contact',
@@ -49,6 +51,19 @@ export const pages = {
     title: 'Masterpiece Brass Door Handles in Jamnagar',
     description: 'Explore the Royal Crest door handle in the Masterpiece Brass Hardware collection. Contact Aquahevan Enterprise in Jamnagar to confirm the model and availability.',
   },
+  masterpiece: {
+    path: masterpiecePath,
+    title: 'Masterpiece Hardware & Bathroom Accessories in Jamnagar',
+    description: 'Explore Masterpiece brass hardware, designer door handles, cabinet fittings and bathroom accessories in Jamnagar. Enquire with Aquahevan for retail, wholesale or projects.',
+    kind: 'masterpiece',
+  },
+  ...Object.fromEntries(masterpieceProducts.map((product) => [product.slug, {
+    path: product.path,
+    title: `Masterpiece ${catalogueLabel(product)}`,
+    description: `Masterpiece ${catalogueLabel(product)}. ${product.description}`,
+    kind: 'masterpiece-product',
+    product,
+  }])),
 };
 
 export const categoryPages = Object.values(pages).filter((page) => page.category);

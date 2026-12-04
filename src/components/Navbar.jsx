@@ -3,15 +3,18 @@ import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { pages } from '../data/pages';
 import { companyInfo } from '../data/companyData';
 
-export default function Navbar({ activePage, onOpenInquiry }) {
+export default function Navbar({ activePage, isProductDetail, onOpenInquiry }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'Home' },
     { id: 'products', label: 'Products' },
+    { id: 'masterpiece', label: 'Masterpiece' },
     { id: 'about', label: 'About Us' },
     { id: 'contact', label: 'Contact' },
   ];
+
+  const activeLocation = isProductDetail ? "location" : "page";
 
   return (
     <>
@@ -41,7 +44,7 @@ export default function Navbar({ activePage, onOpenInquiry }) {
                     <a
                       href={pages[item.id].path}
                       className={`nav-link ${activePage === item.id ? 'active' : ''}`}
-                      aria-current={activePage === item.id ? "page" : undefined}
+                      aria-current={activePage === item.id ? activeLocation : undefined}
                     >
                       {item.label}
                     </a>
@@ -88,7 +91,7 @@ export default function Navbar({ activePage, onOpenInquiry }) {
               href={pages[item.id].path}
               key={item.id}
               className={`mobile-nav-link ${activePage === item.id ? 'active' : ''}`}
-              aria-current={activePage === item.id ? "page" : undefined}
+              aria-current={activePage === item.id ? activeLocation : undefined}
             >
               <span>{item.label}</span>
               <ArrowUpRight size={18} color="var(--accent-champagne)" />

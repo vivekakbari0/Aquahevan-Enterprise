@@ -41,7 +41,7 @@ export default function Footer() {
               </div>
             </a>
             <p style={{ fontSize: '0.9rem', marginBottom: '1.5rem', lineHeight: 1.6, color: 'var(--text-secondary)' }}>
-              Manufacturer, wholesaler and retailer of <strong>Aquahevan bathroom fittings</strong> and <strong>Masterpiece Brass Hardware</strong> in Jamnagar, Gujarat.
+              Manufacturer, wholesaler and retailer of <strong>Aquahevan bathroom fittings</strong> in Jamnagar, Gujarat. Enquire with us about <strong>Masterpiece hardware</strong>.
             </p>
             <a href={pages.contact.path} className="badge-gold">Contact Our Jamnagar Team</a>
           </div>
@@ -75,10 +75,10 @@ export default function Footer() {
 
           {/* Column 3: Dual Brands */}
           <div>
-            <h2 className="footer-heading">Our Brands</h2>
+            <h2 className="footer-heading">Brands</h2>
             <ul className="footer-links">
               <li style={{ color: 'var(--accent-champagne)', fontWeight: '600', fontSize: '0.92rem' }}>
-                MASTERPIECE
+                <a href={pages.masterpiece.path} className="footer-link">Masterpiece Collections</a>
               </li>
               <li style={{ fontSize: '0.85rem', color: '#94a3b8', paddingLeft: '0.5rem' }}>
                 <a className="footer-link" href={pages.doorHandles.path}>Brass Door Handles</a>

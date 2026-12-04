@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Products from './pages/Products';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Masterpiece from './pages/Masterpiece';
+import MasterpieceProduct from './pages/MasterpieceProduct';
 import { pages } from './data/pages';
 
 const ProductModal = lazy(() => import('./components/ProductModal'));
@@ -14,7 +16,7 @@ const InquiryModal = lazy(() => import('./components/InquiryModal'));
 export default function App({ page }) {
   const [quickView, setQuickView] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
-  const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
+  const activePage = page.product ? 'masterpiece' : page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
   const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }) => {
     setInquiryData(data);
@@ -27,7 +29,7 @@ export default function App({ page }) {
 
   return (
     <div className="app-root">
-      <Navbar activePage={activePage} onOpenInquiry={openInquiry} />
+      <Navbar activePage={activePage} isProductDetail={Boolean(page.product)} onOpenInquiry={openInquiry} />
 
       <main className="main-content">
         {page.noindex ? (
@@ -45,6 +47,8 @@ export default function App({ page }) {
             {activePage === 'products' && <Products page={page} {...productActions} />}
             {activePage === 'about' && <About onInquire={openInquiry} />}
             {activePage === 'contact' && <Contact />}
+            {page.kind === 'masterpiece' && <Masterpiece {...productActions} />}
+            {page.kind === 'masterpiece-product' && <MasterpieceProduct product={page.product} onInquire={openInquiry} />}
           </>
         )}
       </main>

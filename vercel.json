@@ -6,11 +6,29 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/:page(about|contact|products).html", "destination": "/:page", "permanent": true },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|contact|products).html",
+      "destination": "/:page",
+      "permanent": true
+    },
     {
       "source": "/products/:category(overhead-showers|hand-showers|health-faucets|brass-door-handles).html",
       "destination": "/products/:category",
+      "permanent": true
+    },
+    {
+      "source": "/masterpiece.html",
+      "destination": "/masterpiece",
+      "permanent": true
+    },
+    {
+      "source": "/masterpiece/:slug(s-thetic-gold-napkin-ring|s-thetic-rose-gold-tumbler-holder|fantatik-black-gold-napkin-ring|fantatik-black-brass-soap-dish|ikonik-black-gold-robe-hook|ikonik-black-liquid-soap-dispenser|royal-valentine-gold-brass-soap-dish|royal-valentine-black-towel-rack|qubix-3943-rose-gold-soap-dish|qubix-3943-gold-towel-rack|sere-gold-napkin-ring|sere-rose-gold-combo-holder|creast-3943-liquid-soap-dispenser|ellipse-3943-double-robe-hook|project-round-brass-soap-dish|project-square-napkin-ring|combo-brass-gold-bathroom-organizer|combo-brass-z-black-bathroom-organizer|shelf-khutti-brass-glass-shelf|shelf-khutti-right-door-hook|mortise-door-handle-9015|mortise-door-handle-9031|long-cabinet-handle-8002|long-cabinet-handle-8004|conceal-handle-7001|profile-handle-7003|profile-handle-7004|window-handle-4001|window-handle-4002|cabinet-handle-6001|cabinet-handle-6015|pull-handle-3003|pull-handle-3007|knob-1005|knob-1016|lock-body|cylinder-key-knob|family-combo-9008).html",
+      "destination": "/masterpiece/:slug",
       "permanent": true
     }
   ],
@@ -21,6 +39,45 @@
     { "source": "/products/overhead-showers", "destination": "/products/overhead-showers.html" },
     { "source": "/products/hand-showers", "destination": "/products/hand-showers.html" },
     { "source": "/products/health-faucets", "destination": "/products/health-faucets.html" },
-    { "source": "/products/brass-door-handles", "destination": "/products/brass-door-handles.html" }
+    { "source": "/products/brass-door-handles", "destination": "/products/brass-door-handles.html" },
+    { "source": "/masterpiece", "destination": "/masterpiece.html" },
+    { "source": "/masterpiece/s-thetic-gold-napkin-ring", "destination": "/masterpiece/s-thetic-gold-napkin-ring.html" },
+    { "source": "/masterpiece/s-thetic-rose-gold-tumbler-holder", "destination": "/masterpiece/s-thetic-rose-gold-tumbler-holder.html" },
+    { "source": "/masterpiece/fantatik-black-gold-napkin-ring", "destination": "/masterpiece/fantatik-black-gold-napkin-ring.html" },
+    { "source": "/masterpiece/fantatik-black-brass-soap-dish", "destination": "/masterpiece/fantatik-black-brass-soap-dish.html" },
+    { "source": "/masterpiece/ikonik-black-gold-robe-hook", "destination": "/masterpiece/ikonik-black-gold-robe-hook.html" },
+    { "source": "/masterpiece/ikonik-black-liquid-soap-dispenser", "destination": "/masterpiece/ikonik-black-liquid-soap-dispenser.html" },
+    { "source": "/masterpiece/royal-valentine-gold-brass-soap-dish", "destination": "/masterpiece/royal-valentine-gold-brass-soap-dish.html" },
+    { "source": "/masterpiece/royal-valentine-black-towel-rack", "destination": "/masterpiece/royal-valentine-black-towel-rack.html" },
+    { "source": "/masterpiece/qubix-3943-rose-gold-soap-dish", "destination": "/masterpiece/qubix-3943-rose-gold-soap-dish.html" },
+    { "source": "/masterpiece/qubix-3943-gold-towel-rack", "destination": "/masterpiece/qubix-3943-gold-towel-rack.html" },
+    { "source": "/masterpiece/sere-gold-napkin-ring", "destination": "/masterpiece/sere-gold-napkin-ring.html" },
+    { "source": "/masterpiece/sere-rose-gold-combo-holder", "destination": "/masterpiece/sere-rose-gold-combo-holder.html" },
+    { "source": "/masterpiece/creast-3943-liquid-soap-dispenser", "destination": "/masterpiece/creast-3943-liquid-soap-dispenser.html" },
+    { "source": "/masterpiece/ellipse-3943-double-robe-hook", "destination": "/masterpiece/ellipse-3943-double-robe-hook.html" },
+    { "source": "/masterpiece/project-round-brass-soap-dish", "destination": "/masterpiece/project-round-brass-soap-dish.html" },
+    { "source": "/masterpiece/project-square-napkin-ring", "destination": "/masterpiece/project-square-napkin-ring.html" },
+    { "source": "/masterpiece/combo-brass-gold-bathroom-organizer", "destination": "/masterpiece/combo-brass-gold-bathroom-organizer.html" },
+    { "source": "/masterpiece/combo-brass-z-black-bathroom-organizer", "destination": "/masterpiece/combo-brass-z-black-bathroom-organizer.html" },
+    { "source": "/masterpiece/shelf-khutti-brass-glass-shelf", "destination": "/masterpiece/shelf-khutti-brass-glass-shelf.html" },
+    { "source": "/masterpiece/shelf-khutti-right-door-hook", "destination": "/masterpiece/shelf-khutti-right-door-hook.html" },
+    { "source": "/masterpiece/mortise-door-handle-9015", "destination": "/masterpiece/mortise-door-handle-9015.html" },
+    { "source": "/masterpiece/mortise-door-handle-9031", "destination": "/masterpiece/mortise-door-handle-9031.html" },
+    { "source": "/masterpiece/long-cabinet-handle-8002", "destination": "/masterpiece/long-cabinet-handle-8002.html" },
+    { "source": "/masterpiece/long-cabinet-handle-8004", "destination": "/masterpiece/long-cabinet-handle-8004.html" },
+    { "source": "/masterpiece/conceal-handle-7001", "destination": "/masterpiece/conceal-handle-7001.html" },
+    { "source": "/masterpiece/profile-handle-7003", "destination": "/masterpiece/profile-handle-7003.html" },
+    { "source": "/masterpiece/profile-handle-7004", "destination": "/masterpiece/profile-handle-7004.html" },
+    { "source": "/masterpiece/window-handle-4001", "destination": "/masterpiece/window-handle-4001.html" },
+    { "source": "/masterpiece/window-handle-4002", "destination": "/masterpiece/window-handle-4002.html" },
+    { "source": "/masterpiece/cabinet-handle-6001", "destination": "/masterpiece/cabinet-handle-6001.html" },
+    { "source": "/masterpiece/cabinet-handle-6015", "destination": "/masterpiece/cabinet-handle-6015.html" },
+    { "source": "/masterpiece/pull-handle-3003", "destination": "/masterpiece/pull-handle-3003.html" },
+    { "source": "/masterpiece/pull-handle-3007", "destination": "/masterpiece/pull-handle-3007.html" },
+    { "source": "/masterpiece/knob-1005", "destination": "/masterpiece/knob-1005.html" },
+    { "source": "/masterpiece/knob-1016", "destination": "/masterpiece/knob-1016.html" },
+    { "source": "/masterpiece/lock-body", "destination": "/masterpiece/lock-body.html" },
+    { "source": "/masterpiece/cylinder-key-knob", "destination": "/masterpiece/cylinder-key-knob.html" },
+    { "source": "/masterpiece/family-combo-9008", "destination": "/masterpiece/family-combo-9008.html" }
   ]
 }
