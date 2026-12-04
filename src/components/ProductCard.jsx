@@ -1,11 +1,13 @@
 import { Eye, Send } from 'lucide-react';
+import { masterpieceInquiry } from '../data/masterpiece';
 
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
+  const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
   const isMasterpiece = product.brandId === 'masterpiece';
 
   return (
     <div className="product-card">
-      <div className="product-img-wrapper">
+      <div className={`product-img-wrapper${product.page ? ' masterpiece-card-image' : ''}`}>
         <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
           {product.brand}
         </span>
@@ -13,6 +15,8 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
           src={product.image}
           alt={product.imageAlt}
           className="product-img"
+          width={product.imageWidth}
+          height={product.imageHeight}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />
@@ -20,9 +24,9 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
 
       <div className="product-body">
         <div>
-          <div className="product-category-sub">{product.category}</div>
+          <div className="product-category-sub">{product.collection || product.category}</div>
           <h3 className="product-title">{product.name}</h3>
-          <p className="product-desc">Contact Aquahevan for model details and availability.</p>
+          <p className="product-desc">{product.description || 'Contact Aquahevan for model details and availability.'}</p>
           {product.photoReview && (
             <div className="product-spec-pills" style={{ marginBottom: '1.25rem' }}>
               <span className="spec-pill">Photo and model under review</span>
@@ -35,11 +39,11 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
           <button
             type="button"
             className="btn-inquire"
-            onClick={() => onInquire({ brand: product.brand, product: product.name })}
-            aria-label={`Inquire Product: ${product.name}`}
+            onClick={() => onInquire(inquiry)}
+            aria-label={`${product.page ? 'Enquire for Price' : 'Inquire Product'}: ${inquiry.product}`}
           >
             <Send size={14} />
-            <span>Inquire Product</span>
+            <span>{product.page ? 'Enquire for Price' : 'Inquire Product'}</span>
           </button>
           
           <button

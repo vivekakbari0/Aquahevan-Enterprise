@@ -74,7 +74,7 @@ test('serves eight prerendered public URLs with canonical metadata and consisten
   assert.ok(robots.includes(`Sitemap: ${companyInfo.website}/sitemap.xml`));
   const notFound = await readFile('dist/404.html', 'utf8');
   assert.match(notFound, /content="noindex, follow"/);
-  for (const path of ['/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
+  for (const path of ['/masterpiece', '/masterpiece/mortise-door-handle-9015', '/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
 });
@@ -88,4 +88,25 @@ test('excludes records, secrets and retired backend code from the static artifac
     const contents = await readFile(resolve('dist', file), 'utf8');
     assert.doesNotMatch(contents, /\/api\/(?:admin|inquiries|export-inquiries|test-error|health)|aquahevan_inquiries|AQUAHEVAN_ADMIN_PASSWORD|XiQeHSAWTaRwbY5EA|formsubmit\.co|test-only-intercepted-value/);
   }
+});
+
+test('prerenders Masterpiece catalogue items only in the existing product architecture', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const { masterpieceProducts } = await import('../src/data/masterpiece.js');
+  const productHtml = await readFile('dist/products.html', 'utf8');
+  const homeHtml = await readFile('dist/index.html', 'utf8');
+  const files = await readdir('dist', { recursive: true });
+
+  assert.equal(productsData.length, 48);
+  assert.equal(masterpieceProducts.length, 26);
+  assert.equal(new Set(productsData.map(({ id }) => id)).size, productsData.length);
+  assert.equal(new Set(masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean))).size,
+    masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean)).length);
+  for (const product of masterpieceProducts) {
+    assert.ok(productHtml.includes(product.image), product.name);
+    assert.ok(files.includes(product.image.slice(1)), product.name);
+  }
+  assert.match(homeHtml, /aria-haspopup="dialog".*?View Masterpiece Profile/);
+  assert.doesNotMatch(homeHtml, /href="\/masterpiece(?:\/|")/);
+  assert.ok(!files.some((file) => /^masterpiece(?:\.html$|[\/\\])|\.pdf$/i.test(file)));
 });

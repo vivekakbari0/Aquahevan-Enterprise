@@ -5,6 +5,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { getPage, pages } from './data/pages.js';
 import './styles/index.css';
 import './styles/luxury-theme.css';
+import './styles/masterpiece.css';
 import './styles/responsive.css';
 
 const root = document.getElementById('root');

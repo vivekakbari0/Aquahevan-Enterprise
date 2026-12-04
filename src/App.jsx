@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MasterpieceProfile from './components/MasterpieceProfile';
 import WhatsAppFloating from './components/WhatsAppFloating';
 import Home from './pages/Home';
 import Products from './pages/Products';
@@ -13,6 +14,7 @@ const InquiryModal = lazy(() => import('./components/InquiryModal'));
 
 export default function App({ page }) {
   const [quickView, setQuickView] = useState(null);
+  const [brandProfile, setBrandProfile] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
@@ -41,7 +43,7 @@ export default function App({ page }) {
           </section>
         ) : (
           <>
-            {activePage === 'home' && <Home {...productActions} />}
+            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} />}
             {activePage === 'products' && <Products page={page} {...productActions} />}
             {activePage === 'about' && <About onInquire={openInquiry} />}
             {activePage === 'contact' && <Contact />}
@@ -51,6 +53,8 @@ export default function App({ page }) {
 
       <Footer />
       <WhatsAppFloating />
+
+      {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
 
       <Suspense fallback={null}>
         {quickView && (

@@ -521,6 +521,25 @@
   margin-bottom: 1.5rem;
 }
 
+.brand-card-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.brand-landscape-badge.brand-card-badge {
+  width: 90px;
+  height: 38px;
+}
+
+.brand-card.masterpiece .brand-card-badge img {
+  padding: 3px;
+  transform: none;
+}
+
 .brand-card-title {
   font-size: 1.9rem;
   margin-top: 0.75rem;

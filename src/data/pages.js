@@ -4,7 +4,7 @@ export const pages = {
   home: {
     path: '/',
     title: 'Bathroom Fittings & Brass Hardware in Jamnagar',
-    description: 'Aquahevan Enterprise manufactures, wholesales and retails bathroom fittings, showers, body jets, faucets, plumbing accessories and Masterpiece Brass Hardware in Jamnagar.',
+    description: 'Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.',
   },
   products: {
     path: '/products',
@@ -14,7 +14,7 @@ export const pages = {
   about: {
     path: '/about',
     title: 'About Our Jamnagar Manufacturing Business',
-    description: 'Meet Aquahevan Enterprise, a manufacturer, wholesaler and retailer of bathroom fittings and Masterpiece Brass Hardware based in Dared, Jamnagar, Gujarat.',
+    description: 'Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.',
   },
   contact: {
     path: '/contact',

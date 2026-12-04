@@ -5,13 +5,14 @@ import { inquiryWhatsAppUrl } from '../utils/inquiryService';
 import { useInquiryForm } from '../utils/useInquiryForm';
 
 export default function InquiryModal({ initialData, onClose }) {
+  const isCatalogueInquiry = initialData?.brand === 'Masterpiece';
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     brand: initialData?.brand || 'MASTERPIECE Brass Hardware',
     product: initialData?.product || 'Catalog & Dealership Inquiry',
-    inquiryType: 'Dealer / Distribution',
+    inquiryType: initialData?.inquiryType || (isCatalogueInquiry ? 'General Inquiry' : 'Dealer / Distribution'),
     message: ''
   });
 
@@ -83,7 +84,7 @@ export default function InquiryModal({ initialData, onClose }) {
         ) : (
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
-              <span className="badge-gold">Direct Factory Inquiry</span>
+              <span className="badge-gold">{isCatalogueInquiry ? 'Masterpiece Enquiry' : 'Direct Factory Inquiry'}</span>
             </div>
             <h2 id="inquiry-dialog-title" style={{ fontSize: '1.65rem', fontFamily: 'var(--font-serif)', marginBottom: '0.4rem' }}>
               Connect with Aquahevan
@@ -157,7 +158,10 @@ export default function InquiryModal({ initialData, onClose }) {
                     { value: 'Dealer / Distribution', label: 'Dealership Inquiry' },
                     { value: 'Architect / Interior Designer', label: 'Architect / Interior' },
                     { value: 'Builder / Bulk Order', label: 'Bulk Project Order' },
-                    { value: 'General Inquiry', label: 'General Inquiry' }
+                    { value: 'General Inquiry', label: 'General Inquiry' },
+                    { value: 'Retail Inquiry', label: 'Retail Enquiry' },
+                    { value: 'Wholesale Inquiry', label: 'Wholesale Enquiry' },
+                    { value: 'Project Inquiry', label: 'Project Enquiry' }
                   ]}
                 />
               </div>
@@ -197,7 +201,7 @@ export default function InquiryModal({ initialData, onClose }) {
                   style={{ flex: 1, minWidth: '180px', justifyContent: 'center' }}
                 >
                   <Send size={15} />
-                  <span>{loading ? 'Submitting...' : 'Submit to Factory'}</span>
+                  <span>{loading ? 'Submitting...' : isCatalogueInquiry ? 'Send Enquiry' : 'Submit to Factory'}</span>
                 </button>
 
                 <a

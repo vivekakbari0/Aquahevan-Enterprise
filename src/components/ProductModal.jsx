@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { X, Send, CheckCircle2, MessageSquare, Mail, Phone } from 'lucide-react';
 import { companyInfo, whatsappLink } from '../data/companyData';
+import { masterpieceInquiry } from '../data/masterpiece';
 
 export default function ProductModal({ product, opener, onClose, onInquire }) {
   const dialogRef = useRef(null);
@@ -35,7 +36,16 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
     }
   }
 
-  const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${product.name} (${product.brand}). Please share current product details and availability.`;
+  const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
+  const details = [
+    ['Collection', product.collection],
+    ['Catalogue name', product.catalogueName],
+    ['Model / SKU', [product.sku].flat().filter(Boolean).join(', ')],
+    ['Material', product.material],
+    ['Catalogue finishes', product.finishes?.join(', ')],
+    ['Size options', product.size],
+  ];
+  const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${inquiry.product} (${inquiry.brand}). Please share current product details and availability.`;
   const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
 
   return (
@@ -79,8 +89,17 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
               {product.name}
             </h2>
             <p className="product-modal-desc">
-              Ask the Aquahevan team for current product information before ordering.
+              {product.description || 'Ask the Aquahevan team for current product information before ordering.'}
             </p>
+            {product.page && (
+              <dl className="product-modal-specs">
+                {details.filter(([, value]) => value).map(([label, value]) => (
+                  <div className="product-modal-spec-row" key={label}>
+                    <dt>{label}</dt><dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             {product.photoReview && (
               <div className="product-modal-specs">
                 <p className="product-modal-spec-row">
@@ -107,10 +126,10 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
               type="button"
               className="btn-primary"
               style={{ width: '100%', justifyContent: 'center' }}
-              onClick={() => onInquire({ brand: product.brand, product: product.name })}
+              onClick={() => onInquire(inquiry)}
             >
               <Send size={15} />
-              <span>Send Factory Inquiry</span>
+              <span>{product.page ? 'Enquire for Price' : 'Send Factory Inquiry'}</span>
             </button>
 
             <a

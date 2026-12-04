@@ -9,14 +9,16 @@ import {
   Truck,
   Lightbulb,
   CheckCircle2,
-  Award
+  Award,
+  Eye
 } from 'lucide-react';
 import { companyInfo, strengths, trustHighlights } from '../data/companyData';
+import { masterpieceLogo } from '../data/masterpiece';
 import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 import ProductCard from '../components/ProductCard';
 
-export default function Home({ onQuickView, onInquire }) {
+export default function Home({ onQuickView, onInquire, onOpenMasterpiece }) {
   const featuredProducts = productsData.filter(p => p.featured).slice(0, 3);
 
   const getStrengthIcon = (iconName) => {
@@ -71,7 +73,7 @@ export default function Home({ onQuickView, onInquire }) {
 
               {/* Subtitle */}
               <p className="hero-subtitle">
-                Aquahevan Enterprise manufactures, wholesales and retails showers, body jets, faucets, plumbing accessories and <strong>Masterpiece Brass Hardware</strong> in Jamnagar, Gujarat.
+                Aquahevan Enterprise manufactures, wholesales and retails showers, body jets, faucets and plumbing accessories in Jamnagar, Gujarat. Enquire with us about <strong>Masterpiece Brass Hardware</strong>.
               </p>
 
               {/* Hero Action Buttons */}
@@ -198,9 +200,9 @@ export default function Home({ onQuickView, onInquire }) {
             <div className="brand-card aquahevan">
               <div>
                 <div className="brand-card-header">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                  <div className="brand-card-identity">
                     <span className="badge-aqua">Bathroom Fittings</span>
-                    <div className="brand-landscape-badge" style={{ height: '38px', width: '90px', background: '#ffffff' }}>
+                    <div className="brand-landscape-badge brand-card-badge">
                       <img src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan Official Logo" className="brand-official-logo" />
                     </div>
                   </div>
@@ -240,14 +242,19 @@ export default function Home({ onQuickView, onInquire }) {
             <div className="brand-card masterpiece">
               <div>
                 <div className="brand-card-header">
-                  <span className="badge-gold">Brass Hardware</span>
+                  <div className="brand-card-identity">
+                    <span className="badge-gold">Brass Hardware</span>
+                    <div className="brand-landscape-badge brand-card-badge">
+                      <img src={masterpieceLogo} alt="Masterpiece official logo" width="385" height="161" />
+                    </div>
+                  </div>
                   <h3 className="brand-card-title text-gold-gradient">MASTERPIECE</h3>
                   <p style={{ color: '#ded3c4', fontSize: '0.95rem', fontWeight: '500' }}>
                     Brass Hardware &amp; Architectural Accents
                   </p>
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  Browse brass entrance hardware from the Masterpiece collection. Ask our Jamnagar team about options for your project.
+                  Browse Masterpiece door handles, furniture hardware and bathroom accessories. Ask our Jamnagar team about options for your project.
                 </p>
 
                 <div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '600' }}>
@@ -263,14 +270,15 @@ export default function Home({ onQuickView, onInquire }) {
 
               <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(222, 211, 196, 0.18)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                 <span style={{ fontSize: '0.85rem', color: '#ded3c4' }}>Masterpiece Brass Hardware</span>
-                <a
+                <button
                   className="btn-secondary"
-                  style={{ padding: '0.55rem 1.2rem', fontSize: '0.85rem' }}
-                  href={pages.products.path}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={(event) => onOpenMasterpiece(event.currentTarget)}
                 >
-                  <span>View Masterpiece Line</span>
-                  <ArrowRight size={14} />
-                </a>
+                  <Eye size={17} aria-hidden="true" />
+                  <span>View Masterpiece Profile</span>
+                </button>
               </div>
             </div>
           </div>
