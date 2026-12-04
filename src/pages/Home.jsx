@@ -13,6 +13,7 @@ import {
   Eye
 } from 'lucide-react';
 import { companyInfo, strengths, trustHighlights } from '../data/companyData';
+import { masterpieceLogo } from '../data/masterpiece';
 import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 import ProductCard from '../components/ProductCard';
@@ -199,9 +200,9 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece }) {
             <div className="brand-card aquahevan">
               <div>
                 <div className="brand-card-header">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.5rem' }}>
+                  <div className="brand-card-identity">
                     <span className="badge-aqua">Bathroom Fittings</span>
-                    <div className="brand-landscape-badge" style={{ height: '38px', width: '90px', background: '#ffffff' }}>
+                    <div className="brand-landscape-badge brand-card-badge">
                       <img src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan Official Logo" className="brand-official-logo" />
                     </div>
                   </div>
@@ -241,7 +242,12 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece }) {
             <div className="brand-card masterpiece">
               <div>
                 <div className="brand-card-header">
-                  <span className="badge-gold">Brass Hardware</span>
+                  <div className="brand-card-identity">
+                    <span className="badge-gold">Brass Hardware</span>
+                    <div className="brand-landscape-badge brand-card-badge">
+                      <img src={masterpieceLogo} alt="Masterpiece official logo" width="385" height="161" />
+                    </div>
+                  </div>
                   <h3 className="brand-card-title text-gold-gradient">MASTERPIECE</h3>
                   <p style={{ color: '#ded3c4', fontSize: '0.95rem', fontWeight: '500' }}>
                     Brass Hardware &amp; Architectural Accents
