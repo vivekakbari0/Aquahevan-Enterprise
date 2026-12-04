@@ -23,8 +23,7 @@ export class ErrorBoundary extends React.Component {
 
   handleReset = () => {
     this.setState({ hasError: false, error: null, errorInfo: null });
-    window.location.hash = 'home';
-    window.location.reload();
+    window.location.assign('/');
   };
 
   render() {
@@ -33,7 +32,7 @@ export class ErrorBoundary extends React.Component {
         <ErrorPage
           errorCode="500"
           errorTitle="Application Render Issue"
-          errorMessage="Client-side ya server runtime connection me error detect hua hai. Aap retry kar sakte hain ya homepage par vapas ja sakte hain."
+          errorMessage="You can try again or return to the homepage."
           technicalDetails={{
             message: this.state.error?.message,
             stack: this.state.error?.stack,

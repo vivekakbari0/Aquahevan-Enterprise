@@ -1,100 +1,108 @@
-import { companyInfo } from '../data/companyData';
+import { whatsappLink } from '../data/companyData.js';
 
-export async function submitInquiry(formData) {
-  const timestamp = new Date().toLocaleString('en-IN', { 
-    timeZone: 'Asia/Kolkata',
-    day: '2-digit', 
-    month: 'short', 
-    year: 'numeric', 
-    hour: '2-digit', 
-    minute: '2-digit',
-    hour12: true 
-  });
+const errors = {
+  name: 'Enter your name before sending the inquiry.',
+  phone: 'Enter a valid mobile number. For an Indian mobile, use 10 digits or add +91.',
+  invalid: 'Check the details you entered and try again.',
+  configuration: 'Email inquiries are temporarily unavailable. You can send your details on WhatsApp.',
+  busy: 'An inquiry is already sending. Please wait for it to finish.',
+  verification: 'The email service could not verify this request. You can send your details on WhatsApp.',
+  rateLimit: 'The email service is receiving too many requests. Please wait a moment or use WhatsApp.',
+  rejected: 'The email service did not accept your inquiry. You can send your details on WhatsApp.',
+  unavailable: 'We could not confirm email submission. Your details are still here, so you can send them on WhatsApp.',
+  timeout: 'Email submission timed out before we could confirm it. You can send your details on WhatsApp.',
+  network: 'We could not reach the email service. Check your connection or send your details on WhatsApp.',
+};
 
-  const newRecord = {
-    id: `inq_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    name: formData.name ? formData.name.trim() : '',
-    phone: formData.phone ? formData.phone.trim() : '',
-    email: formData.email ? formData.email.trim() : '',
-    brand: formData.brand || 'MASTERPIECE Brass Hardware',
-    product: formData.product || 'General Catalog Inquiry',
-    inquiryType: formData.inquiryType || 'Dealer / Distribution',
-    city: formData.city ? formData.city.trim() : '',
-    message: formData.message ? formData.message.trim() : '',
-    createdAt: new Date().toISOString()
+function failure(code) {
+  return { success: false, code, message: errors[code] };
+}
+
+function normalizePhone(value = '') {
+  const number = value.trim().replace(/[\s().-]/g, '');
+  const indian = number.match(/^(?:\+91|91|0)?([6-9][0-9]{9})$/);
+  if (indian) return '+91' + indian[1];
+  if (number.startsWith('+91') || /^(?:0\d{10}|91\d{10}|\d{10})$/.test(number)) return '';
+  return /^\+?[1-9]\d{6,14}$/.test(number) ? number : '';
+}
+
+export function inquiryWhatsAppUrl(formData) {
+  const details = [
+    ['Name', formData.name],
+    ['Phone', normalizePhone(formData.phone) || formData.phone],
+    ['Email', formData.email],
+    ['City', formData.city],
+    ['Brand', formData.brand],
+    ['Product', formData.product],
+    ['Inquiry type', formData.inquiryType],
+    ['Message', formData.message],
+  ].flatMap(([label, value]) => value?.trim() ? [`${label}: ${value.trim()}`] : []);
+  return whatsappLink(['Hello Aquahevan Enterprise, I have an inquiry from your website.', ...details].join('\n'));
+}
+
+let submissionPending = false;
+
+export async function submitInquiry(formData, botcheck = false, accessKey = import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY) {
+  const name = formData.name?.trim();
+  if (botcheck) return failure('invalid');
+  if (!name) return failure('name');
+
+  const phone = normalizePhone(formData.phone);
+  if (!phone) return failure('phone');
+
+  const key = accessKey?.trim();
+  if (!key) return failure('configuration');
+  if (submissionPending) return failure('busy');
+
+  const body = {
+    access_key: key,
+    subject: 'New Factory Inquiry - Aquahevan Website',
+    from_name: 'Aquahevan Enterprise Website',
+    name,
+    phone,
   };
-
-  // 1. Save in browser localStorage for Management/Admin Portal
-  try {
-    const existing = JSON.parse(localStorage.getItem('aquahevan_inquiries') || '[]');
-    existing.unshift(newRecord);
-    localStorage.setItem('aquahevan_inquiries', JSON.stringify(existing));
-  } catch (err) {
-    console.warn('LocalStorage save warning:', err);
+  for (const field of ['email', 'city', 'brand', 'product', 'inquiryType', 'message']) {
+    const value = formData[field]?.trim();
+    if (value) body[field] = value;
   }
 
-  // 2. Attempt local backend save if running with Express server
+  submissionPending = true;
   try {
-    fetch('/api/inquiries', {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    }).catch(() => {});
-  } catch (err) {
-    // silently ignore backend offline on static Vercel
-  }
-
-  // 3. Send email to Gmail via FormSubmit
-  const emailPayload = {
-    _subject: `New Factory Lead: ${newRecord.name} (${newRecord.phone}) - Aquahevan Website`,
-    _template: 'table',
-    _captcha: 'false',
-    'Customer Name': newRecord.name,
-    'Mobile / WhatsApp': newRecord.phone,
-    'Email Address': newRecord.email || 'Not Provided',
-    'City & State': newRecord.city || 'Not Provided',
-    'Brand Interested': newRecord.brand,
-    'Product / Requirement': newRecord.product,
-    'Inquiry Type': newRecord.inquiryType,
-    'Message / Specifications': newRecord.message || 'Standard inquiry received from website.',
-    'Submitted At': timestamp
-  };
-
-  try {
-    const response = await fetch(`https://formsubmit.co/ajax/${companyInfo.email}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify(emailPayload)
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      credentials: 'omit',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
     });
 
-    if (!response.ok) {
-      console.warn('FormSubmit email returned non-200:', response.status);
+    if (response.status === 429) return failure('rateLimit');
+    if (response.status >= 500 || response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
+      return failure('unavailable');
     }
-    return { success: true, record: newRecord };
+
+    const text = await response.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      return failure(response.status === 403 ? 'verification' : 'unavailable');
+    }
+    const providerMessage = [data?.message, data?.body?.message, data?.error?.message, data?.error]
+      .filter((value) => typeof value === 'string').join(' ');
+
+    if (/access[ _-]?key|form id|domain (?:is )?not allowed/i.test(providerMessage) || response.status === 401) {
+      return failure('configuration');
+    }
+    if (/captcha|spam|botcheck|verification[ _-]required/i.test(providerMessage) || response.status === 403) {
+      return failure('verification');
+    }
+
+    return response.status === 200 && data?.success === true ? { success: true } : failure('rejected');
   } catch (error) {
-    console.warn('FormSubmit network error, fallback to successful client capture:', error);
-    return { success: true, record: newRecord };
-  }
-}
-
-export function getStoredInquiries() {
-  try {
-    return JSON.parse(localStorage.getItem('aquahevan_inquiries') || '[]');
-  } catch (err) {
-    return [];
-  }
-}
-
-export function deleteStoredInquiry(id) {
-  try {
-    const existing = JSON.parse(localStorage.getItem('aquahevan_inquiries') || '[]');
-    const updated = existing.filter(item => item.id !== id);
-    localStorage.setItem('aquahevan_inquiries', JSON.stringify(updated));
-    return updated;
-  } catch (err) {
-    return [];
+    return failure(error?.name === 'TimeoutError' || error?.name === 'AbortError' ? 'timeout' : 'network');
+  } finally {
+    submissionPending = false;
   }
 }

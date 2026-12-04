@@ -1,7 +1,6 @@
-import React from 'react';
 import { Eye, Send } from 'lucide-react';
 
-export default function ProductCard({ product, onQuickView, onInquire }) {
+export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
   const isMasterpiece = product.brandId === 'masterpiece';
 
   return (
@@ -12,13 +11,10 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
         </span>
         <img
           src={product.image}
-          alt={product.name}
+          alt={product.imageAlt}
           className="product-img"
-          loading="lazy"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80';
-          }}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
         />
       </div>
 
@@ -26,26 +22,12 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
         <div>
           <div className="product-category-sub">{product.category}</div>
           <h3 className="product-title">{product.name}</h3>
-          <p className="product-desc">{product.tagline || product.description}</p>
-          
-          {/* Finishes Available */}
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>
-              Finishes Available:
+          <p className="product-desc">Contact Aquahevan for model details and availability.</p>
+          {product.photoReview && (
+            <div className="product-spec-pills" style={{ marginBottom: '1.25rem' }}>
+              <span className="spec-pill">Photo and model under review</span>
             </div>
-            <div className="product-spec-pills">
-              {product.finishes.slice(0, 3).map((finish, idx) => (
-                <span key={idx} className="spec-pill">
-                  {finish}
-                </span>
-              ))}
-              {product.finishes.length > 3 && (
-                <span className="spec-pill" style={{ color: 'var(--accent-champagne)' }}>
-                  +{product.finishes.length - 3} more
-                </span>
-              )}
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Action Buttons */}
@@ -54,7 +36,7 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
             type="button"
             className="btn-inquire"
             onClick={() => onInquire({ brand: product.brand, product: product.name })}
-            title="Inquire about this product directly from factory"
+            aria-label={`Inquire Product: ${product.name}`}
           >
             <Send size={14} />
             <span>Inquire Product</span>
@@ -63,8 +45,8 @@ export default function ProductCard({ product, onQuickView, onInquire }) {
           <button
             type="button"
             className="btn-quickview"
-            onClick={() => onQuickView(product)}
-            title="View Full Specifications"
+            onClick={(event) => onQuickView(product, event.currentTarget)}
+            aria-label={`Quick view: ${product.name}`}
           >
             <Eye size={16} />
           </button>

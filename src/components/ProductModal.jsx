@@ -1,150 +1,135 @@
-import React, { useEffect } from 'react';
-import { X, Send, CheckCircle2, MessageSquare } from 'lucide-react';
-import { companyInfo } from '../data/companyData';
+import { useLayoutEffect, useRef } from 'react';
+import { X, Send, CheckCircle2, MessageSquare, Mail, Phone } from 'lucide-react';
+import { companyInfo, whatsappLink } from '../data/companyData';
 
-export default function ProductModal({ product, onClose, onInquire }) {
-  if (!product) return null;
-
+export default function ProductModal({ product, opener, onClose, onInquire }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
   const isMasterpiece = product.brandId === 'masterpiece';
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    const originalOverflow = document.body.style.overflow;
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    closeRef.current.focus();
     document.body.style.overflow = 'hidden';
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = originalOverflow;
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, [opener]);
 
-  const handleWhatsAppDirect = () => {
-    const text = encodeURIComponent(
-      `Hello Vivek Ji (Aquahevan Enterprise),\n\nI am viewing your website product:\n• Brand: ${product.brand}\n• Product: ${product.name}\n• Category: ${product.category}\n\nPlease share the technical specifications, catalog and factory dealer terms.`
-    );
-    window.open(`https://wa.me/${companyInfo.whatsapp}?text=${text}`, '_blank');
-  };
+  function handleTab(event) {
+    if (event.key !== 'Tab') return;
+    const focusable = [...event.currentTarget.querySelectorAll('button:not(:disabled), a[href]')];
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${product.name} (${product.brand}). Please share current product details and availability.`;
+  const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div 
-        className="modal-content product-modal-content" 
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
-          <X size={18} />
-        </button>
+    <dialog
+      ref={dialogRef}
+      className="modal-content product-modal-content product-dialog"
+      aria-labelledby="product-dialog-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={handleTab}
+    >
+      <button ref={closeRef} className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+        <X size={18} />
+      </button>
 
-        <div className="product-modal-grid">
-          {/* Product Image Column */}
-          <div className="product-modal-image-col">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="product-modal-img"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80';
-              }}
-            />
-            <div className="product-modal-brand-badge">
-              <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
-                {product.brand} Collection
-              </span>
+      <div className="product-modal-grid">
+        {/* Product Image Column */}
+        <div className="product-modal-image-col">
+          <img
+            src={product.image}
+            alt={product.imageAlt}
+            className="product-modal-img"
+          />
+          <div className="product-modal-brand-badge">
+            <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
+              {product.brand} Collection
+            </span>
+          </div>
+        </div>
+
+        {/* Product Details Column (Scrollable) */}
+        <div className="product-modal-details-col">
+          <div className="product-modal-details-inner">
+            <div className="product-category-sub">{product.category}</div>
+            <h2 id="product-dialog-title" className="product-modal-title">
+              {product.name}
+            </h2>
+            <p className="product-modal-desc">
+              Ask the Aquahevan team for current product information before ordering.
+            </p>
+            {product.photoReview && (
+              <div className="product-modal-specs">
+                <p className="product-modal-spec-row">
+                  Photo and model under review. Please confirm the model with us before ordering.
+                </p>
+              </div>
+            )}
+            <div className="product-modal-section">
+              <div className="product-modal-section-title">Product Inquiry</div>
+              <div className="product-modal-features-list">
+                {['Dimensions and compatibility', 'Materials and finish options', 'Availability and order details'].map((topic) => (
+                  <div key={topic} className="product-modal-feature-item">
+                    <CheckCircle2 size={14} color="var(--accent-champagne)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <span>{topic}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Product Details Column (Scrollable) */}
-          <div className="product-modal-details-col">
-            <div className="product-modal-details-inner">
-              <div className="product-category-sub">{product.category}</div>
-              <h2 className="product-modal-title">
-                {product.name}
-              </h2>
-              <p className="product-modal-desc">
-                {product.description}
-              </p>
+          {/* Direct Inquire & WhatsApp CTA */}
+          <div className="product-modal-actions">
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ width: '100%', justifyContent: 'center' }}
+              onClick={() => onInquire({ brand: product.brand, product: product.name })}
+            >
+              <Send size={15} />
+              <span>Send Factory Inquiry</span>
+            </button>
 
-              {/* Specifications Block */}
-              <div className="product-modal-specs">
-                <div className="product-modal-spec-row">
-                  <strong>Material:</strong> {product.material}
-                </div>
-                {product.sizes && (
-                  <div className="product-modal-spec-row">
-                    <strong>Sizes / Options:</strong> {product.sizes.join(', ')}
-                  </div>
-                )}
-              </div>
-
-              {/* Finishes List */}
-              {product.finishes && product.finishes.length > 0 && (
-                <div className="product-modal-section">
-                  <div className="product-modal-section-title">
-                    Available Finishes
-                  </div>
-                  <div className="product-modal-finishes-list">
-                    {product.finishes.map((finish, idx) => (
-                      <span key={idx} className="spec-pill" style={{ color: '#e2e8f0' }}>
-                        {finish}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Key Features */}
-              {product.features && product.features.length > 0 && (
-                <div className="product-modal-section">
-                  <div className="product-modal-section-title">
-                    Engineering Highlights
-                  </div>
-                  <div className="product-modal-features-list">
-                    {product.features.map((feat, idx) => (
-                      <div key={idx} className="product-modal-feature-item">
-                        <CheckCircle2 size={14} color="var(--accent-champagne)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Direct Inquire & WhatsApp CTA */}
-            <div className="product-modal-actions">
-              <button
-                type="button"
-                className="btn-primary"
-                style={{ width: '100%', justifyContent: 'center' }}
-                onClick={() => {
-                  onClose();
-                  onInquire({ brand: product.brand, product: product.name });
-                }}
-              >
-                <Send size={15} />
-                <span>Send Factory Inquiry</span>
-              </button>
-
-              <button
-                type="button"
-                className="btn-whatsapp"
-                style={{ width: '100%', justifyContent: 'center' }}
-                onClick={handleWhatsAppDirect}
-              >
-                <MessageSquare size={15} />
-                <span>Direct WhatsApp Inquiry</span>
-              </button>
+            <a
+              className="btn-whatsapp"
+              style={{ width: '100%', justifyContent: 'center' }}
+              href={whatsappLink(inquiryMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageSquare size={15} />
+              <span>Direct WhatsApp Inquiry</span>
+            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+              <a className="btn-secondary" href={productEmail}><Mail size={15} /> Email</a>
+              <a className="btn-secondary" href={companyInfo.callUrl}><Phone size={15} /> Call</a>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
-

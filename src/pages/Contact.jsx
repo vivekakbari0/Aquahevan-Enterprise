@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   Phone, 
   Mail, 
@@ -10,7 +10,8 @@ import {
 } from 'lucide-react';
 import { companyInfo } from '../data/companyData';
 import CustomSelect from '../components/CustomSelect';
-import { submitInquiry } from '../utils/inquiryService';
+import { inquiryWhatsAppUrl } from '../utils/inquiryService';
+import { useInquiryForm } from '../utils/useInquiryForm';
 
 const InstagramIcon = ({ size = 18, ...props }) => (
   <svg
@@ -30,7 +31,7 @@ const InstagramIcon = ({ size = 18, ...props }) => (
   </svg>
 );
 
-export default function Contact({ onTriggerServerError }) {
+export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -42,45 +43,13 @@ export default function Contact({ onTriggerServerError }) {
     message: ''
   });
 
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
+  const { loading, submitted, error, handleSubmit, resetSubmission } = useInquiryForm(formData);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) {
-      setError('Please provide your Name and Mobile Number.');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
-    try {
-      const res = await submitInquiry(formData);
-      if (res.success) {
-        setSubmitted(true);
-      } else {
-        setError('Submission failed. Please try again.');
-      }
-    } catch (err) {
-      console.warn('Network issue encountered during submission:', err);
-      setSubmitted(true);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleWhatsAppSend = () => {
-    const text = encodeURIComponent(
-      `Hello Vivek Ji (Aquahevan Enterprise),\n\nI am contacting you from the official website:\n• Name: ${formData.name || 'Visitor'}\n• Phone: ${formData.phone || 'N/A'}\n• City: ${formData.city || 'N/A'}\n• Brand: ${formData.brand}\n• Product Requirement: ${formData.product}\n• Inquiry Type: ${formData.inquiryType}\n• Message: ${formData.message || 'Please send catalog and factory dealer terms.'}`
-    );
-    window.open(`https://wa.me/${companyInfo.whatsapp}?text=${text}`, '_blank');
-  };
+  const whatsappUrl = inquiryWhatsAppUrl(formData);
 
   return (
     <div className="page-wrapper">
@@ -123,7 +92,7 @@ export default function Contact({ onTriggerServerError }) {
                       Call & WhatsApp
                     </div>
                     <a
-                      href={`tel:${companyInfo.phone}`}
+                      href={companyInfo.callUrl}
                       style={{ fontSize: '1.1rem', fontWeight: '600', color: '#f8fafc', display: 'block', marginTop: '0.15rem' }}
                     >
                       {companyInfo.phoneDisplay}
@@ -141,7 +110,7 @@ export default function Contact({ onTriggerServerError }) {
                       Official Email
                     </div>
                     <a
-                      href={`mailto:${companyInfo.email}`}
+                      href={companyInfo.emailUrl}
                       style={{ fontSize: '1rem', fontWeight: '600', color: '#f8fafc', display: 'block', marginTop: '0.15rem' }}
                     >
                       {companyInfo.email}
@@ -159,7 +128,7 @@ export default function Contact({ onTriggerServerError }) {
                       Manufacturing Plant & Location
                     </div>
                     <div style={{ fontSize: '1rem', color: '#cbd5e1', marginTop: '0.15rem', lineHeight: 1.5 }}>
-                      Jamnagar, Gujarat, India (361004)
+                      {companyInfo.fullAddress}
                     </div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--accent-champagne)', marginTop: '0.2rem' }}>
                       Brass City Industrial Hub
@@ -177,7 +146,7 @@ export default function Contact({ onTriggerServerError }) {
                       Business Model
                     </div>
                     <div style={{ fontSize: '0.98rem', color: '#cbd5e1', marginTop: '0.15rem' }}>
-                      Manufacturer & Direct Factory Supplier
+                      {companyInfo.businessType}
                     </div>
                   </div>
                 </div>
@@ -217,29 +186,30 @@ export default function Contact({ onTriggerServerError }) {
                   <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'rgba(222, 211, 196, 0.12)', border: '2px solid var(--accent-champagne)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
                     <CheckCircle2 size={36} color="var(--accent-champagne)" />
                   </div>
-                  <h3 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
-                    Inquiry Submitted Successfully
-                  </h3>
+                  <h2 style={{ fontSize: '1.8rem', fontFamily: 'var(--font-serif)', marginBottom: '0.75rem' }}>
+                    Inquiry Submitted
+                  </h2>
                   <p style={{ color: '#cbd5e1', fontSize: '1rem', marginBottom: '2rem', lineHeight: 1.6 }}>
-                    Your inquiry has been safely saved in our factory records. Vivek Akbari and the Aquahevan team will connect with you promptly.
+                    Thank you for contacting Aquahevan Enterprise. You can also follow up with our Jamnagar team on WhatsApp.
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    <button
-                      type="button"
+                    <a
                       className="btn-whatsapp"
-                      onClick={handleWhatsAppSend}
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       style={{ width: '100%', justifyContent: 'center' }}
                     >
                       <MessageSquare size={16} />
                       <span>Send a Copy via WhatsApp Directly</span>
-                    </button>
+                    </a>
 
                     <button
                       type="button"
                       className="btn-secondary"
                       onClick={() => {
-                        setSubmitted(false);
+                        resetSubmission();
                         setFormData({
                           name: '',
                           phone: '',
@@ -265,23 +235,29 @@ export default function Contact({ onTriggerServerError }) {
                       Send Direct Requirement
                     </h2>
                     <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
-                      All submissions are recorded directly for immediate factory review.
+                      Send your inquiry to Aquahevan Enterprise by email or WhatsApp.
                     </p>
                   </div>
 
                   {error && (
-                    <div style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
-                      {error}
+                    <div role="alert" style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', padding: '0.75rem', borderRadius: 'var(--radius-sm)', color: '#fca5a5', fontSize: '0.85rem', marginBottom: '1.25rem' }}>
+                      <p>{error}</p>
+                      <a className="btn-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <MessageSquare size={16} /> Continue on WhatsApp
+                      </a>
                     </div>
                   )}
 
-                  <form onSubmit={handleSubmit}>
+                  <form method="post" onSubmit={handleSubmit}>
+                    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                     <div className="form-grid-2">
                       <div>
-                        <label className="form-label">Full Name *</label>
+                        <label htmlFor="contact-name" className="form-label">Full Name *</label>
                         <input
                           type="text"
+                          id="contact-name"
                           name="name"
+                          maxLength={120}
                           required
                           placeholder="e.g. Rahul Sharma"
                           value={formData.name}
@@ -290,10 +266,12 @@ export default function Contact({ onTriggerServerError }) {
                         />
                       </div>
                       <div>
-                        <label className="form-label">Mobile / WhatsApp Number *</label>
+                        <label htmlFor="contact-phone" className="form-label">Mobile / WhatsApp Number *</label>
                         <input
                           type="tel"
+                          id="contact-phone"
                           name="phone"
+                          maxLength={32}
                           required
                           placeholder="+91 98765 43210"
                           value={formData.phone}
@@ -305,10 +283,12 @@ export default function Contact({ onTriggerServerError }) {
 
                     <div className="form-grid-2">
                       <div>
-                        <label className="form-label">Email Address</label>
+                        <label htmlFor="contact-email" className="form-label">Email Address</label>
                         <input
                           type="email"
+                          id="contact-email"
                           name="email"
+                          maxLength={254}
                           placeholder="rahul.sharma@example.com"
                           value={formData.email}
                           onChange={handleChange}
@@ -316,10 +296,12 @@ export default function Contact({ onTriggerServerError }) {
                         />
                       </div>
                       <div>
-                        <label className="form-label">Your City & State</label>
+                        <label htmlFor="contact-city" className="form-label">Your City & State</label>
                         <input
                           type="text"
+                          id="contact-city"
                           name="city"
+                          maxLength={150}
                           placeholder="e.g. Mumbai, Maharashtra"
                           value={formData.city}
                           onChange={handleChange}
@@ -355,9 +337,11 @@ export default function Contact({ onTriggerServerError }) {
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Message / Specific Product Requirement</label>
+                      <label htmlFor="contact-message" className="form-label">Message / Specific Product Requirement</label>
                       <textarea
+                        id="contact-message"
                         name="message"
+                        maxLength={4000}
                         placeholder="Tell us about the products you are interested in, quantity estimates, or dealership region..."
                         value={formData.message}
                         onChange={handleChange}
@@ -374,18 +358,19 @@ export default function Contact({ onTriggerServerError }) {
                         style={{ flex: 1, minWidth: '200px', justifyContent: 'center' }}
                       >
                         <Send size={16} />
-                        <span>{loading ? 'Saving Inquiry...' : 'Submit Inquiry to Factory'}</span>
+                        <span>{loading ? 'Sending Inquiry...' : 'Submit Inquiry to Factory'}</span>
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={handleWhatsAppSend}
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="btn-whatsapp"
                         title="Send directly over WhatsApp"
                       >
                         <MessageSquare size={16} />
                         <span>WhatsApp</span>
-                      </button>
+                      </a>
                     </div>
                   </form>
                 </div>
@@ -403,23 +388,21 @@ export default function Contact({ onTriggerServerError }) {
               <span className="badge-gold">
                 <MapPin size={12} /> Factory Location
               </span>
-              <h3 style={{ fontSize: '1.35rem', marginTop: '0.4rem', fontFamily: 'var(--font-serif)' }}>
+              <h2 style={{ fontSize: '1.35rem', marginTop: '0.4rem', fontFamily: 'var(--font-serif)' }}>
                 Jamnagar, Gujarat, India
-              </h3>
+              </h2>
             </div>
-            <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
-              Direct Factory Supply Nationwide
-            </span>
+            <a className="btn-secondary" href={companyInfo.mapUrl} target="_blank" rel="noopener noreferrer">Get Directions on Google Maps</a>
           </div>
 
           <div style={{ width: '100%', height: '350px', borderRadius: 'var(--radius-sm)', overflow: 'hidden', border: '1px solid var(--border-dark)' }}>
             <iframe
               title="Aquahevan Enterprise Jamnagar Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118151.7865261899!2d70.0035043542289!3d22.463283296181745!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395764d081f9f23d%3A0xb35a0d33e5ec7765!2sJamnagar%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1709000000000!5m2!1sen!2sin"
+              src={companyInfo.mapEmbedUrl}
               width="100%"
               height="100%"
               style={{ border: 0, filter: 'invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)' }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

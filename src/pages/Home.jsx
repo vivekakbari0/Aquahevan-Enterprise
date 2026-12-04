@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   ArrowRight,
   ShieldCheck,
@@ -12,11 +11,12 @@ import {
   CheckCircle2,
   Award
 } from 'lucide-react';
-import { strengths, trustHighlights } from '../data/companyData';
+import { companyInfo, strengths, trustHighlights } from '../data/companyData';
+import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 import ProductCard from '../components/ProductCard';
 
-export default function Home({ setActivePage, onQuickView, onInquire }) {
+export default function Home({ onQuickView, onInquire }) {
   const featuredProducts = productsData.filter(p => p.featured).slice(0, 3);
 
   const getStrengthIcon = (iconName) => {
@@ -40,12 +40,13 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
         {/* Background Image with Clean Luxury Overlay */}
         <img
           src="/assets/hero/factory_craft_hero.jpg"
-          alt="Jamnagar Brass Manufacturing"
+          alt=""
+          width="1376"
+          height="768"
+          fetchPriority="high"
+          srcSet="/assets/hero/factory-craft-768.webp 768w, /assets/hero/factory-craft-960.webp 960w, /assets/hero/factory-craft-1376.webp 1376w"
+          sizes="100vw"
           className="hero-image-bg"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80';
-          }}
         />
         <div className="hero-bg-overlay"></div>
         <div className="hero-grid-lines"></div>
@@ -65,40 +66,32 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
 
               {/* Minimal Luxury Headline */}
               <h1 className="hero-title">
-                Architectural Brass Hardware & <span className="text-gold-gradient">Precision Bath Solutions</span>
+                Bathroom Fittings &amp; <span className="text-gold-gradient">Brass Hardware in Jamnagar</span>
               </h1>
 
               {/* Subtitle */}
               <p className="hero-subtitle">
-                Aquahevan Enterprise is the proud manufacturer of <strong>MASTERPIECE</strong> solid brass hardware and <strong>Aquahevan</strong> luxury bathroom solutions. Forged in Jamnagar with virgin alloy billets, triple-coat protection, and architectural craftsmanship.
+                Aquahevan Enterprise manufactures, wholesales and retails showers, body jets, faucets, plumbing accessories and <strong>Masterpiece Brass Hardware</strong> in Jamnagar, Gujarat.
               </p>
 
               {/* Hero Action Buttons */}
               <div className="hero-actions">
-                <button
-                  type="button"
+                <a
                   id="hero-btn-inquiry"
                   className="btn-primary btn-hero-glow"
-                  onClick={() => {
-                    setActivePage('contact');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  href={pages.contact.path}
                 >
                   <span>Direct Factory Inquiry</span>
                   <ArrowRight size={16} className="btn-arrow-motion" />
-                </button>
+                </a>
 
-                <button
-                  type="button"
+                <a
                   id="hero-btn-catalog"
                   className="btn-secondary"
-                  onClick={() => {
-                    setActivePage('products');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  href={pages.products.path}
                 >
                   <span>Explore Showcase Catalog</span>
-                </button>
+                </a>
               </div>
 
               {/* Trust Metrics Strip */}
@@ -120,7 +113,7 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
                 <div className="showcase-crest-wrap" style={{ width: 'auto', height: 'auto', marginBottom: '1.25rem' }}>
                   <div className="brand-landscape-badge" style={{ height: '52px', width: '120px', borderRadius: '12px', background: '#ffffff', boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(56, 189, 248, 0.3)' }}>
                     <img
-                      src="/assets/brand/aquahevan-logo.png"
+                      src="/assets/brand/aquahevan-logo-240.webp"
                       alt="Aquahevan Enterprise Official Logo"
                       className="brand-official-logo"
                     />
@@ -129,7 +122,7 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
 
                 <div className="showcase-brand-header">
                   <div className="showcase-brand-tag">Point of Origin</div>
-                  <h3 className="showcase-brand-name text-gold-gradient">AQUAHEVAN ENTERPRISE</h3>
+                  <div className="showcase-brand-name text-gold-gradient">AQUAHEVAN ENTERPRISE</div>
                   <p className="showcase-brand-sub">Jamnagar Brass Industrial Hub • Gujarat (361004)</p>
                 </div>
 
@@ -137,24 +130,24 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '1.25rem' }}>
                   <div className="floating-feature-badge">
                     <Sparkles size={14} color="#ded3c4" />
-                    <span>100% Virgin Brass Casting</span>
+                    <span>Masterpiece Brass Hardware</span>
                   </div>
 
                   <div className="floating-feature-badge">
                     <ShieldCheck size={14} color="#72b3d8" />
-                    <span>PVD Multi-Layer Surface Protection</span>
+                    <span>Aquahevan Bathroom Fittings</span>
                   </div>
 
                   <div className="floating-feature-badge">
                     <CheckCircle2 size={14} color="#4ade80" />
-                    <span>Direct Factory Dispatch & Custom OEM</span>
+                    <span>Wholesale &amp; Retail Inquiries</span>
                   </div>
                 </div>
 
                 {/* Live Factory Strip */}
                 <div className="showcase-live-strip">
                   <span className="hero-pulse-dot" style={{ width: '6px', height: '6px' }}></span>
-                  <span>Active Production & Direct Dealer Shipping</span>
+                  <span>GIDC Phase 2, Dared, Jamnagar</span>
                 </div>
               </div>
             </div>
@@ -169,23 +162,19 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
           <div style={{ maxWidth: '850px', margin: '0 auto', textAlign: 'center' }}>
             <span className="badge-gold" style={{ marginBottom: '1rem' }}>Our Heritage & Mission</span>
             <h2 style={{ fontSize: 'clamp(1.9rem, 3.2vw, 2.7rem)', marginBottom: '1.25rem' }}>
-              Forged in <span className="text-gold-gradient">Jamnagar</span>, Delivered with Precision
+              Manufacturing, Wholesale &amp; Retail in <span className="text-gold-gradient">Jamnagar</span>
             </h2>
             <div className="gold-divider gold-divider-center"></div>
             <p style={{ fontSize: '1.1rem', color: '#cbd5e1', lineHeight: 1.8, marginBottom: '2rem' }}>
-              Located in Jamnagar, Gujarat — known as the <em>Brass Capital of India</em> — <strong>Aquahevan Enterprise</strong> is a dedicated manufacturer and factory-direct supplier. Under the leadership of <strong>Vivek Akbari</strong>, we engineer state-of-the-art solid brass architectural hardware and hydro-tested bathroom fittings built to last for generations.
+              Based in Dared, Aquahevan Enterprise serves dealers, showrooms and retail customers looking for bathroom fittings and brass hardware. Visit our <a href={pages.contact.path}>contact page</a> for directions to GIDC Phase 2 or to discuss a product inquiry.
             </p>
-            <button
-              type="button"
+            <a
               className="btn-secondary"
-              onClick={() => {
-                setActivePage('about');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              href={pages.about.path}
             >
-              <span>Learn About Our Manufacturing Process</span>
+              <span>About Aquahevan Enterprise</span>
               <ArrowRight size={15} />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -196,10 +185,10 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem auto' }}>
             <span className="badge-gold">Dual Brand Excellence</span>
             <h2 style={{ fontSize: 'clamp(1.9rem, 3.2vw, 2.5rem)', marginTop: '0.75rem', marginBottom: '0.75rem' }}>
-              Two Distinguished Brands. One Standard of Perfection.
+              Aquahevan Bath Fittings &amp; Masterpiece Brass Hardware
             </h2>
             <p style={{ color: 'var(--text-muted)' }}>
-              From heavy solid brass entrance handles to hydro-aerated luxury overhead showers.
+              Browse showers, health faucets and architectural door hardware by collection.
             </p>
           </div>
 
@@ -210,9 +199,9 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
               <div>
                 <div className="brand-card-header">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                    <span className="badge-aqua">Brand Spotlight #1</span>
+                    <span className="badge-aqua">Bathroom Fittings</span>
                     <div className="brand-landscape-badge" style={{ height: '38px', width: '90px', background: '#ffffff' }}>
-                      <img src="/assets/brand/aquahevan-logo.png" alt="Aquahevan Official Logo" className="brand-official-logo" />
+                      <img src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan Official Logo" className="brand-official-logo" />
                     </div>
                   </div>
                   <h3 className="brand-card-title" style={{ color: '#72b3d8' }}>Aquahevan</h3>
@@ -221,75 +210,67 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
                   </p>
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  Crafted for smooth water flow and contemporary elegance. Featuring laser-welded SS-304 overhead showers, solid brass faucets, and zero-drip ceramic cartridge valves.
+                  Explore overhead and hand showers, health faucets, body jets and plumbing accessories for bathroom projects.
                 </p>
 
                 <div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '600' }}>
                   Core Collections:
                 </div>
                 <div className="brand-category-pills">
-                  <span className="category-pill">Overhead Rain Showers</span>
-                  <span className="category-pill">Multi-Flow Hand Showers</span>
-                  <span className="category-pill">Solid Brass Health Faucets</span>
+                  <a className="category-pill" href={pages.overheadShowers.path}>Overhead Rain Showers</a>
+                  <a className="category-pill" href={pages.handShowers.path}>Hand Showers</a>
+                  <a className="category-pill" href={pages.healthFaucets.path}>Health Faucets</a>
                   <span className="category-pill">Basin & Bib Cock Faucets</span>
                 </div>
               </div>
 
               <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(114, 179, 216, 0.2)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                <span style={{ fontSize: '0.85rem', color: '#72b3d8' }}>500,000-Cycle Tested Valves</span>
-                <button
-                  type="button"
+                <span style={{ fontSize: '0.85rem', color: '#72b3d8' }}>Aquahevan Bathroom Fittings</span>
+                <a
                   className="btn-secondary"
                   style={{ padding: '0.55rem 1.2rem', fontSize: '0.85rem', borderColor: 'rgba(114, 179, 216, 0.35)' }}
-                  onClick={() => {
-                    setActivePage('products');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  href={pages.products.path}
                 >
                   <span>View Aquahevan Line</span>
                   <ArrowRight size={14} />
-                </button>
+                </a>
               </div>
             </div>
             {/* Masterpiece Brand Card */}
             <div className="brand-card masterpiece">
               <div>
                 <div className="brand-card-header">
-                  <span className="badge-gold">Brand Spotlight #2</span>
+                  <span className="badge-gold">Brass Hardware</span>
                   <h3 className="brand-card-title text-gold-gradient">MASTERPIECE</h3>
                   <p style={{ color: '#ded3c4', fontSize: '0.95rem', fontWeight: '500' }}>
-                    Premium Solid Brass Hardware & Luxury Accents
+                    Brass Hardware &amp; Architectural Accents
                   </p>
                 </div>
                 <p style={{ fontSize: '0.95rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                  Engineered with virgin solid brass billets, high-density hot forging, and multi-stage PVD electroplating for luxury residential and commercial architecture.
+                  Browse brass entrance hardware from the Masterpiece collection. Ask our Jamnagar team about options for your project.
                 </p>
 
                 <div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: '600' }}>
                   Core Collections:
                 </div>
                 <div className="brand-category-pills">
-                  <span className="category-pill">Brass Door Handles</span>
+                  <a className="category-pill" href={pages.doorHandles.path}>Brass Door Handles</a>
                   <span className="category-pill">Cabinet Pulls & Knobs</span>
-                  <span className="category-pill">High-Security Mortise Locks</span>
+                  <span className="category-pill">Door Locks</span>
                   <span className="category-pill">Brass Bath Accessories</span>
                 </div>
               </div>
 
               <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(222, 211, 196, 0.18)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                <span style={{ fontSize: '0.85rem', color: '#ded3c4' }}>100% Solid Brass Casting</span>
-                <button
-                  type="button"
+                <span style={{ fontSize: '0.85rem', color: '#ded3c4' }}>Masterpiece Brass Hardware</span>
+                <a
                   className="btn-secondary"
                   style={{ padding: '0.55rem 1.2rem', fontSize: '0.85rem' }}
-                  onClick={() => {
-                    setActivePage('products');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
+                  href={pages.products.path}
                 >
                   <span>View Masterpiece Line</span>
                   <ArrowRight size={14} />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -302,11 +283,11 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3.5rem auto' }}>
             <span className="badge-gold">Why Aquahevan Enterprise</span>
             <h2 style={{ fontSize: 'clamp(1.9rem, 3.2vw, 2.5rem)', marginTop: '0.75rem', marginBottom: '0.75rem' }}>
-              Our Manufacturing Strengths
+              Products &amp; Trade Inquiries
             </h2>
             <div className="gold-divider gold-divider-center"></div>
             <p style={{ color: 'var(--text-muted)' }}>
-              Built on foundational trust, superior engineering standards, and unmatched dealer profitability.
+              Discuss product availability, trade requirements and retail inquiries with our Jamnagar team.
             </p>
           </div>
 
@@ -334,17 +315,13 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
                 Featured Signature Designs
               </h2>
             </div>
-            <button
-              type="button"
+            <a
               className="btn-secondary"
-              onClick={() => {
-                setActivePage('products');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              href={pages.products.path}
             >
               <span>View All Products</span>
               <ArrowRight size={15} />
-            </button>
+            </a>
           </div>
 
           <div className="products-grid">
@@ -368,29 +345,25 @@ export default function Home({ setActivePage, onQuickView, onInquire }) {
             Partner Directly with the <span className="text-gold-gradient">Manufacturer</span>
           </h2>
           <p style={{ fontSize: '1.1rem', color: '#cbd5e1', marginBottom: '2.5rem', lineHeight: 1.7 }}>
-            Are you an architect, interior designer, hardware wholesaler, or retail showroom owner? Connect directly with <strong>Vivek Akbari</strong> at our Jamnagar factory for dealer-friendly margins, bulk supply catalogs, and full product customization.
+            Are you an architect, interior designer, hardware wholesaler, or retail showroom owner? Connect directly with <strong>Vivek Akbari</strong> at our Jamnagar factory to ask about the catalog, bulk orders and retail purchases.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
+            <a
               className="btn-primary"
-              onClick={() => {
-                setActivePage('contact');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              href={pages.contact.path}
             >
               <span>Submit Dealership / Trade Inquiry</span>
               <ArrowRight size={16} />
-            </button>
+            </a>
 
             <a
-              href="https://wa.me/918511657132?text=Hello%20Vivek%20bhai,%20I%20am%20interested%20in%20direct%20factory%20supply%20from%20Aquahevan%20Enterprise."
+              href={companyInfo.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-whatsapp"
             >
-              <span>Chat on WhatsApp (+91 8511657132)</span>
+              <span>Chat on WhatsApp ({companyInfo.phoneDisplay})</span>
             </a>
           </div>
         </div>
