@@ -5,6 +5,7 @@ import MasterpieceProfile from './components/MasterpieceProfile';
 import WhatsAppFloating from './components/WhatsAppFloating';
 import Home from './pages/Home';
 import Products from './pages/Products';
+import Catalogue from './pages/Catalogue';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import { pages } from './data/pages';
@@ -45,6 +46,7 @@ export default function App({ page }) {
           <>
             {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} />}
             {activePage === 'products' && <Products page={page} {...productActions} />}
+            {activePage === 'catalogue' && <Catalogue />}
             {activePage === 'about' && <About onInquire={openInquiry} />}
             {activePage === 'contact' && <Contact />}
           </>

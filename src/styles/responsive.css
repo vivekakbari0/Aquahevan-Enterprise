@@ -81,22 +81,26 @@
   }
 }
 
-/* Mobile & Small Tablet Breakpoint (<= 768px) */
-@media (max-width: 768px) {
-  :root {
-    --nav-height: 70px;
+.mobile-drawer {
+  display: none;
+}
+
+@media (min-width: 1150px) and (max-width: 1279px) {
+  .nav-right-cluster {
+    gap: 1.15rem;
   }
 
-  .container {
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+  .nav-links {
+    gap: 1.15rem;
   }
 
-  .section-spacing {
-    padding-top: 3.25rem;
-    padding-bottom: 3.25rem;
+  .nav-link {
+    font-size: 0.82rem;
+    padding-inline: 0.4rem;
   }
+}
 
+@media (max-width: 1149px) {
   /* Navigation Header */
   .desktop-nav,
   .nav-links {
@@ -117,37 +121,6 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-  }
-
-  .brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-width: 0;
-  }
-
-  .brand-landscape-badge {
-    height: 34px;
-    width: 82px;
-    padding: 0;
-    border-radius: 6px;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-
-  .brand-official-logo {
-    height: 100%;
-    width: 100%;
-    max-width: none;
-    transform: scale(1.85);
-    transform-origin: center center;
-  }
-
-  .brand-name {
-    font-size: 0.88rem;
-    letter-spacing: 0.03em;
-    font-weight: 700;
-    white-space: nowrap;
   }
 
   /* Mobile Drawer Menu */
@@ -187,6 +160,54 @@
   .mobile-nav-link.active {
     color: var(--accent-champagne-light);
     border-bottom-color: var(--accent-champagne);
+  }
+}
+
+/* Mobile & Small Tablet Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 70px;
+  }
+
+  .container {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .section-spacing {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .brand-landscape-badge {
+    height: 34px;
+    width: 82px;
+    padding: 0;
+    border-radius: 6px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .brand-official-logo {
+    height: 100%;
+    width: 100%;
+    max-width: none;
+    transform: scale(1.85);
+    transform-origin: center center;
+  }
+
+  .brand-name {
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
   /* Hero Section */
