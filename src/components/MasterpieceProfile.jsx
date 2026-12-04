@@ -105,7 +105,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
               <h3>India Design Awards 2023</h3>
               <p>Blindwink presented the award to <strong>Masterpiece Bath</strong>.</p>
               <blockquote>“India’s Premium &amp; Finest Quality Of Solid Virgin Brass Bathroom Accessories &amp; Mortise Handle”</blockquote>
-              <p className="masterpiece-profile-note">Award category shown on the original plaque in the 2025 catalogue, PDF page 2.</p>
+              <p className="masterpiece-profile-note">Award category shown on the original plaque in the 2025 catalogue.</p>
             </div>
           </section>
 
@@ -122,7 +122,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
             <p>The 2025 catalogue reproduces an INTERCERT ISO 9001:2015 registration certificate and a QSA International certificate referencing CE marking for Master Piece Bath. The images list hardware, furniture fittings, bath fittings and sanitary parts among their scope. Current validity and model-specific coverage have not been independently verified.</p>
             <figure className="masterpiece-profile-marks">
               <img src={art + 'catalogue-certification-marks.webp'} alt="Original catalogue ISO 9001:2015 and CE graphics, IAF and accompanying accreditation marks" width="225" height="135" loading="lazy" />
-              <figcaption>ISO 9001:2015, CE, IAF and accompanying marks as printed on PDF page 2.</figcaption>
+              <figcaption>ISO 9001:2015, CE, IAF and accompanying marks as printed in the 2025 catalogue.</figcaption>
             </figure>
             <div className="masterpiece-profile-certificates">
               <figure>
@@ -138,7 +138,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
 
           <section>
             <h3>Engineering &amp; Performance Standards</h3>
-            <p>PDF page 3 describes multilayer plating and a <strong>48-hour salt spray test per ASTM B117</strong>. These are catalogue-listed standards for relevant plated products and finishes. Confirm applicability for the model and finish you select.</p>
+            <p>The 2025 catalogue describes multilayer plating and a <strong>48-hour salt spray test per ASTM B117</strong> for relevant plated products and finishes. Confirm applicability for the model and finish you select.</p>
             <div className="masterpiece-profile-engineering">
               <figure className="masterpiece-profile-cross-section">
                 <div className="plating-diagram" aria-hidden="true"><div><div><div /></div></div></div>
@@ -178,7 +178,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
 
           <section>
             <h3>Application Areas</h3>
-            <p>The catalogue illustrates these settings on PDF page 3. Model suitability depends on the installation.</p>
+            <p>The catalogue illustrates these settings. Model suitability depends on the installation.</p>
             <ul className="masterpiece-profile-applications">
               {applications.map(([title, Icon]) => <li key={title}><Icon aria-hidden="true" size={23} />{title}</li>)}
             </ul>
