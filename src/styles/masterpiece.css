@@ -261,9 +261,19 @@
 }
 
 .masterpiece-profile-advantages li {
+  --advantage-title-line-height: 1.6rem;
   display: flex;
   align-items: flex-start;
   gap: .6rem;
+}
+
+.masterpiece-profile-advantages li > svg {
+  margin-block-start: calc((var(--advantage-title-line-height) - 20px) / 2);
+}
+
+.masterpiece-profile-advantages strong {
+  display: block;
+  line-height: var(--advantage-title-line-height);
 }
 
 .masterpiece-profile-advantages p {
