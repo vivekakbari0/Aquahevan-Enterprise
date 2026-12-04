@@ -38,14 +38,11 @@ export default function MasterpieceProfile({ opener, onClose }) {
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    const oldOverflow = document.body.style.overflow;
     dialog.showModal();
     closeRef.current.focus();
-    document.body.style.overflow = 'hidden';
 
     return () => {
       dialog.close();
-      document.body.style.overflow = oldOverflow;
       if (opener.isConnected) opener.focus({ preventScroll: true });
     };
   }, [opener]);

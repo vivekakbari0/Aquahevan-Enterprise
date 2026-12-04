@@ -9,14 +9,18 @@ import Catalogue from './pages/Catalogue';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import { pages } from './data/pages';
+import { usePageScrollLock } from './utils/usePageScrollLock';
 
 const ProductModal = lazy(() => import('./components/ProductModal'));
 const InquiryModal = lazy(() => import('./components/InquiryModal'));
 
 export default function App({ page }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickView, setQuickView] = useState(null);
   const [brandProfile, setBrandProfile] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
+  usePageScrollLock(Boolean(mobileMenuOpen || quickView || brandProfile || inquiryData));
+
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
   const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }) => {
@@ -30,7 +34,12 @@ export default function App({ page }) {
 
   return (
     <div className="app-root">
-      <Navbar activePage={activePage} onOpenInquiry={openInquiry} />
+      <Navbar
+        activePage={activePage}
+        mobileMenuOpen={mobileMenuOpen}
+        setMobileMenuOpen={setMobileMenuOpen}
+        onOpenInquiry={openInquiry}
+      />
 
       <main className="main-content">
         {page.noindex ? (
