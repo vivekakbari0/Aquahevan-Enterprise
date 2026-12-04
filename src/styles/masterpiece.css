@@ -124,8 +124,7 @@
   max-width: 100%;
 }
 
-.masterpiece-profile figcaption,
-.masterpiece-profile .masterpiece-profile-note {
+.masterpiece-profile figcaption {
   font-size: .85rem;
   color: var(--profile-muted);
 }

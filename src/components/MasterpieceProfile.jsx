@@ -11,9 +11,9 @@ const layers = [
   ['Copper', '3–5 microns', 'copper'],
 ];
 const advantages = [
-  ['Material selection', 'The catalogue emphasizes material quality in its hardware and bath designs.', Gem],
+  ['Material selection', 'Masterpiece emphasizes material quality in its hardware and bath designs.', Gem],
   ['Durability-focused design', 'Construction and finish choices are presented with everyday use in mind.', Shield],
-  ['Easy installation', 'The catalogue describes ease of installation as a design aim.', Wrench],
+  ['Easy installation', 'Ease of installation is a design aim.', Wrench],
   ['Integrated styling', 'Coordinated shapes and finishes carry across collections.', Layers],
   ['Anti-collision design concept', 'Some design concepts consider how fittings meet surrounding surfaces.', Shield],
   ['Premium surface finishes', 'Selected designs offer plated, matt or two-tone finishes.', Sparkles],
@@ -88,11 +88,10 @@ export default function MasterpieceProfile({ opener, onClose }) {
             <div>
               <p className="masterpiece-profile-kicker">Jamnagar, Gujarat</p>
               <h2 id="masterpiece-profile-title">Masterpiece — A Legacy of Craftsmanship &amp; Excellence</h2>
-              <p>Rooted in Jamnagar’s metalworking tradition, Masterpiece brings distinctive design, precision and functionality to architectural hardware and bathroom accessories. The brand’s catalogue traces its inspiration to art, architecture and the world around it.</p>
+              <p>Rooted in Jamnagar’s metalworking tradition, Masterpiece brings distinctive design, precision and functionality to architectural hardware and bathroom accessories. Art and architecture inspire the brand’s designs.</p>
             </div>
             <figure className="masterpiece-profile-legacy">
-              <img src={art + '42-years-legacy.webp'} alt="42 years legacy artwork from the Masterpiece catalogue" width="551" height="214" />
-              <figcaption>42 years of legacy, as presented in the 2025 catalogue</figcaption>
+              <img src={art + '42-years-legacy.webp'} alt="Masterpiece 42 years of legacy artwork" width="551" height="214" />
             </figure>
           </section>
 
@@ -105,7 +104,6 @@ export default function MasterpieceProfile({ opener, onClose }) {
               <h3>India Design Awards 2023</h3>
               <p>Blindwink presented the award to <strong>Masterpiece Bath</strong>.</p>
               <blockquote>“India’s Premium &amp; Finest Quality Of Solid Virgin Brass Bathroom Accessories &amp; Mortise Handle”</blockquote>
-              <p className="masterpiece-profile-note">Award category shown on the original plaque in the 2025 catalogue.</p>
             </div>
           </section>
 
@@ -113,20 +111,19 @@ export default function MasterpieceProfile({ opener, onClose }) {
             <img src={art + 'virgin-brass-emblem.webp'} alt="Original golden Solid Virgin Brass emblem" width="89" height="80" />
             <div>
               <h3>Solid Virgin Brass</h3>
-              <p>Masterpiece highlights solid virgin brass as part of its approach to material quality, craftsmanship and durability. Material varies by model. Where the catalogue identifies a product’s material, it appears in that product’s details.</p>
+              <p>Masterpiece highlights solid virgin brass as part of its approach to material quality, craftsmanship and durability. Material varies by model. Check the product details for the material specified for each model.</p>
             </div>
           </section>
 
           <section>
-            <h3>Quality Credentials in the Catalogue</h3>
-            <p>The 2025 catalogue reproduces an INTERCERT ISO 9001:2015 registration certificate and a QSA International certificate referencing CE marking for Master Piece Bath. The images list hardware, furniture fittings, bath fittings and sanitary parts among their scope. Current validity and model-specific coverage have not been independently verified.</p>
+            <h3>Quality Credentials</h3>
+            <p>The documents shown include an INTERCERT ISO 9001:2015 registration certificate and a QSA International certificate referencing CE marking for Master Piece Bath. The documents list hardware, furniture fittings, bath fittings and sanitary parts among their scope. Current validity and model-specific coverage have not been independently verified.</p>
             <figure className="masterpiece-profile-marks">
-              <img src={art + 'catalogue-certification-marks.webp'} alt="Original catalogue ISO 9001:2015 and CE graphics, IAF and accompanying accreditation marks" width="225" height="135" loading="lazy" />
-              <figcaption>ISO 9001:2015, CE, IAF and accompanying marks as printed in the 2025 catalogue.</figcaption>
+              <img src={art + 'catalogue-certification-marks.webp'} alt="ISO 9001:2015 and CE graphics, IAF and accompanying accreditation marks" width="225" height="135" loading="lazy" />
             </figure>
             <div className="masterpiece-profile-certificates">
               <figure>
-                <img src={art + 'intercert-certificate.webp'} alt="INTERCERT ISO 9001:2015 certificate photograph from the catalogue" width="209" height="304" loading="lazy" />
+                <img src={art + 'intercert-certificate.webp'} alt="INTERCERT ISO 9001:2015 certificate photograph" width="209" height="304" loading="lazy" />
                 <figcaption>INTERCERT · ISO 9001:2015</figcaption>
               </figure>
               <figure>
@@ -138,7 +135,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
 
           <section>
             <h3>Engineering &amp; Performance Standards</h3>
-            <p>The 2025 catalogue describes multilayer plating and a <strong>48-hour salt spray test per ASTM B117</strong> for relevant plated products and finishes. Confirm applicability for the model and finish you select.</p>
+            <p>Masterpiece lists multilayer plating and a <strong>48-hour salt spray test per ASTM B117</strong> for applicable products and finishes. Confirm the specifications for the model and finish you select.</p>
             <div className="masterpiece-profile-engineering">
               <figure className="masterpiece-profile-cross-section">
                 <div className="plating-diagram" aria-hidden="true"><div><div><div /></div></div></div>
@@ -178,7 +175,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
 
           <section>
             <h3>Application Areas</h3>
-            <p>The catalogue illustrates these settings. Model suitability depends on the installation.</p>
+            <p>Model suitability depends on the installation.</p>
             <ul className="masterpiece-profile-applications">
               {applications.map(([title, Icon]) => <li key={title}><Icon aria-hidden="true" size={23} />{title}</li>)}
             </ul>
