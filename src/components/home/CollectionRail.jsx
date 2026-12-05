@@ -68,7 +68,7 @@ export default function CollectionRail() {
           {collections.map(({ title, brand, path, image }) => (
             <li key={path}>
               <a className="editorial-collection" href={path}>
-                <div className={`editorial-collection-image ${brand === 'Masterpiece' ? 'editorial-photo' : ''}`}>
+                <div className={`editorial-collection-image ${brand === 'Masterpiece' ? 'editorial-photo' : ''}`} data-motion-image>
                   <img src={image} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="editorial-collection-label">
