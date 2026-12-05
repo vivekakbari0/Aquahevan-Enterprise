@@ -23,8 +23,8 @@ export default function App({ page }) {
 
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
-  const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }) => {
-    setInquiryData(data);
+  const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }, opener = document.activeElement) => {
+    setInquiryData({ data, opener });
   };
 
   const productActions = {
@@ -41,7 +41,7 @@ export default function App({ page }) {
         onOpenInquiry={openInquiry}
       />
 
-      <main className="main-content">
+      <main className={`main-content${activePage === 'home' ? ' editorial-main' : ''}`}>
         {page.noindex ? (
           <section className="container section-spacing">
             <h1>Page Not Found</h1>
@@ -75,11 +75,11 @@ export default function App({ page }) {
             onClose={() => setQuickView(null)}
             onInquire={(data) => {
               setQuickView(null);
-              openInquiry(data);
+              openInquiry(data, quickView.opener);
             }}
           />
         )}
-        {inquiryData && <InquiryModal initialData={inquiryData} onClose={() => setInquiryData(null)} />}
+        {inquiryData && <InquiryModal initialData={inquiryData.data} opener={inquiryData.opener} onClose={() => setInquiryData(null)} />}
       </Suspense>
     </div>
   );

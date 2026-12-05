@@ -8,6 +8,7 @@ import './styles/luxury-theme.css';
 import './styles/masterpiece.css';
 import './styles/catalogue.css';
 import './styles/responsive.css';
+import './styles/editorial.css';
 
 const root = document.getElementById('root');
 const hash = window.location.hash.slice(1).toLowerCase();
