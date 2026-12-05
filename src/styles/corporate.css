@@ -76,3 +76,6 @@
     @keyframes corporate-detail { from { opacity: .68; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* The corporate contact section provides a dedicated WhatsApp action in the page flow. */
+main:has(.corporate) ~ .site-quick-contact { display: none; }
