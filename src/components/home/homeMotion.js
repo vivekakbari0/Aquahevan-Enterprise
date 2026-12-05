@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { createHomeViewportMotion } from './homeViewportMotion';
 
 export function createHomeMotion(root) {
   gsap.registerPlugin(ScrollTrigger);
@@ -18,31 +19,26 @@ export function createHomeMotion(root) {
   const update = () => ScrollTrigger.update();
   lenis.on('scroll', update);
 
+  const viewport = 'IntersectionObserver' in window && 'animate' in Element.prototype
+    ? createHomeViewportMotion(root, { desktop: true })
+    : null;
   const triggers = [];
   const context = gsap.context(() => {
     const story = root.querySelector('.editorial-showcase');
     const image = story.querySelector('.editorial-showcase-image img');
-    triggers.push(gsap.fromTo(image, { yPercent: 2, scale: 0.96 }, {
-      yPercent: -3,
-      scale: 1.035,
+    triggers.push(gsap.fromTo(image, { xPercent: 4, yPercent: 9, rotation: 2.5 }, {
+      xPercent: -2,
+      yPercent: -7,
+      rotation: 0,
       ease: 'none',
-      scrollTrigger: { trigger: story, start: 'top 85%', end: 'bottom 22%', scrub: 0.42 },
+      scrollTrigger: { trigger: story, start: 'top 93%', end: 'bottom 22%', scrub: 0.42 },
     }).scrollTrigger);
 
-    const frame = story.querySelector('.editorial-showcase-image');
-    triggers.push(gsap.fromTo(frame, { clipPath: 'inset(4% 3% 4% 3%)' }, {
-      clipPath: 'inset(0% 0% 0% 0%)',
-      duration: 0.85,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: frame, start: 'top 88%', once: true },
+    triggers.push(gsap.fromTo(image, { clipPath: 'inset(0 0 58% 0)' }, {
+      clipPath: 'inset(0 0 0% 0)',
+      ease: 'none',
+      scrollTrigger: { trigger: story, start: 'top 95%', end: 'top 40%', scrub: 0.32 },
     }).scrollTrigger);
-
-    root.querySelectorAll('[data-motion-group]').forEach((group) => {
-      triggers.push(gsap.from(group.querySelectorAll('[data-motion-reveal]'), {
-        y: 17, opacity: 0.82, duration: 0.68, stagger: 0.095, ease: 'power2.out', immediateRender: false,
-        scrollTrigger: { trigger: group, start: 'top 84%', once: true },
-      }).scrollTrigger);
-    });
   }, root);
 
   let paused = false;
@@ -97,6 +93,7 @@ export function createHomeMotion(root) {
     setPaused(next) {
       if (next === paused) return;
       paused = next;
+      viewport?.setPaused(next);
       if (paused) pause();
       else resume();
     },
@@ -109,6 +106,7 @@ export function createHomeMotion(root) {
       gsap.ticker.remove(tick);
       lenis.off('scroll', update);
       context.revert();
+      viewport?.destroy();
       lenis.destroy();
     },
   };

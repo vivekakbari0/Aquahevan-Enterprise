@@ -59,16 +59,16 @@ export default function CollectionRail() {
         <div className="editorial-section-head" data-motion-group>
           <div>
             <p className="editorial-kicker">Product collections</p>
-            <h2 id="collections-title" data-motion-reveal>Fittings for the <em>built environment.</em></h2>
+            <h2 id="collections-title" data-motion-heading>Fittings for the <em>built environment.</em></h2>
           </div>
           <p className="editorial-section-copy" data-motion-reveal>Explore bathroom fittings by Aquahevan and architectural hardware by Masterpiece.</p>
         </div>
 
         <ul className="editorial-rail" id="collection-rail" ref={track} tabIndex={0} aria-label="Product collection rail" onKeyDown={handleTrackKey} data-native-scroll>
-          {collections.map(({ title, brand, path, image }) => (
-            <li key={path}>
+          {collections.map(({ title, brand, path, image }, index) => (
+            <li key={path} data-motion-collection={index}>
               <a className="editorial-collection" href={path}>
-                <div className={`editorial-collection-image ${brand === 'Masterpiece' ? 'editorial-photo' : ''}`} data-motion-image>
+                <div className={`editorial-collection-image ${brand === 'Masterpiece' ? 'editorial-photo' : ''}`}>
                   <img src={image} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="editorial-collection-label">

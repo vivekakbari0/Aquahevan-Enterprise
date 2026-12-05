@@ -32,7 +32,7 @@ export function useHomeMotion(root, paused) {
         try {
           const create = fullMotion
             ? (await import('./homeMotion')).createHomeMotion
-            : (await import('./nativeHomeMotion')).createNativeHomeMotion;
+            : (await import('./homeViewportMotion')).createHomeViewportMotion;
           if (current !== generation || reduced.matches || !root.current) return;
           controller.current = create(root.current);
           controller.current.setPaused(currentPause.current);

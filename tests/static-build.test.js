@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { preview } from 'vite';
 import { catalogues } from '../src/data/catalogues.js';
 import { companyInfo } from '../src/data/companyData.js';
+import { masterpieceLogo } from '../src/data/masterpiece.js';
 import { pages } from '../src/data/pages.js';
 
 test('Vercel uses the full build and maps each non-homepage URL to its prerendered HTML', async () => {
@@ -93,6 +94,20 @@ test('publishes the catalogue page with original covers and direct Drive downloa
     assert.equal(image.subarray(8, 12).toString(), 'WEBP');
     assert.ok(html.includes(`href="${downloadUrl.replaceAll('&', '&amp;')}"`));
     assert.ok(html.includes(size));
+  }
+});
+
+test('publishes both homepage brand marks outside reveal targets and without lazy loading', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const marks = [...html.matchAll(/<article class="editorial-brand-row" data-motion-group="true">(<img[^>]*>)/g)]
+    .map(([, tag]) => tag);
+  const logos = ['/assets/brand/aquahevan-logo-240.webp', masterpieceLogo];
+  assert.equal(marks.length, logos.length);
+  for (const [index, path] of logos.entries()) {
+    assert.ok(marks[index].includes('class="editorial-brand-mark"'));
+    assert.ok(marks[index].includes(`src="${path}"`));
+    assert.doesNotMatch(marks[index], /loading="lazy"|data-motion-/);
+    assert.deepEqual(await readFile(`dist${path}`), await readFile(`public${path}`));
   }
 });
 
