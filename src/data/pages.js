@@ -22,6 +22,11 @@ export const pages = {
     title: 'About Our Jamnagar Manufacturing Business',
     description: 'Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.',
   },
+  manufacturing: {
+    path: '/manufacturing',
+    title: 'Bathroom Fittings Manufacturing & Trade Supply in Jamnagar',
+    description: 'Explore Aquahevan’s bathroom fittings manufacturing in Jamnagar and enquire about showers, architectural hardware and supply for your showroom or project.',
+  },
   contact: {
     path: '/contact',
     title: 'Contact & Directions in Jamnagar',

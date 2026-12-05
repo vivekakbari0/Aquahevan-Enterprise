@@ -57,7 +57,7 @@ export default function App({ page }) {
             {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} motionPaused={overlayOpen} />}
             {activePage === 'products' && <Products page={page} {...productActions} />}
             {activePage === 'catalogue' && <Catalogue />}
-            {activePage === 'about' && <About onInquire={openInquiry} />}
+            {(activePage === 'about' || activePage === 'manufacturing') && <About onInquire={openInquiry} manufacturing={activePage === 'manufacturing'} />}
             {activePage === 'contact' && <Contact />}
           </>
         )}

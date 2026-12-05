@@ -29,7 +29,7 @@ test('Vercel uses the full build and maps each non-homepage URL to its prerender
   }
 });
 
-test('serves nine prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
+test('serves ten prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {
     httpServer.closeAllConnections();
@@ -64,8 +64,8 @@ test('serves nine prerendered public URLs with canonical metadata and consistent
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
-  assert.equal(titles.size, 9);
-  assert.equal(descriptions.size, 9);
+  assert.equal(titles.size, 10);
+  assert.equal(descriptions.size, 10);
 
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   assert.deepEqual(
