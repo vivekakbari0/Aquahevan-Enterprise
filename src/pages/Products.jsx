@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { productsData } from '../data/productsData';
 import { whatsappLink } from '../data/companyData';
+import { masterpieceProductsHref } from '../data/masterpiece';
 import { categoryPages, pages } from '../data/pages';
+import { MasterpieceShowroomHero, MasterpieceShowroomStory } from '../components/MasterpieceShowroom';
 import ProductCard from '../components/ProductCard';
 import '../styles/showroom.css';
 
@@ -40,6 +42,7 @@ export default function Products({ page, onQuickView, onInquire }) {
     return () => observer.disconnect();
   }, []);
 
+  const masterpieceView = brand === 'masterpiece' || (brand === 'ALL' && page === pages.doorHandles);
   const terms = search.toLowerCase().trim().split(/\s+/);
   const filtered = productsData.filter((product) => {
     if (brand !== 'ALL' && product.brandId !== brand) return false;
@@ -56,21 +59,22 @@ export default function Products({ page, onQuickView, onInquire }) {
 
   return (
     <div className="showroom" ref={showroomRef}>
-      <header className="showroom-intro showroom-wrap">
+      {masterpieceView ? <MasterpieceShowroomHero heading={page.heading} onInquire={onInquire} /> : <header className="showroom-intro showroom-wrap">
         <div>
           <p className="showroom-kicker">{page.category ? 'Product collection' : 'Aquahevan Enterprise'}</p>
           <h1>{page.heading || 'The product collections'}</h1>
         </div>
         <p className="showroom-intro-copy">{page.description}</p>
-      </header>
+      </header>}
       <nav className="showroom-nav showroom-wrap" aria-label="Product collections">
         {[pages.products, ...categoryPages].map((entry) => (
           <a key={entry.path} href={entry.path} aria-current={page === entry ? 'page' : undefined}>
             {entry.heading || 'All collections'}
           </a>
         ))}
+        {page === pages.doorHandles && <a href={masterpieceProductsHref}>All Masterpiece products</a>}
       </nav>
-      <section className="showroom-wrap showroom-results" aria-labelledby="showroom-results">
+      <section id={masterpieceView ? 'product-catalogue' : undefined} className="showroom-wrap showroom-results" aria-labelledby="showroom-results">
         <div className="showroom-tools">
           <div className="showroom-brands" role="group" aria-label="Filter by brand">
             {brands.map(([id, label]) => (
@@ -107,7 +111,7 @@ export default function Products({ page, onQuickView, onInquire }) {
           </div>
         )}
       </section>
-      <section className="showroom-trade">
+      {masterpieceView ? <MasterpieceShowroomStory onInquire={onInquire} /> : <section className="showroom-trade">
         <div className="showroom-wrap">
           <div>
             <h2>Specify for your project</h2>
@@ -120,7 +124,7 @@ export default function Products({ page, onQuickView, onInquire }) {
             <a className="showroom-link" href={whatsappLink('Hello Aquahevan Enterprise, I am interested in finishes and bulk orders.')} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
           </div>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }
