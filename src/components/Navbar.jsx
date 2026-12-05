@@ -1,18 +1,61 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { pages } from '../data/pages';
 import { companyInfo } from '../data/companyData';
 
-export default function Navbar({ activePage, onOpenInquiry }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'products', label: 'Products' },
+  { id: 'catalogue', label: 'Catalogue' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+];
 
-  const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'products', label: 'Products' },
-    { id: 'catalogue', label: 'Catalogue' },
-    { id: 'about', label: 'About' },
-    { id: 'contact', label: 'Contact' },
-  ];
+export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, onOpenInquiry }) {
+  const drawerRef = useRef(null);
+  const toggleRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (mobileMenuOpen) drawerRef.current.querySelector('a').focus({ preventScroll: true });
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 1150px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    closeOnDesktop();
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [mobileMenuOpen, setMobileMenuOpen]);
+
+  function closeMenu() {
+    toggleRef.current?.focus({ preventScroll: true });
+    setMobileMenuOpen(false);
+  }
+
+  function handleMenuKeys(event) {
+    if (!mobileMenuOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+
+    const items = drawerRef.current.querySelectorAll('a[href], button');
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (active === toggleRef.current) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if ((event.shiftKey && active === first) || (!event.shiftKey && active === last)) {
+      event.preventDefault();
+      toggleRef.current.focus({ preventScroll: true });
+    }
+  }
 
   return (
     <>
@@ -65,7 +108,9 @@ export default function Navbar({ activePage, onOpenInquiry }) {
               <button
                 type="button"
                 className="mobile-menu-btn"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                ref={toggleRef}
+                onClick={() => mobileMenuOpen ? closeMenu() : setMobileMenuOpen(true)}
+                onKeyDown={handleMenuKeys}
                 aria-label="Toggle Navigation"
                 aria-expanded={mobileMenuOpen}
                 aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
@@ -79,44 +124,44 @@ export default function Navbar({ activePage, onOpenInquiry }) {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <nav id="mobile-navigation" className="mobile-drawer" aria-label="Mobile navigation">
-          <div style={{ marginBottom: '1rem' }}>
-            <span className="badge-gold">Aquahevan Enterprise</span>
-          </div>
-
-          {navItems.map((item) => (
-            <a
-              href={pages[item.id].path}
-              key={item.id}
-              className={`mobile-nav-link ${activePage === item.id ? 'active' : ''}`}
-              aria-current={activePage === item.id ? "page" : undefined}
-            >
-              <span>{item.label}</span>
-              <ArrowUpRight size={18} color="var(--accent-champagne)" />
-            </a>
-          ))}
-
-          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <a
-              href={companyInfo.callUrl}
-              className="btn-secondary"
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              <Phone size={16} />
-              <span>Call: {companyInfo.phoneDisplay}</span>
-            </a>
-
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ width: '100%' }}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenInquiry({ brand: 'General Inquiry', product: 'General Inquiry' });
-              }}
-            >
-              <span>Direct Factory Inquiry</span>
-            </button>
+        <nav
+          id="mobile-navigation"
+          className="mobile-drawer"
+          aria-label="Mobile navigation"
+          ref={drawerRef}
+          onKeyDown={handleMenuKeys}
+        >
+          <div className="container mobile-drawer-inner">
+            <ul className="mobile-nav-items">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={pages[item.id].path}
+                    className={`mobile-nav-link ${activePage === item.id ? 'active' : ''}`}
+                    aria-current={activePage === item.id ? "page" : undefined}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mobile-nav-actions">
+              <a href={companyInfo.callUrl} className="btn-secondary">
+                <Phone size={16} aria-hidden="true" />
+                <span>Call: {companyInfo.phoneDisplay}</span>
+              </a>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenInquiry({ brand: 'General Inquiry', product: 'General Inquiry' });
+                }}
+              >
+                <span>Direct Factory Inquiry</span>
+              </button>
+            </div>
           </div>
         </nav>
       )}

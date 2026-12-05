@@ -35,5 +35,4 @@ export const catalogues = [
   ...catalogue,
   format: 'PDF',
   downloadUrl: `${drive}/uc?export=download&id=${catalogue.driveId}`,
-  previewUrl: `${drive}/file/d/${catalogue.driveId}/view?usp=drivesdk`,
 }));

@@ -10,14 +10,11 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
     dialog.showModal();
     closeRef.current.focus();
-    document.body.style.overflow = 'hidden';
 
     return () => {
       dialog.close();
-      document.body.style.overflow = previousOverflow;
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [opener]);
