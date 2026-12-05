@@ -1026,3 +1026,31 @@
     padding-inline: .75rem;
   }
 }
+
+@media (max-width: 699px) and (orientation: portrait) {
+  .cinematic-stage {
+    padding-block-end: clamp(.55rem, calc((100svh - 500px) * .4), 8rem);
+  }
+
+  .cinematic-composition .cinematic-chapter-label {
+    inset-block-start: 14.5cqw;
+  }
+
+  .cinematic-copy {
+    inset-block-start: 21.5cqw;
+  }
+
+  .cinematic-title {
+    font-size: clamp(1.08rem, 6.65cqw, 2.85rem);
+  }
+
+  .cinematic-product {
+    overflow: clip;
+    background: radial-gradient(ellipse 52% 35% at 49% 46%, rgb(69 112 119 / .21), transparent 100%);
+  }
+
+  .cinematic-product img {
+    /* The source has transparent margins. Keep extra room at narrow phone widths. */
+    width: clamp(42cqw, calc(43.5cqw + (100vw - 380px) * .18), 44cqw);
+  }
+}
