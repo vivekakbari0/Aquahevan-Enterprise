@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { companyInfo, whatsappLink } from '../data/companyData';
+import { showroomImage } from '../data/showroomImages';
 import { masterpieceInquiry } from '../data/masterpiece';
 import { productsData } from '../data/productsData';
 import '../styles/showroom.css';
@@ -79,7 +80,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
       </div>
       <div className="showroom-detail">
         <figure className="showroom-detail-figure">
-          <img src={product.image} alt={product.imageAlt} />
+          <img src={showroomImage(product)} alt={product.imageAlt} />
           <button ref={imageToggle} className="showroom-link" type="button" aria-pressed={enlarged}
             aria-label={enlarged ? 'Return to product details' : 'Enlarge image'} onClick={() => setEnlarged(!enlarged)}>
             {enlarged ? <ZoomOut size={17} aria-hidden="true" /> : <ZoomIn size={17} aria-hidden="true" />}
@@ -90,7 +91,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
           <p className="showroom-kicker">{product.category}</p>
           <h2 id="product-dialog-title" ref={titleRef} tabIndex={-1}>{product.name}</h2>
           <p>{product.description || 'Contact the Aquahevan team to confirm dimensions, finishes and availability for your order.'}</p>
-          {product.photoReview && <p className="showroom-review">Photo and model under review. Please confirm the model before ordering.</p>}
+          {product.photoReview && <p className="showroom-review">Please ask our team to confirm that the photo matches the model before ordering.</p>}
           <div className="showroom-actions">
             <button type="button" className="showroom-button" onClick={() => onInquire(inquiry)}>
               Request a Quote <ArrowUpRight size={16} aria-hidden="true" />

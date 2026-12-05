@@ -89,7 +89,7 @@ export default function Products({ page, onQuickView, onInquire }) {
           <label className="showroom-field showroom-search">
             <Search size={16} aria-hidden="true" />
             <span className="visually-hidden">Search products</span>
-            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name or model" />
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" />
           </label>
         </div>
         <h2 id="showroom-results" className="visually-hidden">Catalogue results</h2>

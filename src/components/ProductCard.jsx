@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { showroomImage } from '../data/showroomImages';
 import { masterpieceInquiry } from '../data/masterpiece';
 
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
@@ -8,14 +9,14 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
     <article className="showroom-card" data-brand={product.brandId}>
       <button type="button" className="showroom-card-image" aria-haspopup="dialog"
         onClick={(event) => onQuickView(product, event.currentTarget)} aria-label={`Quick view: ${product.name}`}>
-        <img src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight}
+        <img src={showroomImage(product)} alt={product.imageAlt}
           loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className="showroom-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
       </button>
       <div className="showroom-card-copy">
         <p className="showroom-kicker">{product.brand} <span> / </span> {product.collection || product.category}</p>
         <h3>{product.name}</h3>
-        {product.photoReview && <p className="showroom-review">Photo and model under review</p>}
+        {product.photoReview && <p className="showroom-review">Confirm model before ordering</p>}
         <button type="button" className="showroom-link" onClick={(event) => onInquire(inquiry, event.currentTarget)}
           aria-label={`Request a quote: ${inquiry.product}`}>
           Request a Quote
