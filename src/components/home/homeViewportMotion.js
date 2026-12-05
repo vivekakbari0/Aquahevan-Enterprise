@@ -1,8 +1,8 @@
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const editorialEase = 'cubic-bezier(.22, .75, .22, 1)';
 const headingFrames = [
-  { clipPath: 'inset(-16% -5% 78% -5%)', transform: 'translateY(26px)', opacity: 0.62 },
-  { clipPath: 'inset(-16% -5% -16% -5%)', transform: 'translateY(0)', opacity: 1 },
+  { transform: 'translateY(26px)', opacity: 0.62 },
+  { transform: 'translateY(0)', opacity: 1 },
 ];
 const copyFrames = [
   { transform: 'translateY(16px)', opacity: 0.58 },
@@ -18,35 +18,22 @@ const catalogueFrames = [
 ];
 
 export function createHomeViewportMotion(root, { desktop = false } = {}) {
-  const hero = root.querySelector('.editorial-hero');
   const product = root.querySelector('.editorial-showcase-image');
   const pending = new Set(root.querySelectorAll('[data-motion-group], [data-motion-collection]'));
   const running = new Map();
   let frame = 0;
   let paused = false;
   let suspended = false;
-  let lastHero;
   let lastProduct;
-  root.dataset.viewportMotion = '';
   if (!desktop) root.dataset.nativeMotion = '';
 
   function update() {
     frame = 0;
     if (paused || suspended) return;
 
-    const height = window.innerHeight;
-    const heroTop = hero.getBoundingClientRect().top;
-    const productTop = desktop ? 0 : product.getBoundingClientRect().top;
-    const heroProgress = clamp(-heroTop / (height * 0.78));
-
-    if (heroProgress !== lastHero) {
-      hero.style.setProperty('--hero-scroll', `${(heroProgress * 70).toFixed(2)}px`);
-      hero.style.setProperty('--hero-halo-scroll', `${(-heroProgress * 48).toFixed(2)}px`);
-      hero.style.setProperty('--hero-ring-scroll', `${(heroProgress * 25).toFixed(2)}px`);
-      lastHero = heroProgress;
-    }
-
     if (desktop) return;
+    const height = window.innerHeight;
+    const productTop = product.getBoundingClientRect().top;
     const productProgress = clamp((height * 0.96 - productTop) / (height * 0.54));
     if (productProgress !== lastProduct) {
       product.style.setProperty('--showcase-shift', `${(44 - productProgress * 69).toFixed(2)}px`);
@@ -134,9 +121,7 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       for (const animation of running.values()) animation.cancel();
-      for (const property of ['--hero-scroll', '--hero-halo-scroll', '--hero-ring-scroll']) hero.style.removeProperty(property);
       for (const property of ['--showcase-shift', '--showcase-drift', '--showcase-mask']) product.style.removeProperty(property);
-      delete root.dataset.viewportMotion;
       delete root.dataset.nativeMotion;
       root.removeEventListener('focusin', onFocus);
       window.removeEventListener('scroll', schedule);

@@ -1,5 +1,6 @@
 import { useRef } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
+import CinematicHero from '../components/home/CinematicHero';
 import CollectionRail from '../components/home/CollectionRail';
 import { useHomeMotion } from '../components/home/useHomeMotion';
 import { companyInfo } from '../data/companyData';
@@ -17,39 +18,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
 
   return (
     <div className="editorial-home" ref={root}>
-      <section className="editorial-hero" aria-labelledby="home-heading">
-        <div className="editorial-hero-copy">
-          <p className="editorial-kicker">Bathroom fittings &amp; architectural hardware</p>
-          <h1 id="home-heading">
-            <span className="editorial-hero-line"><span>Precision</span></span><br className="hero-title-break" />{' '}
-            <span className="editorial-hero-line"><span>engineered.</span></span>
-            <em><span className="editorial-hero-line"><span>Designed to inspire.</span></span></em>
-          </h1>
-          <p className="editorial-hero-description">Aquahevan Enterprise manufactures and supplies bathroom fittings from Jamnagar, India. Explore our bath and plumbing range alongside Masterpiece architectural hardware.</p>
-          <div className="editorial-actions">
-            <a className="editorial-button editorial-button-filled" href="#collections">Explore Collections <ArrowDown size={17} aria-hidden="true" /></a>
-            <button className="editorial-button" type="button" onClick={(event) => onInquire(tradeInquiry, event.currentTarget)}>Request a Quote <ArrowUpRight size={17} aria-hidden="true" /></button>
-          </div>
-        </div>
-        <figure className="editorial-hero-image">
-          <div className="editorial-hero-stage">
-            <img
-              src={editorial + 'aquavortex-isolated-768.webp'}
-              srcSet={`${editorial}aquavortex-isolated-480.webp 480w, ${editorial}aquavortex-isolated-768.webp 768w, ${editorial}aquavortex-isolated-1080.webp 1080w`}
-              sizes="(min-width: 1540px) 610px, (min-width: 900px) 41vw, 88vw"
-              width="768" height="768"
-              alt="AquaVortex overhead shower head with a rounded square chrome face"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-          <figcaption><span>AquaVortex</span><span>Overhead shower</span></figcaption>
-        </figure>
-        <div className="editorial-hero-edge">
-          <span>Jamnagar, Gujarat · India</span>
-          <a href="#collections">Scroll to explore <ArrowDown size={15} aria-hidden="true" /></a>
-        </div>
-      </section>
+      <CinematicHero onQuote={(event) => onInquire(tradeInquiry, event.currentTarget)} />
 
       <CollectionRail />
 

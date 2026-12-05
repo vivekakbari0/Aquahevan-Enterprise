@@ -111,6 +111,19 @@ test('publishes both homepage brand marks outside reveal targets and without laz
   }
 });
 
+test('prerenders one original shower across three cinematic chapters with a static heading and collection link', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
+  assert.ok(hero);
+  assert.match(hero, /<h1 id="home-heading"[^>]*>Precision engineered\. Designed to inspire\.<\/h1>/);
+  assert.deepEqual([...hero.matchAll(/data-chapter="(\d+)"/g)].map(([, chapter]) => chapter), ['01', '02', '03']);
+  assert.match(hero, /Every detail\./);
+  assert.match(hero, /Crafted for modern spaces\./);
+  assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
+  assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
+  assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
+});
+
 test('excludes records, secrets and retired backend code from the static artifact', async () => {
   const files = await readdir('dist', { recursive: true });
   assert.ok(files.some((path) => path.startsWith('assets/InquiryModal-')));
