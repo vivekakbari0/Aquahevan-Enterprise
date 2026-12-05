@@ -1,9 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import { showroomImage } from '../data/showroomImages';
-import { masterpieceInquiry } from '../data/masterpiece';
+import { productEnquiry } from '../data/masterpiece';
 
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
-  const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
+  const inquiry = productEnquiry(product);
 
   return (
     <article className="showroom-card" data-brand={product.brandId}>

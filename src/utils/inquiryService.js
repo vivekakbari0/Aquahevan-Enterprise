@@ -3,6 +3,8 @@ import { whatsappLink } from '../data/companyData.js';
 const errors = {
   name: 'Enter your name before sending the inquiry.',
   phone: 'Enter a valid mobile number. For an Indian mobile, use 10 digits or add +91.',
+  email: 'Enter a valid email address or leave that field blank.',
+  quantity: 'Enter a whole order quantity greater than zero or leave it blank.',
   invalid: 'Check the details you entered and try again.',
   configuration: 'Email inquiries are temporarily unavailable. You can send your details on WhatsApp.',
   busy: 'An inquiry is already sending. Please wait for it to finish.',
@@ -19,7 +21,7 @@ function failure(code) {
 }
 
 function normalizePhone(value = '') {
-  const number = value.trim().replace(/[\s().-]/g, '');
+  const number = value.trim().replace(/[\s().-]/g, '').replace(/^00/, '+');
   const indian = number.match(/^(?:\+91|91|0)?([6-9][0-9]{9})$/);
   if (indian) return '+91' + indian[1];
   if (number.startsWith('+91') || /^(?:0\d{10}|91\d{10}|\d{10})$/.test(number)) return '';
@@ -31,6 +33,13 @@ export function inquiryWhatsAppUrl(formData) {
     ['Name', formData.name],
     ['Phone', normalizePhone(formData.phone) || formData.phone],
     ['Email', formData.email],
+    ['Company', formData.company],
+    ['Country', formData.country],
+    ['Business type', formData.businessType],
+    ['Category', formData.category],
+    ['Model', formData.model],
+    ['Product ID', formData.productId],
+    ['Estimated quantity', formData.quantity],
     ['City', formData.city],
     ['Brand', formData.brand],
     ['Product', formData.product],
@@ -50,6 +59,9 @@ export async function submitInquiry(formData, botcheck = false, accessKey = impo
   const phone = normalizePhone(formData.phone);
   if (!phone) return failure('phone');
 
+  if (formData.email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) return failure('email');
+  if (formData.quantity?.trim() && !/^[1-9]\d*$/.test(formData.quantity.trim())) return failure('quantity');
+
   const key = accessKey?.trim();
   if (!key) return failure('configuration');
   if (submissionPending) return failure('busy');
@@ -61,7 +73,7 @@ export async function submitInquiry(formData, botcheck = false, accessKey = impo
     name,
     phone,
   };
-  for (const field of ['email', 'city', 'brand', 'product', 'inquiryType', 'message']) {
+  for (const field of ['email', 'city', 'brand', 'product', 'inquiryType', 'message', 'company', 'country', 'businessType', 'category', 'quantity', 'model', 'productId']) {
     const value = formData[field]?.trim();
     if (value) body[field] = value;
   }

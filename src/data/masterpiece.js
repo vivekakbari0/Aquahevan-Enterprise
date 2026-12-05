@@ -19,3 +19,12 @@ export function masterpieceInquiry(product) {
     product: `${collection}${product.name}${code ? ` (${code})` : ''}`,
   };
 }
+
+export function productEnquiry(product) {
+  return {
+    ...(product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name }),
+    productId: product.id,
+    model: [product.sku].flat().filter(Boolean).join(', '),
+    category: product.category,
+  };
+}

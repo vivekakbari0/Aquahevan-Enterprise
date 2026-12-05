@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MasterpieceProfile from './components/MasterpieceProfile';
-import WhatsAppFloating from './components/WhatsAppFloating';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Catalogue from './pages/Catalogue';
@@ -64,7 +63,6 @@ export default function App({ page }) {
       </main>
 
       <Footer />
-      <WhatsAppFloating />
 
       {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
 

@@ -1,7 +1,9 @@
 import { Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
-import { masterpieceProductsHref } from '../data/masterpiece';
+import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpiece';
 import { companyInfo } from '../data/companyData';
+import { catalogues } from '../data/catalogues';
+import '../styles/buyer-contact.css';
 
 const InstagramIcon = ({ size = 16, ...props }) => (
   <svg
@@ -25,7 +27,8 @@ const pageLinks = [
   ['Home', pages.home.path],
   ['Products', pages.products.path],
   ['Catalogue', pages.catalogue.path],
-  ['About', pages.about.path],
+  ['About Us', pages.about.path],
+  ['Manufacturing', pages.manufacturing.path],
   ['Contact', pages.contact.path],
 ];
 
@@ -39,13 +42,14 @@ const collectionLinks = [
 
 export default function Footer() {
   return (
-    <footer className="editorial-footer">
+    <footer className="editorial-footer buyer-footer">
       <div className="editorial-shell">
         <div className="editorial-footer-grid">
           <div className="editorial-footer-brand">
             <a href={pages.home.path} className="editorial-footer-logo" aria-label="Aquahevan Enterprise home">
               <img src="/assets/brand/aquahevan-logo-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async" />
             </a>
+            <a className="buyer-footer-masterpiece" href={masterpieceProductsHref}><img src={masterpieceLogo} width="385" height="161" alt="Masterpiece collections" loading="lazy" decoding="async" /></a>
             <p>Aquahevan Enterprise</p>
             <p>Bathroom fittings manufacturing and wholesale in Jamnagar, Gujarat.</p>
           </div>
@@ -70,6 +74,10 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <nav className="buyer-footer-catalogues" aria-label="Catalogue downloads">
+          {catalogues.map(({ id, name, downloadUrl }) => <a key={id} href={downloadUrl} target="_blank" rel="noopener noreferrer">Download {name} catalogue <span aria-hidden="true">↗</span></a>)}
+          <a href={companyInfo.mapUrl} target="_blank" rel="noopener noreferrer">Google Maps directions <span aria-hidden="true">↗</span></a>
+        </nav>
         <div className="editorial-footer-bottom">
           <span>{companyInfo.copyright}</span><span>Jamnagar, Gujarat · India</span>
         </div>

@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { companyInfo, whatsappLink } from '../data/companyData';
+import { companyInfo } from '../data/companyData';
 import { showroomImage } from '../data/showroomImages';
-import { masterpieceInquiry } from '../data/masterpiece';
+import { productEnquiry } from '../data/masterpiece';
 import { productsData } from '../data/productsData';
 import '../styles/showroom.css';
+import { inquiryWhatsAppUrl } from '../utils/inquiryService';
 
 export default function ProductModal({ product: initialProduct, opener, onClose, onInquire }) {
   const [product, setProduct] = useState(initialProduct);
@@ -47,7 +48,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
     }
   }
 
-  const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
+  const inquiry = productEnquiry(product);
   const details = [
     ['Collection', product.collection], ['Catalogue name', product.catalogueName],
     ['Model / SKU', [product.sku].flat().filter(Boolean).join(', ')],
@@ -96,7 +97,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
             <button type="button" className="showroom-button" onClick={() => onInquire(inquiry)}>
               Request a Quote <ArrowUpRight size={16} aria-hidden="true" />
             </button>
-            <a className="showroom-button showroom-button-outline" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a>
+            <a className="showroom-button showroom-button-outline" href={inquiryWhatsAppUrl({ ...inquiry, message })} target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a>
           </div>
           <div className="showroom-actions showroom-direct">
             <a className="showroom-link" href={`${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(message)}`}>Email</a>

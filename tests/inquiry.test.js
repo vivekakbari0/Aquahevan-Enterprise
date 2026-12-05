@@ -117,3 +117,28 @@ test('prefills a WhatsApp inquiry with the entered details on the official numbe
     assert.ok(message.includes(detail), detail);
   }
 });
+
+test('carries optional B2B fields and product identifiers through email and WhatsApp', async (t) => {
+  const extras = {
+    company: 'Synthetic Studio',
+    country: 'United Kingdom',
+    businessType: 'Architect or interior designer',
+    category: 'Door Handles',
+    quantity: '24',
+    model: '9015',
+    productId: 'masterpiece-mortise-door-handle-9015',
+  };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true }));
+  const data = { ...inquiry, ...extras, phone: '0044 20 7946 0958' };
+  assert.deepEqual(await submitInquiry(data, false, mockToken), { success: true });
+  const body = JSON.parse(fetch.mock.calls[0].arguments[1].body);
+  const message = new URL(inquiryWhatsAppUrl(data)).searchParams.get('text');
+  for (const [key, value] of Object.entries(extras)) {
+    assert.equal(body[key], value);
+    assert.ok(message.includes(value), key);
+  }
+  assert.equal(body.phone, '+442079460958');
+  assert.equal((await submitInquiry({ ...data, quantity: '1.5' }, false, mockToken)).code, 'quantity');
+  assert.equal((await submitInquiry({ ...data, email: 'not-an-email' }, false, mockToken)).code, 'email');
+  assert.equal(fetch.mock.calls.length, 1);
+});
