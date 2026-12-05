@@ -1,29 +1,42 @@
-import { useLayoutEffect, useRef } from 'react';
-import { X, Send, CheckCircle2, MessageSquare, Mail, Phone } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { companyInfo, whatsappLink } from '../data/companyData';
 import { masterpieceInquiry } from '../data/masterpiece';
+import { productsData } from '../data/productsData';
+import '../styles/showroom.css';
 
-export default function ProductModal({ product, opener, onClose, onInquire }) {
+export default function ProductModal({ product: initialProduct, opener, onClose, onInquire }) {
+  const [product, setProduct] = useState(initialProduct);
+  const [enlarged, setEnlarged] = useState(false);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
-  const isMasterpiece = product.brandId === 'masterpiece';
+  const titleRef = useRef(null);
+  const imageToggle = useRef(null);
+  const previousProduct = useRef(initialProduct);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     dialog.showModal();
     closeRef.current.focus();
-
     return () => {
       dialog.close();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [opener]);
 
+  useLayoutEffect(() => {
+    if (product === previousProduct.current) return;
+    previousProduct.current = product;
+    dialogRef.current.scrollTop = 0;
+    titleRef.current.focus({ preventScroll: true });
+  }, [product]);
+
   function handleTab(event) {
     if (event.key !== 'Tab') return;
-    const focusable = [...event.currentTarget.querySelectorAll('button:not(:disabled), a[href]')];
-    const first = focusable[0];
-    const last = focusable.at(-1);
+    const stops = [...event.currentTarget.querySelectorAll('button:not(:disabled), a[href]')]
+      .filter((element) => element.getClientRects().length);
+    const first = stops[0];
+    const last = stops.at(-1);
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -35,117 +48,74 @@ export default function ProductModal({ product, opener, onClose, onInquire }) {
 
   const inquiry = product.page ? masterpieceInquiry(product) : { brand: product.brand, product: product.name };
   const details = [
-    ['Collection', product.collection],
-    ['Catalogue name', product.catalogueName],
+    ['Collection', product.collection], ['Catalogue name', product.catalogueName],
     ['Model / SKU', [product.sku].flat().filter(Boolean).join(', ')],
-    ['Material', product.material],
-    ['Catalogue finishes', product.finishes?.join(', ')],
-    ['Size options', product.size],
-  ];
-  const inquiryMessage = `Hello Aquahevan Enterprise, I am interested in ${inquiry.product} (${inquiry.brand}). Please share current product details and availability.`;
-  const productEmail = `${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(inquiryMessage)}`;
+    ['Material', product.material], ['Catalogue finishes', product.finishes?.join(', ')], ['Size options', product.size],
+  ].filter(([, value]) => Boolean(value));
+  const related = productsData.filter((item) => item.id !== product.id && item.brandId === product.brandId && item.category === product.category)
+    .sort((a, b) => Number(Boolean(product.collection && b.collection === product.collection)) - Number(Boolean(product.collection && a.collection === product.collection)))
+    .slice(0, 3);
+  const message = `Hello Aquahevan Enterprise, I am interested in ${inquiry.product} (${inquiry.brand}). Please share current product details and availability.`;
+
+  function cancel(event) {
+    event.preventDefault();
+    if (enlarged) {
+      setEnlarged(false);
+      imageToggle.current.focus();
+    } else onClose();
+  }
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="modal-content product-modal-content product-dialog"
-      aria-labelledby="product-dialog-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
+    <dialog ref={dialogRef} className="showroom-dialog" aria-labelledby="product-dialog-title"
+      data-enlarged={enlarged || undefined} onCancel={cancel} onKeyDown={handleTab}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-      onKeyDown={handleTab}
-    >
-      <button ref={closeRef} className="modal-close-btn" onClick={onClose} aria-label="Close modal">
-        <X size={18} />
-      </button>
-
-      <div className="product-modal-grid">
-        {/* Product Image Column */}
-        <div className="product-modal-image-col">
-          <img
-            src={product.image}
-            alt={product.imageAlt}
-            className="product-modal-img"
-          />
-          <div className="product-modal-brand-badge">
-            <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
-              {product.brand} Collection
-            </span>
-          </div>
-        </div>
-
-        {/* Product Details Column (Scrollable) */}
-        <div className="product-modal-details-col">
-          <div className="product-modal-details-inner">
-            <div className="product-category-sub">{product.category}</div>
-            <h2 id="product-dialog-title" className="product-modal-title">
-              {product.name}
-            </h2>
-            <p className="product-modal-desc">
-              {product.description || 'Ask the Aquahevan team for current product information before ordering.'}
-            </p>
-            {product.page && (
-              <dl className="product-modal-specs">
-                {details.filter(([, value]) => value).map(([label, value]) => (
-                  <div className="product-modal-spec-row" key={label}>
-                    <dt>{label}</dt><dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {product.photoReview && (
-              <div className="product-modal-specs">
-                <p className="product-modal-spec-row">
-                  Photo and model under review. Please confirm the model with us before ordering.
-                </p>
-              </div>
-            )}
-            <div className="product-modal-section">
-              <div className="product-modal-section-title">Product Inquiry</div>
-              <div className="product-modal-features-list">
-                {['Dimensions and compatibility', 'Materials and finish options', 'Availability and order details'].map((topic) => (
-                  <div key={topic} className="product-modal-feature-item">
-                    <CheckCircle2 size={14} color="var(--accent-champagne)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span>{topic}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Direct Inquire & WhatsApp CTA */}
-          <div className="product-modal-actions">
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ width: '100%', justifyContent: 'center' }}
-              onClick={() => onInquire(inquiry)}
-            >
-              <Send size={15} />
-              <span>{product.page ? 'Enquire for Price' : 'Send Factory Inquiry'}</span>
-            </button>
-
-            <a
-              className="btn-whatsapp"
-              style={{ width: '100%', justifyContent: 'center' }}
-              href={whatsappLink(inquiryMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageSquare size={15} />
-              <span>Direct WhatsApp Inquiry</span>
-            </a>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
-              <a className="btn-secondary" href={productEmail}><Mail size={15} /> Email</a>
-              <a className="btn-secondary" href={companyInfo.callUrl}><Phone size={15} /> Call</a>
-            </div>
-          </div>
-        </div>
+        if (event.target !== event.currentTarget) return;
+        const { left, top, right, bottom } = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) onClose();
+      }}>
+      <div className="showroom-dialog-head">
+        <span className="showroom-kicker" data-brand={product.brandId}>{product.brand}</span>
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close modal"><X size={21} aria-hidden="true" /></button>
       </div>
+      <div className="showroom-detail">
+        <figure className="showroom-detail-figure">
+          <img src={product.image} alt={product.imageAlt} />
+          <button ref={imageToggle} className="showroom-link" type="button" aria-pressed={enlarged}
+            aria-label={enlarged ? 'Return to product details' : 'Enlarge image'} onClick={() => setEnlarged(!enlarged)}>
+            {enlarged ? <ZoomOut size={17} aria-hidden="true" /> : <ZoomIn size={17} aria-hidden="true" />}
+            {enlarged ? 'Return to details' : 'Enlarge image'}
+          </button>
+        </figure>
+        <section className="showroom-detail-copy">
+          <p className="showroom-kicker">{product.category}</p>
+          <h2 id="product-dialog-title" ref={titleRef} tabIndex={-1}>{product.name}</h2>
+          <p>{product.description || 'Contact the Aquahevan team to confirm dimensions, finishes and availability for your order.'}</p>
+          {product.photoReview && <p className="showroom-review">Photo and model under review. Please confirm the model before ordering.</p>}
+          <div className="showroom-actions">
+            <button type="button" className="showroom-button" onClick={() => onInquire(inquiry)}>
+              Request a Quote <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
+            <a className="showroom-button showroom-button-outline" href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a>
+          </div>
+          <div className="showroom-actions showroom-direct">
+            <a className="showroom-link" href={`${companyInfo.emailUrl}?subject=${encodeURIComponent(`Product inquiry: ${product.name}`)}&body=${encodeURIComponent(message)}`}>Email</a>
+            <a className="showroom-link" href={companyInfo.callUrl}>Call</a>
+          </div>
+          {details.length > 0 && <section className="showroom-specifications">
+            <h3>Catalogue specifications</h3>
+            <dl>{details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          </section>}
+        </section>
+      </div>
+      {related.length > 0 && <section className="showroom-related" aria-labelledby="related-product-title">
+        <h3 id="related-product-title">Related products</h3>
+        <ul>{related.map((item) => <li key={item.id}>
+          <button type="button" onClick={() => setProduct(item)}>
+            <img src={item.image} alt="" loading="lazy" />
+            <span>{item.name}</span><ArrowUpRight size={15} aria-hidden="true" />
+          </button>
+        </li>)}</ul>
+      </section>}
     </dialog>
   );
 }

@@ -1,199 +1,123 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import { productsData } from '../data/productsData';
 import { whatsappLink } from '../data/companyData';
 import { categoryPages, pages } from '../data/pages';
 import ProductCard from '../components/ProductCard';
+import '../styles/showroom.css';
 
-const aquahevanCategories = ['Overhead Shower', 'Hand Shower', 'Health Faucet', 'Faucets', 'Bathroom Accessories'];
-const brandCategories = [...new Set(productsData.filter(({ brandId }) => brandId === 'masterpiece').map(({ category }) => category))];
+const bathCategories = ['Overhead Shower', 'Hand Shower', 'Health Faucet', 'Faucets', 'Bathroom Accessories'];
+const hardwareCategories = productsData.filter(({ brandId }) => brandId === 'masterpiece').map(({ category }) => category);
 const catalogueCategories = {
-  ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...aquahevanCategories, ...brandCategories])],
-  masterpiece: [...new Set(brandCategories)],
-  aquahevan: aquahevanCategories,
+  ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...bathCategories, ...hardwareCategories])],
+  masterpiece: [...new Set(hardwareCategories)],
+  aquahevan: bathCategories,
 };
+const brands = [['ALL', 'All brands'], ['aquahevan', 'Aquahevan'], ['masterpiece', 'Masterpiece']];
 
 export default function Products({ page, onQuickView, onInquire }) {
-  const [selectedBrand, setSelectedBrand] = useState('ALL');
-  const [selectedCategory, setSelectedCategory] = useState(page.category || 'ALL');
+  const [brand, setBrand] = useState('ALL');
+  const [category, setCategory] = useState(page.category || 'ALL');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     if (page === pages.products && new URLSearchParams(window.location.search).get('brand') === 'masterpiece') {
-      setSelectedBrand('masterpiece');
+      setBrand('masterpiece');
     }
   }, [page]);
 
-  // Filter logic
-  const filteredProducts = productsData.filter((product) => {
-    const matchesBrand =
-      selectedBrand === 'ALL' || product.brandId === selectedBrand;
+  const showroomRef = useRef(null);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const showroom = showroomRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        showroom.dataset.entered = '';
+        observer.disconnect();
+      }
+    });
+    observer.observe(showroom.querySelector('.showroom-tools'));
+    return () => observer.disconnect();
+  }, []);
 
-    const matchesCategory =
-      selectedCategory === 'ALL' || product.category === selectedCategory;
-
-    return matchesBrand && matchesCategory;
+  const terms = search.toLowerCase().trim().split(/\s+/);
+  const filtered = productsData.filter((product) => {
+    if (brand !== 'ALL' && product.brandId !== brand) return false;
+    if (category !== 'ALL' && product.category !== category) return false;
+    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku].flat().join(' ').toLowerCase();
+    return terms.every((term) => searchable.includes(term));
   });
 
+  function reset() {
+    setSearch('');
+    setBrand('ALL');
+    setCategory(page.category || 'ALL');
+  }
+
   return (
-    <div className="page-wrapper">
-      {/* Product Catalog Banner */}
-      <section style={{ padding: '3.5rem 0 2.5rem 0', textAlign: 'center', background: 'radial-gradient(ellipse at top, rgba(222, 211, 196, 0.08) 0%, transparent 60%)' }}>
-        <div className="container">
-          <span className="badge-gold">Architectural Specification Showcase</span>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', marginTop: '0.85rem', marginBottom: '1rem' }}>
-            {page.heading ? (
-              <span className="text-gold-gradient">{page.heading}</span>
-            ) : (
-              <>The <span className="text-gold-gradient">Masterpiece</span> &amp; <span style={{ color: '#72b3d8' }}>Aquahevan</span> Catalog</>
-            )}
-          </h1>
-          <div className="gold-divider gold-divider-center"></div>
-          <p style={{ maxWidth: '720px', margin: '0 auto 2rem auto', color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.7 }}>
-            {page.description}
-          </p>
-
-          <div style={{ display: 'inline-flex', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid var(--accent-border)', padding: '0.5rem 1.25rem', borderRadius: 'var(--radius-full)', fontSize: '0.82rem', color: 'var(--accent-champagne-light)', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span>Jamnagar Product Catalog</span>
-            <span>•</span>
-            <span>Wholesale Inquiries</span>
-            <span>•</span>
-            <span>Retail Inquiries</span>
-          </div>
+    <div className="showroom" ref={showroomRef}>
+      <header className="showroom-intro showroom-wrap">
+        <div>
+          <p className="showroom-kicker">{page.category ? 'Product collection' : 'Aquahevan Enterprise'}</p>
+          <h1>{page.heading || 'The product collections'}</h1>
         </div>
-      </section>
-
-      {/* Catalog Filter Controls */}
-      <section className="container" style={{ marginBottom: '3.5rem' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '2.5rem' }}>
-          {/* Main Brand Selector Toggle */}
-          <div className="brand-toggle-bar">
-            <button
-              type="button"
-              aria-pressed={selectedBrand === 'ALL'}
-              className={`brand-toggle-btn ${selectedBrand === 'ALL' ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedBrand('ALL');
-                setSelectedCategory('ALL');
-              }}
-            >
-              All Brands ({productsData.length})
-            </button>
-            <button
-              type="button"
-              aria-pressed={selectedBrand === 'masterpiece'}
-              className={`brand-toggle-btn ${selectedBrand === 'masterpiece' ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedBrand('masterpiece');
-                setSelectedCategory('ALL');
-              }}
-            >
-              Masterpiece
-            </button>
-            <button
-              type="button"
-              aria-pressed={selectedBrand === 'aquahevan'}
-              className={`brand-toggle-btn ${selectedBrand === 'aquahevan' ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedBrand('aquahevan');
-                setSelectedCategory('ALL');
-              }}
-            >
-              Aquahevan (Bath Solutions)
-            </button>
+        <p className="showroom-intro-copy">{page.description}</p>
+      </header>
+      <nav className="showroom-nav showroom-wrap" aria-label="Product collections">
+        {[pages.products, ...categoryPages].map((entry) => (
+          <a key={entry.path} href={entry.path} aria-current={page === entry ? 'page' : undefined}>
+            {entry.heading || 'All collections'}
+          </a>
+        ))}
+      </nav>
+      <section className="showroom-wrap showroom-results" aria-labelledby="showroom-results">
+        <div className="showroom-tools">
+          <div className="showroom-brands" role="group" aria-label="Filter by brand">
+            {brands.map(([id, label]) => (
+              <button type="button" key={id} aria-pressed={brand === id} onClick={() => {
+                setBrand(id);
+                if (!catalogueCategories[id].includes(category)) setCategory('ALL');
+              }}>{label}</button>
+            ))}
           </div>
-
-          {/* Subcategory Filter Chips */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
-            {['ALL', ...catalogueCategories[selectedBrand]].map((category) => {
-              const categoryPage = category === 'ALL'
-                ? pages.products
-                : categoryPages.find((entry) => entry.category === category);
-              const isSelected = selectedCategory === category;
-              const label = category === 'ALL' ? 'All Categories' : categoryPage?.heading || category;
-              const className = `filter-chip ${isSelected ? 'active' : ''}`;
-
-              if (categoryPage && selectedBrand === 'ALL') {
-                return (
-                  <a key={category} className={className} href={categoryPage.path}
-                    aria-current={page === categoryPage && isSelected ? 'page' : undefined}>
-                    {label}
-                  </a>
-                );
-              }
-
-              return (
-                <button key={category} type="button" className={className}
-                  aria-pressed={isSelected} onClick={() => setSelectedCategory(category)}>
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          <label className="showroom-field">
+            <select aria-label="Category" value={category} onChange={(event) => setCategory(event.target.value)}>
+              <option value="ALL">All categories</option>
+              {catalogueCategories[brand].map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </label>
+          <label className="showroom-field showroom-search">
+            <Search size={16} aria-hidden="true" />
+            <span className="visually-hidden">Search products</span>
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name or model" />
+          </label>
         </div>
-
-        <h2 className="visually-hidden">Catalog results</h2>
-        {/* Product Cards Grid */}
-        {filteredProducts.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '4rem 2rem', background: 'var(--bg-card)', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-dark)' }}>
-            <p style={{ fontSize: '1.1rem', color: '#94a3b8' }}>
-              No products are listed for this selection. <a href={pages.contact.path}>Ask us about availability.</a>
-            </p>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ marginTop: '1.5rem' }}
-              onClick={() => {
-                setSelectedBrand('ALL');
-                setSelectedCategory('ALL');
-              }}
-            >
-              Reset Filters
-            </button>
+        <h2 id="showroom-results" className="visually-hidden">Catalogue results</h2>
+        <p className="showroom-count" role="status">{filtered.length} {filtered.length === 1 ? 'product' : 'products'}</p>
+        {filtered.length ? (
+          <div className="showroom-grid">
+            {filtered.map((product, index) => (
+              <ProductCard key={product.id} product={product} eager={index === 0} onQuickView={onQuickView} onInquire={onInquire} />
+            ))}
           </div>
         ) : (
-          <div className="products-grid">
-            {filteredProducts.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                eager={index === 0}
-                onQuickView={onQuickView}
-                onInquire={onInquire}
-              />
-            ))}
+          <div className="showroom-empty">
+            <p>No products match this selection. <a href={pages.contact.path}>Ask us about availability.</a></p>
+            <button type="button" className="showroom-link" onClick={reset}>Reset filters</button>
           </div>
         )}
       </section>
-
-      {/* Custom Batch Supply CTA */}
-      <section style={{ background: 'rgba(13, 16, 23, 0.75)', padding: '4rem 0', borderTop: '1px solid var(--border-dark)', borderBottom: '1px solid var(--border-dark)' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem' }}>
-          <div style={{ maxWidth: '650px' }}>
-            <span className="badge-gold">Custom Manufacturing & Dealerships</span>
-            <h2 style={{ fontSize: '1.8rem', marginTop: '0.5rem', marginBottom: '0.75rem', fontFamily: 'var(--font-serif)' }}>
-              Need Custom Finishes or Bulk Project Specifications?
-            </h2>
-            <p style={{ color: '#cbd5e1', fontSize: '0.98rem', lineHeight: 1.6 }}>
-              Ask our Jamnagar team about available finishes, bathroom fittings or brass hardware for your project. You can also <a href={pages.contact.path}>contact us</a> for wholesale and retail inquiries.
-            </p>
+      <section className="showroom-trade">
+        <div className="showroom-wrap">
+          <div>
+            <h2>Specify for your project</h2>
+            <p>Ask our Jamnagar team about finishes, quantities and ordering for your project.</p>
           </div>
-
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => onInquire({ brand: 'General Inquiry', product: 'Custom Batch Specifications' })}
-            >
-              <span>Request Custom Specs</span>
+          <div className="showroom-actions">
+            <button className="showroom-button" type="button" onClick={(event) => onInquire({ brand: 'General Inquiry', product: 'Custom Batch Specifications' }, event.currentTarget)}>
+              Request Custom Specs <ArrowUpRight size={16} aria-hidden="true" />
             </button>
-
-            <a
-              href={whatsappLink('Hello Aquahevan Enterprise, I am interested in finishes and bulk orders.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              <span>WhatsApp Us</span>
-            </a>
+            <a className="showroom-link" href={whatsappLink('Hello Aquahevan Enterprise, I am interested in finishes and bulk orders.')} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
           </div>
         </div>
       </section>
