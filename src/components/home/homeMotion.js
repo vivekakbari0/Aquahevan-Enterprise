@@ -13,7 +13,6 @@ export function createHomeMotion(root, desktop) {
   const [precision, craftsmanship, design] = hero.querySelectorAll('[data-chapter]');
   const product = hero.querySelector('.cinematic-product img');
   const progress = hero.querySelector('.cinematic-progress span');
-  const explore = hero.querySelector('[data-cinematic-cta]');
   const triggers = [];
   const savedScroll = performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
     ? history.state?.cinematicScroll
@@ -29,14 +28,15 @@ export function createHomeMotion(root, desktop) {
       const timeline = gsap.timeline({ defaults: { ease: 'none' } });
       timeline
         .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
-        .set([craftsmanship, design, explore], { autoAlpha: 0 }, 0)
-        .to(product, { rotation: -14, xPercent: -5, yPercent: -3, duration: .35 }, 0)
-        .to(product, { rotation: 13, xPercent: 4, yPercent: 3, duration: .65 }, .35)
-        .to(precision, { autoAlpha: 0, y: -8, duration: .045, ease: 'power1.in' }, .25)
-        .fromTo(craftsmanship, { autoAlpha: .55, y: 8 }, { autoAlpha: 1, y: 0, duration: .03, ease: 'power2.out', immediateRender: false }, .30)
-        .to(craftsmanship, { autoAlpha: 0, y: -8, duration: .045, ease: 'power1.in' }, .60)
-        .fromTo(design, { autoAlpha: .55, y: 8 }, { autoAlpha: 1, y: 0, duration: .03, ease: 'power2.out', immediateRender: false }, .65)
-        .fromTo(explore, { autoAlpha: .55, y: 8 }, { autoAlpha: 1, y: 0, duration: .05, ease: 'power2.out', immediateRender: false }, .65);
+        .fromTo(product, { rotation: -18, yPercent: 0, xPercent: -.27, scale: 1 }, {
+          rotation: 17, yPercent: -9.7, xPercent: .13, scale: 1.07, duration: 1,
+        }, 0)
+        // In the reference, label and headline switch together at each third of the track.
+        .set([craftsmanship, design], { visibility: 'hidden' }, 0)
+        .set(precision, { visibility: 'hidden' }, 1 / 3)
+        .set(craftsmanship, { visibility: 'visible' }, 1 / 3)
+        .set(craftsmanship, { visibility: 'hidden' }, 2 / 3)
+        .set(design, { visibility: 'visible' }, 2 / 3);
       triggers.push(ScrollTrigger.create({
         trigger: hero,
         start: 'top top',
@@ -81,7 +81,7 @@ export function createHomeMotion(root, desktop) {
 
   const sizes = new ResizeObserver(refresh);
   sizes.observe(stage);
-  sizes.observe(hero.querySelector('.cinematic-text'));
+  sizes.observe(hero.querySelector('.cinematic-frame'));
   document.fonts.addEventListener('loadingdone', refresh);
   window.addEventListener('pagehide', saveScroll);
   window.addEventListener('pageshow', refresh);

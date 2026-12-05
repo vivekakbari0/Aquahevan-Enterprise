@@ -117,8 +117,10 @@ test('prerenders one original shower across three cinematic chapters with a stat
   assert.ok(hero);
   assert.match(hero, /<h1 id="home-heading"[^>]*>Precision engineered\. Designed to inspire\.<\/h1>/);
   assert.deepEqual([...hero.matchAll(/data-chapter="(\d+)"/g)].map(([, chapter]) => chapter), ['01', '02', '03']);
-  assert.match(hero, /Every detail\./);
-  assert.match(hero, /Crafted for modern spaces\./);
+  assert.match(hero, /Every detail\.<br\s*\/?\s*>Considered\./);
+  assert.match(hero, /Crafted for<br\s*\/?\s*>modern spaces\./);
+  assert.match(hero, /Refined craftsmanship\./);
+  assert.match(hero, /Explore our collections\./);
   assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
   assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
   assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
