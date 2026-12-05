@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { pages } from '../../data/pages';
 
@@ -12,12 +12,31 @@ const collections = [
 
 export default function CollectionRail() {
   const track = useRef(null);
+  const progress = useRef(null);
   const [position, setPosition] = useState({ start: true, end: false });
 
-  function updatePosition() {
-    const { scrollLeft, scrollWidth, clientWidth } = track.current;
-    setPosition({ start: scrollLeft < 2, end: scrollLeft + clientWidth >= scrollWidth - 2 });
-  }
+  useEffect(() => {
+    const element = track.current;
+    const update = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = element;
+      const max = scrollWidth - clientWidth;
+      const start = scrollLeft < 2;
+      const end = max - scrollLeft < 2;
+      const amount = scrollWidth ? (scrollLeft + clientWidth) / scrollWidth : 1;
+      progress.current.style.transform = `scaleX(${Math.min(1, Math.max(0, amount))})`;
+      setPosition((prior) => prior.start === start && prior.end === end ? prior : { start, end });
+    };
+
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    element.addEventListener('scroll', update, { passive: true });
+    update();
+
+    return () => {
+      observer.disconnect();
+      element.removeEventListener('scroll', update);
+    };
+  }, []);
 
   function move(direction) {
     const items = track.current.children;
@@ -28,18 +47,24 @@ export default function CollectionRail() {
     });
   }
 
+  function handleTrackKey(event) {
+    if (event.target !== event.currentTarget || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  }
+
   return (
     <section id="collections" className="editorial-collections" aria-labelledby="collections-title">
       <div className="editorial-shell">
-        <div className="editorial-section-head">
+        <div className="editorial-section-head" data-motion-group>
           <div>
             <p className="editorial-kicker">Product collections</p>
-            <h2 id="collections-title">Fittings for the <em>built environment.</em></h2>
+            <h2 id="collections-title" data-motion-reveal>Fittings for the <em>built environment.</em></h2>
           </div>
-          <p className="editorial-section-copy">Explore bathroom fittings by Aquahevan and architectural hardware by Masterpiece.</p>
+          <p className="editorial-section-copy" data-motion-reveal>Explore bathroom fittings by Aquahevan and architectural hardware by Masterpiece.</p>
         </div>
 
-        <ul className="editorial-rail" id="collection-rail" ref={track} onScroll={updatePosition}>
+        <ul className="editorial-rail" id="collection-rail" ref={track} tabIndex={0} aria-label="Product collection rail" onKeyDown={handleTrackKey} data-native-scroll>
           {collections.map(({ title, brand, path, image }) => (
             <li key={path}>
               <a className="editorial-collection" href={path}>
@@ -57,6 +82,7 @@ export default function CollectionRail() {
 
         <div className="editorial-rail-actions">
           <a className="editorial-text-link" href={pages.products.path}>View all products <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <div className="editorial-rail-progress" aria-hidden="true"><span ref={progress} /></div>
           <div className="editorial-rail-buttons">
             <button type="button" disabled={position.start} aria-label="Previous collection" aria-controls="collection-rail" onClick={() => move(-1)}><ArrowLeft size={19} aria-hidden="true" /></button>
             <button type="button" disabled={position.end} aria-label="Next collection" aria-controls="collection-rail" onClick={() => move(1)}><ArrowRight size={19} aria-hidden="true" /></button>

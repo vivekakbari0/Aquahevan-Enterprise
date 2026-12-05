@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Phone, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
 import { companyInfo } from '../data/companyData';
 
@@ -71,7 +71,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
 
   return (
     <>
-      <header className={`navbar-wrapper editorial-header${isHome && !scrolled && !mobileMenuOpen ? ' editorial-header-clear' : ''}`}>
+      <header className={`navbar-wrapper editorial-header${isHome ? ' editorial-header-home' : ''}${isHome && !scrolled && !mobileMenuOpen ? ' editorial-header-clear' : ''}`}>
         <div className="container navbar-container">
           {/* Official Registered Brand Logo (Landscape Badge) */}
           <a className="brand-logo" href={pages.home.path} title="Aquahevan Enterprise Jamnagar">
@@ -116,6 +116,11 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                 <span>Request a Quote</span>
                 <ArrowUpRight size={14} />
               </button>
+              {isHome && (
+                <a className="editorial-header-chat" href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                  <MessageSquare size={19} aria-hidden="true" />
+                </a>
+              )}
               {/* Mobile Hamburger Toggle */}
               <button
                 type="button"

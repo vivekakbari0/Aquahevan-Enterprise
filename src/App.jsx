@@ -19,7 +19,8 @@ export default function App({ page }) {
   const [quickView, setQuickView] = useState(null);
   const [brandProfile, setBrandProfile] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
-  usePageScrollLock(Boolean(mobileMenuOpen || quickView || brandProfile || inquiryData));
+  const overlayOpen = Boolean(mobileMenuOpen || quickView || brandProfile || inquiryData);
+  usePageScrollLock(overlayOpen);
 
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
@@ -53,7 +54,7 @@ export default function App({ page }) {
           </section>
         ) : (
           <>
-            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} />}
+            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} motionPaused={overlayOpen} />}
             {activePage === 'products' && <Products page={page} {...productActions} />}
             {activePage === 'catalogue' && <Catalogue />}
             {activePage === 'about' && <About onInquire={openInquiry} />}
