@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { inquiryWhatsAppUrl } from '../utils/inquiryService';
 import { useInquiryForm } from '../utils/useInquiryForm';
 import { productsData } from '../data/productsData';
@@ -37,14 +37,16 @@ export default function BuyerEnquiryForm({ initialData, onClose }) {
 
   if (submitted) return (
     <div className="buyer-confirmation" role="status">
-      <h3 tabIndex={-1} ref={successHeading}>Enquiry sent</h3>
-      <p>Thank you. The enquiry service confirmed receipt of your message.</p>
+      <span className="buyer-confirmation-mark" aria-hidden="true"><Check size={30} /></span>
+      <h3 tabIndex={-1} ref={successHeading}>Enquiry received.</h3>
+      <p className="buyer-confirmation-thanks">Thank you for connecting with us.</p>
+      <p>Our team will review your requirements and get in touch with you.</p>
       <div className="buyer-actions">
         <button type="button" className="buyer-button" onClick={onClose || (() => {
           setForm({ ...emptyFields, ...initialData });
           resetSubmission();
-        })}>{onClose ? 'Close enquiry' : 'Start a new enquiry'}</button>
-        <a className="buyer-link" href={whatsapp} target="_blank" rel="noopener noreferrer">Follow up on WhatsApp</a>
+        })}>{onClose ? 'Continue exploring' : 'Start a new enquiry'}</button>
+        <a className="buyer-link" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> Follow up on WhatsApp</a>
       </div>
     </div>
   );
