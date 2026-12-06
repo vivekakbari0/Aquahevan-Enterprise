@@ -1,57 +1,27 @@
-import { Eye, Send } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { showroomImage } from '../data/showroomImages';
+import { productEnquiry } from '../data/masterpiece';
 
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
-  const isMasterpiece = product.brandId === 'masterpiece';
+  const inquiry = productEnquiry(product);
 
   return (
-    <div className="product-card">
-      <div className="product-img-wrapper">
-        <span className={`product-brand-tag ${isMasterpiece ? 'masterpiece' : 'aquahevan'}`}>
-          {product.brand}
-        </span>
-        <img
-          src={product.image}
-          alt={product.imageAlt}
-          className="product-img"
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-        />
+    <article className="showroom-card" data-brand={product.brandId}>
+      <button type="button" className="showroom-card-image" aria-haspopup="dialog"
+        onClick={(event) => onQuickView(product, event.currentTarget)} aria-label={`Quick view: ${product.name}`}>
+        <img src={showroomImage(product)} alt={product.imageAlt}
+          loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <span className="showroom-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
+      </button>
+      <div className="showroom-card-copy">
+        <p className="showroom-kicker">{product.brand} <span> / </span> {product.collection || product.category}</p>
+        <h3>{product.name}</h3>
+        {product.photoReview && <p className="showroom-review">Confirm model before ordering</p>}
+        <button type="button" className="showroom-link" onClick={(event) => onInquire(inquiry, event.currentTarget)}
+          aria-label={`Request a quote: ${inquiry.product}`}>
+          Request a Quote
+        </button>
       </div>
-
-      <div className="product-body">
-        <div>
-          <div className="product-category-sub">{product.category}</div>
-          <h3 className="product-title">{product.name}</h3>
-          <p className="product-desc">Contact Aquahevan for model details and availability.</p>
-          {product.photoReview && (
-            <div className="product-spec-pills" style={{ marginBottom: '1.25rem' }}>
-              <span className="spec-pill">Photo and model under review</span>
-            </div>
-          )}
-        </div>
-
-        {/* Action Buttons */}
-        <div className="product-actions">
-          <button
-            type="button"
-            className="btn-inquire"
-            onClick={() => onInquire({ brand: product.brand, product: product.name })}
-            aria-label={`Inquire Product: ${product.name}`}
-          >
-            <Send size={14} />
-            <span>Inquire Product</span>
-          </button>
-          
-          <button
-            type="button"
-            className="btn-quickview"
-            onClick={(event) => onQuickView(product, event.currentTarget)}
-            aria-label={`Quick view: ${product.name}`}
-          >
-            <Eye size={16} />
-          </button>
-        </div>
-      </div>
-    </div>
+    </article>
   );
 }

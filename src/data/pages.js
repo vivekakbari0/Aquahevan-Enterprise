@@ -4,17 +4,28 @@ export const pages = {
   home: {
     path: '/',
     title: 'Bathroom Fittings & Brass Hardware in Jamnagar',
-    description: 'Aquahevan Enterprise manufactures, wholesales and retails bathroom fittings, showers, body jets, faucets, plumbing accessories and Masterpiece Brass Hardware in Jamnagar.',
+    description: 'Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.',
   },
   products: {
     path: '/products',
     title: 'Bathroom Fittings & Brass Hardware Catalog',
     description: 'Browse Aquahevan showers and health faucets alongside Masterpiece brass door hardware. Contact our Jamnagar team about fittings, body jets and plumbing accessories.',
   },
+  catalogue: {
+    path: '/catalogue',
+    title: 'Product Catalogues',
+    titleSuffix: 'Aquahevan Enterprise & Masterpiece',
+    description: 'Explore and download Aquahevan Enterprise and Masterpiece product catalogues featuring premium bathroom fittings, architectural hardware and designer accessories in Jamnagar, Gujarat.',
+  },
   about: {
     path: '/about',
     title: 'About Our Jamnagar Manufacturing Business',
-    description: 'Meet Aquahevan Enterprise, a manufacturer, wholesaler and retailer of bathroom fittings and Masterpiece Brass Hardware based in Dared, Jamnagar, Gujarat.',
+    description: 'Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.',
+  },
+  manufacturing: {
+    path: '/manufacturing',
+    title: 'Bathroom Fittings Manufacturing & Trade Supply in Jamnagar',
+    description: 'Explore Aquahevan’s bathroom fittings manufacturing in Jamnagar and enquire about showers, architectural hardware and supply for your showroom or project.',
   },
   contact: {
     path: '/contact',
@@ -66,5 +77,5 @@ export function getPage(pathname) {
 }
 
 export function pageTitle(page) {
-  return `${page.title} | ${name}`;
+  return `${page.title} | ${page.titleSuffix ?? name}`;
 }

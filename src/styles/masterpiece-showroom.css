@@ -1,0 +1,44 @@
+.masterpiece-showroom-hero,
+.masterpiece-showroom-story > .showroom-wrap,
+.masterpiece-showroom-trade > .showroom-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 5.6rem);
+  padding-block: clamp(2rem, 6vw, 6.5rem);
+}
+.masterpiece-showroom-hero h1 { max-width: 13ch; font-size: clamp(2.7rem, 6vw, 6.4rem); margin-block: .8rem; }
+.masterpiece-showroom-hero p,
+.masterpiece-showroom-trade p { max-width: 53ch; color: #c5c3ba; }
+.masterpiece-showroom-hero .showroom-actions,
+.masterpiece-showroom-trade .showroom-actions { margin-top: 1.15rem; }
+.masterpiece-showroom-hero button.showroom-button { background: transparent; border-color: #c9b58e80; color: #f2eee6; }
+.masterpiece-showroom-hero button.showroom-button:hover { color: #0b0e10; background: #c9b58e; }
+.masterpiece-showroom-logo { display: block; width: clamp(6.5rem, 12vw, 9rem); height: auto; }
+.masterpiece-showroom-photo { margin: 0; padding: .5rem; border: 1px solid #a58b6055; background: #25211d; }
+.masterpiece-showroom-photo img { display: block; width: 100%; height: auto; object-fit: contain; }
+.masterpiece-showroom-photo figcaption { padding: .55rem .3rem .15rem; color: #e6d1a5; font-size: .72rem; letter-spacing: .075em; }
+.masterpiece-showroom-story { background: #f2eee6; color: #29221c; }
+.masterpiece-showroom-story p:not(.showroom-kicker) { color: #43392f; }
+.masterpiece-showroom-story .showroom-kicker { color: #705429; }
+.masterpiece-showroom-story p + p { margin-top: .6rem; }
+.masterpiece-showroom-trade { background: #211c17; border-top: 1px solid #a58b6055; }
+.masterpiece-showroom-trade > .showroom-wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.masterpiece-showroom-trade .showroom-kicker { color: #c9b58e; margin-bottom: .4rem; }
+#product-catalogue { scroll-margin-top: calc(var(--nav-height) + .75rem); }
+@media (max-width: 700px) {
+  .masterpiece-showroom-hero,
+  .masterpiece-showroom-story > .showroom-wrap,
+  .masterpiece-showroom-trade > .showroom-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .masterpiece-showroom-hero > div,
+  .masterpiece-showroom-hero .masterpiece-showroom-photo { animation: masterpiece-editorial-enter 480ms ease-out both; }
+  .masterpiece-showroom-hero .masterpiece-showroom-photo { animation-delay: 70ms; }
+  .masterpiece-showroom-hero .showroom-button,
+  .masterpiece-showroom-trade .showroom-button { transition: background-color 180ms ease, color 180ms ease; }
+  @keyframes masterpiece-editorial-enter {
+    from { opacity: .76; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+  }
+}

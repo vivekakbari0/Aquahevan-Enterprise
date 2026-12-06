@@ -1,0 +1,81 @@
+.corporate {
+  --corp-ink: #0b0e10;
+  --corp-ivory: #f2eee6;
+  --corp-chrome: #b8c1c5;
+  --corp-gold: #c9b58e;
+  --corp-aqua: #12464a;
+  --corp-line: #c9b58e55;
+  background: var(--corp-ink);
+  color: var(--corp-ivory);
+  font-family: var(--font-sans);
+}
+.corporate-shell { width: min(100% - clamp(2rem, 8vw, 8rem), 85rem); margin-inline: auto; }
+.corporate-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.7rem; border-bottom: 1px solid var(--corp-line); }
+.corporate-nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; border-bottom: 2px solid transparent; }
+.corporate-nav a[aria-current], .corporate-nav a:hover { border-color: var(--corp-gold); color: var(--corp-gold); }
+.corporate-hero, .corporate-columns, .corporate-quality { display: grid; gap: clamp(1.3rem, 5.5vw, 6rem); align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.corporate-hero { padding-block: clamp(2.5rem, 6vw, 6.5rem); }
+.corporate-section { padding-block: clamp(2.7rem, 7vw, 7rem); }
+.corporate-columns { align-items: start; }
+.corporate-quality { grid-template-columns: minmax(0, 1.12fr) minmax(0, .8fr); }
+.corporate h1, .corporate h2, .corporate h3 {
+  font-family: var(--font-editorial);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: inherit;
+}
+.corporate h1 { font-size: clamp(3.05rem, 6.7vw, 7rem); margin: .45rem 0 1.05rem; }
+.corporate h1 em { color: var(--corp-gold); font-weight: 400; }
+.corporate h2 { font-size: clamp(2.2rem, 4.65vw, 5rem); margin: .5rem 0 1rem; }
+.corporate h3 { font-size: clamp(1.55rem, 2.4vw, 2.6rem); margin-bottom: .4rem; }
+.corporate p { max-width: 58ch; color: var(--corp-chrome); line-height: 1.6; }
+.corporate .corporate-kicker { color: var(--corp-gold); font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.corporate-photo { margin: 0; border: 1px solid var(--corp-line); background: radial-gradient(ellipse at 54% 46%, #244044, #141c1f 65%); }
+.corporate-photo img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: contain; padding: 7%; }
+.corporate-detail-photo img { aspect-ratio: 7 / 5; padding: 3%; }
+.corporate-photo figcaption { border-top: 1px solid var(--corp-line); padding: .7rem 1rem; color: var(--corp-chrome); font-size: .76rem; letter-spacing: .045em; }
+.corporate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin-top: 1.15rem; }
+.corporate-button, .corporate-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
+.corporate-link { color: inherit; text-decoration: underline; text-underline-offset: .24em; }
+.corporate-link:hover { text-decoration-thickness: 2px; }
+.corporate-button { border: 1px solid var(--corp-ivory); background: var(--corp-ivory); color: var(--corp-ink); padding: .6rem .85rem; font-size: .89rem; }
+.corporate-button:hover { background: var(--corp-gold); border-color: var(--corp-gold); }
+.corporate-ivory { background: var(--corp-ivory); color: var(--corp-ink); --corp-line: #826e514f; }
+.corporate-ivory p { color: #334548; }
+.corporate-ivory .corporate-kicker { color: var(--corp-aqua); }
+.corporate-lines section { border-top: 1px solid var(--corp-line); padding-block: 1.1rem; }
+.corporate-mark { display: block; margin-bottom: .8rem; object-fit: contain; background: #fff; }
+.corporate-audiences { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem clamp(1rem,4vw,4rem); list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.corporate-audiences li { border-top: 1px solid var(--corp-line); padding-top: .85rem; }
+.corporate-trade { background: var(--corp-aqua); }
+.corporate-trade p { color: var(--corp-ivory); }
+.corporate-contact address { border-left: 1px solid var(--corp-line); padding-left: 1.1rem; font-style: normal; }
+.corporate-contact address p { margin-top: .4rem; }
+#capabilities { scroll-margin-top: calc(var(--nav-height) + .8rem); }
+
+@media (max-width: 740px) {
+  .corporate-hero, .corporate-columns, .corporate-quality { grid-template-columns: minmax(0,1fr); }
+  .corporate-audiences { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .corporate-photo img { aspect-ratio: 7 / 5; }
+}
+@media (max-width: 390px) {
+  .corporate-audiences { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corporate-intro, .corporate-hero-photo { animation: corporate-arrive 500ms ease-out both; }
+  .corporate-button { transition: background-color 180ms ease, border-color 180ms ease; }
+  @keyframes corporate-arrive { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @supports (animation-timeline: view()) {
+    .corporate-detail-photo img {
+      animation: corporate-detail 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    @keyframes corporate-detail { from { opacity: .68; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+}
+
+/* The corporate contact section provides a dedicated WhatsApp action in the page flow. */
+main:has(.corporate) ~ .site-quick-contact { display: none; }

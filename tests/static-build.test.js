@@ -4,7 +4,9 @@ import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { preview } from 'vite';
+import { catalogues } from '../src/data/catalogues.js';
 import { companyInfo } from '../src/data/companyData.js';
+import { masterpieceLogo } from '../src/data/masterpiece.js';
 import { pages } from '../src/data/pages.js';
 
 test('Vercel uses the full build and maps each non-homepage URL to its prerendered HTML', async () => {
@@ -27,7 +29,7 @@ test('Vercel uses the full build and maps each non-homepage URL to its prerender
   }
 });
 
-test('serves eight prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
+test('serves ten prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {
     httpServer.closeAllConnections();
@@ -62,8 +64,8 @@ test('serves eight prerendered public URLs with canonical metadata and consisten
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
-  assert.equal(titles.size, 8);
-  assert.equal(descriptions.size, 8);
+  assert.equal(titles.size, 10);
+  assert.equal(descriptions.size, 10);
 
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   assert.deepEqual(
@@ -74,9 +76,54 @@ test('serves eight prerendered public URLs with canonical metadata and consisten
   assert.ok(robots.includes(`Sitemap: ${companyInfo.website}/sitemap.xml`));
   const notFound = await readFile('dist/404.html', 'utf8');
   assert.match(notFound, /content="noindex, follow"/);
-  for (const path of ['/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
+  for (const path of ['/masterpiece', '/masterpiece/mortise-door-handle-9015', '/admin', '/api/health', '/api/inquiries', '/api/export-inquiries', '/api/admin/login', '/data/inquiries.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
+});
+
+test('publishes the catalogue page with original covers and direct Drive download links', async () => {
+  const html = await readFile('dist/catalogue.html', 'utf8');
+  assert.match(html, /<title>Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece">/);
+  assert.match(html, /<meta name="robots" content="index, follow/);
+  assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
+  assert.doesNotMatch(html, /aria-label="Breadcrumb"|Open in Google Drive/);
+
+  for (const { cover, downloadUrl, size } of catalogues) {
+    const image = await readFile(`dist${cover.src}`);
+    assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+    assert.ok(html.includes(`href="${downloadUrl.replaceAll('&', '&amp;')}"`));
+    assert.ok(html.includes(size));
+  }
+});
+
+test('publishes both homepage brand marks outside reveal targets and without lazy loading', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const marks = [...html.matchAll(/<article class="editorial-brand-row" data-motion-group="true">(<img[^>]*>)/g)]
+    .map(([, tag]) => tag);
+  const logos = ['/assets/brand/aquahevan-logo-240.webp', masterpieceLogo];
+  assert.equal(marks.length, logos.length);
+  for (const [index, path] of logos.entries()) {
+    assert.ok(marks[index].includes('class="editorial-brand-mark"'));
+    assert.ok(marks[index].includes(`src="${path}"`));
+    assert.doesNotMatch(marks[index], /loading="lazy"|data-motion-/);
+    assert.deepEqual(await readFile(`dist${path}`), await readFile(`public${path}`));
+  }
+});
+
+test('prerenders one original shower across three cinematic chapters with a static heading and collection link', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
+  assert.ok(hero);
+  assert.match(hero, /<h1 id="home-heading"[^>]*>Precision engineered\. Designed to inspire\.<\/h1>/);
+  assert.deepEqual([...hero.matchAll(/data-chapter="(\d+)"/g)].map(([, chapter]) => chapter), ['01', '02', '03']);
+  assert.match(hero, /Every detail\.<br\s*\/?\s*>Considered\./);
+  assert.match(hero, /Crafted for<br\s*\/?\s*>modern spaces\./);
+  assert.match(hero, /Refined craftsmanship\./);
+  assert.match(hero, /Explore our collections\./);
+  assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
+  assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
+  assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
 });
 
 test('excludes records, secrets and retired backend code from the static artifact', async () => {
@@ -88,4 +135,25 @@ test('excludes records, secrets and retired backend code from the static artifac
     const contents = await readFile(resolve('dist', file), 'utf8');
     assert.doesNotMatch(contents, /\/api\/(?:admin|inquiries|export-inquiries|test-error|health)|aquahevan_inquiries|AQUAHEVAN_ADMIN_PASSWORD|XiQeHSAWTaRwbY5EA|formsubmit\.co|test-only-intercepted-value/);
   }
+});
+
+test('prerenders Masterpiece catalogue items only in the existing product architecture', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const { masterpieceProducts } = await import('../src/data/masterpiece.js');
+  const productHtml = await readFile('dist/products.html', 'utf8');
+  const homeHtml = await readFile('dist/index.html', 'utf8');
+  const files = await readdir('dist', { recursive: true });
+
+  assert.equal(productsData.length, 48);
+  assert.equal(masterpieceProducts.length, 26);
+  assert.equal(new Set(productsData.map(({ id }) => id)).size, productsData.length);
+  assert.equal(new Set(masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean))).size,
+    masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean)).length);
+  for (const product of masterpieceProducts) {
+    assert.ok(productHtml.includes(product.image), product.name);
+    assert.ok(files.includes(product.image.slice(1)), product.name);
+  }
+  assert.match(homeHtml, /aria-haspopup="dialog".*?View Masterpiece Profile/);
+  assert.doesNotMatch(homeHtml, /href="\/masterpiece(?:\/|")/);
+  assert.ok(!files.some((file) => /^masterpiece(?:\.html$|[\/\\])|\.pdf$/i.test(file)));
 });
