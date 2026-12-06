@@ -3,15 +3,15 @@ import { catalogues } from '../data/catalogues';
 
 export default function Catalogue() {
   return (
-    <div className="container catalogue-page">
-      <header className="catalogue-intro">
+    <div className="showroom catalogue-page">
+      <header className="showroom-wrap showroom-intro catalogue-intro">
         <h1>Product Catalogues</h1>
-        <p>Discover our premium bathroom fittings, architectural hardware and designer accessories collections.</p>
+        <p className="showroom-intro-copy">Discover our premium bathroom fittings, architectural hardware and designer accessories collections.</p>
       </header>
 
-      <div className="catalogue-grid">
+      <div className="showroom-wrap catalogue-grid">
         {catalogues.map(({ id, name, subtitle, logo, cover, format, size, downloadUrl }) => (
-          <article className="catalogue-card" key={id} aria-labelledby={`catalogue-${id}`}>
+          <article className="catalogue-card" data-brand={id} key={id} aria-labelledby={`catalogue-${id}`}>
             <div className="catalogue-cover-stage">
               <img className="catalogue-cover" {...cover} decoding="async" />
             </div>
@@ -27,9 +27,9 @@ export default function Catalogue() {
                 </div>
               </div>
 
-              <p className="catalogue-file-details"><span>{format}</span><span>{size}</span></p>
+              <p className="showroom-kicker catalogue-file-details"><span>{format}</span><span>{size}</span></p>
               <a
-                className="btn-primary catalogue-download"
+                className="catalogue-download"
                 href={downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -42,7 +42,7 @@ export default function Catalogue() {
         ))}
       </div>
 
-      <p className="catalogue-download-note">If Google Drive asks for confirmation, select <strong>Download anyway</strong>.</p>
+      <p className="showroom-wrap catalogue-download-note">If Google Drive asks for confirmation, select <strong>Download anyway</strong>.</p>
     </div>
   );
 }
