@@ -21,30 +21,27 @@ export function createHomeMotion(root, desktop) {
   let restoredScroll = false;
 
   const context = gsap.context(() => {
-    if (CSS.supports('position', 'sticky')) {
-      // The CSS sticky stage reserves its travel in normal flow. ScrollTrigger only reads scroll
-      // position, so it never inserts a spacer or intercepts wheel and touch events.
-      hero.dataset.cinematic = '';
-      const timeline = gsap.timeline({ defaults: { ease: 'none' } });
-      timeline
-        .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
-        .fromTo(product, { rotation: -18, yPercent: 0, xPercent: -.27, scale: 1 }, {
-          rotation: 17, yPercent: -9.7, xPercent: .13, scale: 1.07, duration: 1,
-        }, 0)
-        // In the reference, label and headline switch together at each third of the track.
-        .set([craftsmanship, design], { visibility: 'hidden' }, 0)
-        .set(precision, { visibility: 'hidden' }, 1 / 3)
-        .set(craftsmanship, { visibility: 'visible' }, 1 / 3)
-        .set(craftsmanship, { visibility: 'hidden' }, 2 / 3)
-        .set(design, { visibility: 'visible' }, 2 / 3);
-      triggers.push(ScrollTrigger.create({
-        trigger: hero,
-        start: 'top top',
-        end: () => `+=${hero.offsetHeight - stage.offsetHeight}`,
-        animation: timeline,
-        scrub: true,
-      }));
-    }
+    hero.dataset.cinematic = '';
+    const timeline = gsap.timeline({ defaults: { ease: 'none' } });
+    timeline
+      .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
+      .fromTo(product, { rotation: -18, yPercent: 0, xPercent: -.27, scale: 1 }, {
+        rotation: 17, yPercent: -9.7, xPercent: .13, scale: 1.07, duration: 1,
+      }, 0)
+      // In the reference, label and headline switch together at each third of the track.
+      .set([craftsmanship, design], { visibility: 'hidden' }, 0)
+      .set(precision, { visibility: 'hidden' }, 1 / 3)
+      .set(craftsmanship, { visibility: 'visible' }, 1 / 3)
+      .set(craftsmanship, { visibility: 'hidden' }, 2 / 3)
+      .set(design, { visibility: 'visible' }, 2 / 3);
+    triggers.push(ScrollTrigger.create({
+      trigger: hero,
+      start: 'top top',
+      // Run the chapters while the hero scrolls in place in the document flow.
+      end: () => `+=${Math.min(180, stage.offsetHeight * .3)}`,
+      animation: timeline,
+      scrub: true,
+    }));
 
     if (!desktop) return;
     const story = root.querySelector('.editorial-showcase');
