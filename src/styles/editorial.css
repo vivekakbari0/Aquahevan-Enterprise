@@ -1029,7 +1029,7 @@
 
   .cinematic-frame {
     aspect-ratio: auto;
-    block-size: clamp(19rem, calc(100svh - var(--nav-height) - 5.5rem), 46rem);
+    block-size: clamp(19rem, calc(100svh - var(--nav-height) - 9.5rem), 46rem);
   }
 
   .cinematic-composition {
@@ -1072,16 +1072,30 @@
 }
 
 @media (max-width: 699px) and (orientation: portrait) {
+  .cinematic-hero {
+    --cinematic-travel: clamp(5rem, 15svh, 8rem);
+  }
+
   .cinematic-stage {
-    padding-block-end: clamp(.55rem, calc((100svh - 500px) * .4), 8rem);
+    min-block-size: 0;
+    padding-block: calc(var(--nav-height) + .85rem) 1.25rem;
+  }
+
+  .cinematic-frame {
+    aspect-ratio: 1.22;
+  }
+
+  .cinematic-details {
+    padding-inline: max(.75rem, 4vw);
+    font-size: .8rem;
   }
 
   .cinematic-composition .cinematic-chapter-label {
-    inset-block-start: 14.5cqw;
+    inset-block-start: 6cqw;
   }
 
   .cinematic-copy {
-    inset-block-start: 21.5cqw;
+    inset-block-start: 20cqw;
   }
 
   .cinematic-title {
@@ -1096,5 +1110,68 @@
   .cinematic-product img {
     /* The source has transparent margins. Keep extra room at narrow phone widths. */
     width: clamp(42cqw, calc(43.5cqw + (100vw - 380px) * .18), 44cqw);
+  }
+}
+
+.brand-highlights {
+  position: relative;
+  inline-size: min(100%, var(--hero-width, 76rem));
+  margin-block-start: 1rem;
+  color: var(--editorial-champagne);
+  background: var(--editorial-obsidian);
+  border-block: 1px solid rgb(201 181 142 / .29);
+  font-size: .81rem;
+  letter-spacing: .025em;
+}
+
+.brand-highlights ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: .35rem 1rem;
+  min-block-size: 48px;
+  list-style: none;
+  margin: 0;
+  padding: .55rem clamp(.75rem, 2vw, 1.5rem);
+}
+
+.brand-highlights li {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+}
+
+.brand-highlights li::before {
+  content: "";
+  inline-size: .3rem;
+  block-size: .3rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 699px) {
+  .brand-highlights ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-highlights::before {
+    position: absolute;
+    inset: -1px 0 auto;
+    block-size: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    content: "";
+    animation: brand-highlights-line 2s ease-out both;
+  }
+
+  @keyframes brand-highlights-line {
+    from { opacity: 0; transform: scaleX(.15); }
+    40% { opacity: .85; }
+    to { opacity: 0; transform: scaleX(1); }
   }
 }
