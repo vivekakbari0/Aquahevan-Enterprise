@@ -1114,10 +1114,9 @@
 }
 
 .brand-highlights {
-  display: flex;
+  position: relative;
   inline-size: min(100%, var(--hero-width, 76rem));
   margin-block-start: 1rem;
-  align-items: stretch;
   color: var(--editorial-champagne);
   background: var(--editorial-obsidian);
   border-block: 1px solid rgb(201 181 142 / .29);
@@ -1125,35 +1124,22 @@
   letter-spacing: .025em;
 }
 
-.brand-highlights-window {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  container-type: inline-size;
-}
-
-.brand-highlights-track {
-  display: flex;
-  inline-size: max-content;
-  animation: brand-highlights-scroll 30s linear infinite;
-}
-
 .brand-highlights ul {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
-  min-inline-size: 100cqw;
+  gap: .35rem 1rem;
+  min-block-size: 48px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: .55rem clamp(.75rem, 2vw, 1.5rem);
 }
 
 .brand-highlights li {
   display: flex;
-  align-items: center;
-  gap: .7rem;
-  min-block-size: 48px;
-  padding-inline: clamp(.85rem, 2.5vw, 2.5rem);
+  align-items: baseline;
+  gap: .55rem;
 }
 
 .brand-highlights li::before {
@@ -1165,45 +1151,27 @@
   background: currentColor;
 }
 
-.brand-highlights button {
-  display: grid;
-  place-items: center;
-  min-inline-size: 48px;
-  color: inherit;
-  border-inline-start: 1px solid rgb(201 181 142 / .29);
-}
-
-.brand-highlights button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -3px;
-}
-
-.brand-highlights[data-paused] .brand-highlights-track {
-  animation-play-state: paused;
-}
-
-@keyframes brand-highlights-scroll {
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brand-highlights-track {
-    inline-size: auto;
-    animation: none;
-  }
-
+@media (max-width: 699px) {
   .brand-highlights ul {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    padding-block: .35rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-highlights::before {
+    position: absolute;
+    inset: -1px 0 auto;
+    block-size: 1px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    content: "";
+    animation: brand-highlights-line 2s ease-out both;
   }
 
-  .brand-highlights li {
-    min-block-size: 2rem;
-  }
-
-  .brand-highlights ul[aria-hidden],
-  .brand-highlights button {
-    display: none;
+  @keyframes brand-highlights-line {
+    from { opacity: 0; transform: scaleX(.15); }
+    40% { opacity: .85; }
+    to { opacity: 0; transform: scaleX(1); }
   }
 }
