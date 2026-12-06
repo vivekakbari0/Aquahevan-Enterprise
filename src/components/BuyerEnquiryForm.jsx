@@ -65,7 +65,7 @@ export default function BuyerEnquiryForm({ initialData, onClose, onSuccess, succ
           <label key={name}>{label}{required && ' *'}
             <input name={name} type={type} autoComplete={autoComplete} required={required} maxLength={type === 'tel' ? 32 : 254}
               list={name === 'country' ? `${id}-countries` : undefined}
-              placeholder={type === 'tel' ? '+91 98765 43210' : undefined} value={form[name] || ''} onChange={setField} />
+              placeholder={type === 'tel' ? '+91 ××××× ×××××' : undefined} value={form[name] || ''} onChange={setField} />
           </label>
         ))}
         <datalist id={`${id}-countries`}>{countries.map((country) => <option key={country} value={country} />)}</datalist>
