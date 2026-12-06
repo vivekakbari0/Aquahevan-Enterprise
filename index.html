@@ -16,12 +16,20 @@
     <link rel="icon" type="image/png" href="/assets/brand/aquahevan-logo-240.png" />
     <link rel="apple-touch-icon" href="/assets/brand/aquahevan-logo-240.png" />
 
-    <!-- Original Google Fonts -->
+    <link rel="stylesheet" href="/fonts/typefaces.css" />
+
+    <script type="speculationrules">
+      {
+        "prefetch": [{
+          "where": { "selector_matches": ".desktop-nav .nav-link:not([aria-current])" },
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
   </head>
 
   <body>
     <div id="root"></div>
-    <link rel="stylesheet" href="/fonts/typefaces.css">
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
