@@ -836,7 +836,7 @@
 }
 
 .cinematic-hero {
-  --cinematic-travel: clamp(450px, 108svh, 930px);
+  --cinematic-travel: clamp(9rem, 24svh, 16rem);
   position: relative;
 }
 
@@ -1020,6 +1020,8 @@
   .cinematic-stage {
     --hero-width: min(100%, 76rem, max(48rem, calc((100svh - var(--nav-height) - 5rem) * 1.65)));
     --hero-gutter: clamp(1.5rem, 3.4vw, 3.25rem);
+    min-block-size: 0;
+    padding-block-end: 1rem;
   }
 
   .cinematic-frame,
@@ -1029,7 +1031,7 @@
 
   .cinematic-frame {
     aspect-ratio: auto;
-    block-size: clamp(19rem, calc(100svh - var(--nav-height) - 9.5rem), 46rem);
+    block-size: clamp(18rem, 53svh, 34rem);
   }
 
   .cinematic-composition {
@@ -1048,7 +1050,7 @@
 
   .cinematic-product img {
     top: 0;
-    width: min(43cqw, 55svh, 32rem);
+    width: min(43cqw, 46svh, 29rem);
   }
 
   .cinematic-bottom {
@@ -1160,18 +1162,48 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .brand-highlights::before {
-    position: absolute;
-    inset: -1px 0 auto;
-    block-size: 1px;
-    background: linear-gradient(90deg, transparent, currentColor, transparent);
-    content: "";
-    animation: brand-highlights-line 2s ease-out both;
+  .brand-highlights-window {
+    overflow: hidden;
+    container-type: inline-size;
   }
 
-  @keyframes brand-highlights-line {
-    from { opacity: 0; transform: scaleX(.15); }
-    40% { opacity: .85; }
-    to { opacity: 0; transform: scaleX(1); }
+  .brand-highlights-track {
+    display: flex;
+    inline-size: max-content;
+    animation: brand-highlights-scroll 30s linear infinite;
+  }
+
+  .brand-highlights-track ul {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    min-inline-size: 100cqw;
+    white-space: nowrap;
+  }
+
+  .brand-highlights:focus-within .brand-highlights-track,
+  .brand-highlights:active .brand-highlights-track {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .brand-highlights:hover .brand-highlights-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes brand-highlights-scroll {
+    to { transform: translateX(-50%); }
+  }
+}
+
+.brand-highlights-window:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-highlights ul[aria-hidden] {
+    display: none;
   }
 }
