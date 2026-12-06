@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import BrandHighlights from './BrandHighlights';
 
 const editorial = '/assets/editorial/';
 const chapters = [
@@ -51,6 +52,7 @@ export default function CinematicHero({ onQuote }) {
           <p>Aquahevan Enterprise manufactures and supplies bathroom fittings from Jamnagar, India. Explore our bath and plumbing range alongside Masterpiece architectural hardware.</p>
           <button className="editorial-text-link" type="button" onClick={onQuote}>Request a Quote <ArrowUpRight size={16} aria-hidden="true" /></button>
         </div>
+        <BrandHighlights />
       </div>
     </section>
   );
