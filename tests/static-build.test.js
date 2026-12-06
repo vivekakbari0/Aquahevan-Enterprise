@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { preview } from 'vite';
 import { catalogues } from '../src/data/catalogues.js';
 import { companyInfo } from '../src/data/companyData.js';
+import { masterpieceLogo } from '../src/data/masterpiece.js';
 import { pages } from '../src/data/pages.js';
 
 test('Vercel uses the full build and maps each non-homepage URL to its prerendered HTML', async () => {
@@ -28,7 +29,7 @@ test('Vercel uses the full build and maps each non-homepage URL to its prerender
   }
 });
 
-test('serves nine prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
+test('serves ten prerendered public URLs with canonical metadata and consistent contacts', async (t) => {
   const { httpServer } = await preview({ preview: { port: 0, host: '127.0.0.1' } });
   t.after(async () => {
     httpServer.closeAllConnections();
@@ -63,8 +64,8 @@ test('serves nine prerendered public URLs with canonical metadata and consistent
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
-  assert.equal(titles.size, 9);
-  assert.equal(descriptions.size, 9);
+  assert.equal(titles.size, 10);
+  assert.equal(descriptions.size, 10);
 
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   assert.deepEqual(
@@ -94,6 +95,35 @@ test('publishes the catalogue page with original covers and direct Drive downloa
     assert.ok(html.includes(`href="${downloadUrl.replaceAll('&', '&amp;')}"`));
     assert.ok(html.includes(size));
   }
+});
+
+test('publishes both homepage brand marks outside reveal targets and without lazy loading', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const marks = [...html.matchAll(/<article class="editorial-brand-row" data-motion-group="true">(<img[^>]*>)/g)]
+    .map(([, tag]) => tag);
+  const logos = ['/assets/brand/aquahevan-logo-240.webp', masterpieceLogo];
+  assert.equal(marks.length, logos.length);
+  for (const [index, path] of logos.entries()) {
+    assert.ok(marks[index].includes('class="editorial-brand-mark"'));
+    assert.ok(marks[index].includes(`src="${path}"`));
+    assert.doesNotMatch(marks[index], /loading="lazy"|data-motion-/);
+    assert.deepEqual(await readFile(`dist${path}`), await readFile(`public${path}`));
+  }
+});
+
+test('prerenders one original shower across three cinematic chapters with a static heading and collection link', async () => {
+  const html = await readFile('dist/index.html', 'utf8');
+  const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
+  assert.ok(hero);
+  assert.match(hero, /<h1 id="home-heading"[^>]*>Precision engineered\. Designed to inspire\.<\/h1>/);
+  assert.deepEqual([...hero.matchAll(/data-chapter="(\d+)"/g)].map(([, chapter]) => chapter), ['01', '02', '03']);
+  assert.match(hero, /Every detail\.<br\s*\/?\s*>Considered\./);
+  assert.match(hero, /Crafted for<br\s*\/?\s*>modern spaces\./);
+  assert.match(hero, /Refined craftsmanship\./);
+  assert.match(hero, /Explore our collections\./);
+  assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
+  assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
+  assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
 });
 
 test('excludes records, secrets and retired backend code from the static artifact', async () => {

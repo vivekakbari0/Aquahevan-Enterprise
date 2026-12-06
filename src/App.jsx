@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MasterpieceProfile from './components/MasterpieceProfile';
-import WhatsAppFloating from './components/WhatsAppFloating';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Catalogue from './pages/Catalogue';
@@ -19,12 +18,13 @@ export default function App({ page }) {
   const [quickView, setQuickView] = useState(null);
   const [brandProfile, setBrandProfile] = useState(null);
   const [inquiryData, setInquiryData] = useState(null);
-  usePageScrollLock(Boolean(mobileMenuOpen || quickView || brandProfile || inquiryData));
+  const overlayOpen = Boolean(mobileMenuOpen || quickView || brandProfile || inquiryData);
+  usePageScrollLock(overlayOpen);
 
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
-  const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }) => {
-    setInquiryData(data);
+  const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }, opener = document.activeElement) => {
+    setInquiryData({ data, opener });
   };
 
   const productActions = {
@@ -41,7 +41,7 @@ export default function App({ page }) {
         onOpenInquiry={openInquiry}
       />
 
-      <main className="main-content">
+      <main className={`main-content${activePage === 'home' ? ' editorial-main' : ''}`}>
         {page.noindex ? (
           <section className="container section-spacing">
             <h1>Page Not Found</h1>
@@ -53,17 +53,16 @@ export default function App({ page }) {
           </section>
         ) : (
           <>
-            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} />}
+            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} motionPaused={overlayOpen} />}
             {activePage === 'products' && <Products page={page} {...productActions} />}
             {activePage === 'catalogue' && <Catalogue />}
-            {activePage === 'about' && <About onInquire={openInquiry} />}
+            {(activePage === 'about' || activePage === 'manufacturing') && <About onInquire={openInquiry} manufacturing={activePage === 'manufacturing'} />}
             {activePage === 'contact' && <Contact />}
           </>
         )}
       </main>
 
       <Footer />
-      <WhatsAppFloating />
 
       {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
 
@@ -75,11 +74,11 @@ export default function App({ page }) {
             onClose={() => setQuickView(null)}
             onInquire={(data) => {
               setQuickView(null);
-              openInquiry(data);
+              openInquiry(data, quickView.opener);
             }}
           />
         )}
-        {inquiryData && <InquiryModal initialData={inquiryData} onClose={() => setInquiryData(null)} />}
+        {inquiryData && <InquiryModal initialData={inquiryData.data} opener={inquiryData.opener} onClose={() => setInquiryData(null)} />}
       </Suspense>
     </div>
   );

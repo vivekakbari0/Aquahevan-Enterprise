@@ -10,13 +10,7 @@
   left: 0;
   right: 0;
   height: var(--nav-height);
-  background: rgba(10, 12, 16, 0.94) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(222, 211, 196, 0.15) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
   z-index: 1000;
-  transition: all var(--transition-fast);
 }
 
 .navbar-container {
@@ -1366,9 +1360,8 @@
 }
 
 .custom-select-label {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-right: 0.5rem;
 }
 

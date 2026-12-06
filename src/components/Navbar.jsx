@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Menu, X, Phone, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
 import { companyInfo } from '../data/companyData';
 
@@ -12,8 +12,20 @@ const navItems = [
 ];
 
 export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, onOpenInquiry }) {
+  const [scrolled, setScrolled] = useState(false);
+  const isHome = activePage === 'home';
   const drawerRef = useRef(null);
   const toggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const update = () => {
+      if (document.body.style.position !== 'fixed') setScrolled(window.scrollY > 32);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [isHome]);
 
   useLayoutEffect(() => {
     if (mobileMenuOpen) drawerRef.current.querySelector('a').focus({ preventScroll: true });
@@ -59,7 +71,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
 
   return (
     <>
-      <header className="navbar-wrapper">
+      <header className={`navbar-wrapper editorial-header${isHome ? ' editorial-header-home' : ''}${isHome && !scrolled && !mobileMenuOpen ? ' editorial-header-clear' : ''}`}>
         <div className="container navbar-container">
           {/* Official Registered Brand Logo (Landscape Badge) */}
           <a className="brand-logo" href={pages.home.path} title="Aquahevan Enterprise Jamnagar">
@@ -71,7 +83,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
               />
             </div>
             <div>
-              <div className="brand-name">AQUAHEVAN ENTERPRISE</div>
+              <div className="brand-name">Aquahevan Enterprise</div>
             </div>
           </a>
 
@@ -99,11 +111,16 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
               <button
                 type="button"
                 className="btn-secondary nav-catalog-btn"
-                onClick={() => onOpenInquiry({ brand: 'General Inquiry', product: 'Factory Direct Catalog' })}
+                onClick={(event) => onOpenInquiry({ brand: 'General Inquiry', product: 'Request a Quote', inquiryType: 'General Inquiry' }, event.currentTarget)}
               >
-                <span>Request Catalog</span>
+                <span>Request a Quote</span>
                 <ArrowUpRight size={14} />
               </button>
+              {isHome && (
+                <a className="editorial-header-chat" href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                  <MessageSquare size={19} aria-hidden="true" />
+                </a>
+              )}
               {/* Mobile Hamburger Toggle */}
               <button
                 type="button"
@@ -126,7 +143,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
       {mobileMenuOpen && (
         <nav
           id="mobile-navigation"
-          className="mobile-drawer"
+          className="mobile-drawer editorial-drawer"
           aria-label="Mobile navigation"
           ref={drawerRef}
           onKeyDown={handleMenuKeys}
@@ -156,10 +173,10 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                 className="btn-primary"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenInquiry({ brand: 'General Inquiry', product: 'General Inquiry' });
+                  onOpenInquiry({ brand: 'General Inquiry', product: 'Request a Quote', inquiryType: 'General Inquiry' }, toggleRef.current);
                 }}
               >
-                <span>Direct Factory Inquiry</span>
+                <span>Request a Quote</span>
               </button>
             </div>
           </div>

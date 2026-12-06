@@ -1,175 +1,122 @@
-import { 
-  CheckCircle2, 
-  ArrowRight,
-  MapPin,
-  Flame,
-  Layers,
-  BadgeCheck
-} from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { companyInfo, whatsappLink } from '../data/companyData';
+import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpiece';
+import { pages } from '../data/pages';
+import '../styles/corporate.css';
 
-export default function About({ onInquire }) {
+const audiences = [
+  ['Wholesalers', 'Share the product categories, model references and quantities you are considering.'],
+  ['Distributors and dealers', 'Discuss range selection and the commercial terms that suit your business.'],
+  ['Retailers', 'Ask about available models, finishes and quantities for your showroom.'],
+  ['Architects and interior designers', 'Send a schedule or shortlist so we can discuss dimensions, finish options and installation details.'],
+  ['Project buyers', 'Tell us the quantities, project stage, delivery location and target dates.'],
+  ['International buyers', 'Include your destination, product requirements and any documentation you need us to review.'],
+];
+
+function TradeButton({ onInquire, label, product }) {
   return (
-    <div className="page-wrapper">
-      {/* Header Banner */}
-      <section style={{ padding: '3.5rem 0 2.5rem 0', textAlign: 'center', background: 'radial-gradient(ellipse at top, rgba(222, 211, 196, 0.08) 0%, transparent 60%)' }}>
-        <div className="container">
-          <span className="badge-gold">Jamnagar Factory Heritage</span>
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', marginTop: '0.85rem', marginBottom: '1rem' }}>
-            The Story of <span className="text-gold-gradient">Aquahevan Enterprise</span>
-          </h1>
-          <div className="gold-divider gold-divider-center"></div>
-          <p style={{ maxWidth: '760px', margin: '0 auto', color: '#cbd5e1', fontSize: '1.08rem', lineHeight: 1.7 }}>
-            Aquahevan Enterprise manufactures, wholesales and retails bathroom fittings in Dared, Jamnagar, Gujarat. Our team also handles enquiries for Masterpiece hardware.
-          </p>
-        </div>
-      </section>
+    <button type="button" className="corporate-button" onClick={(event) => onInquire({
+      brand: 'General Inquiry', product, inquiryType: 'Project Inquiry',
+    }, event.currentTarget)}>
+      {label} <ArrowUpRight size={17} aria-hidden="true" />
+    </button>
+  );
+}
 
-      {/* Main Story & Factory Metallurgy Grid */}
-      <section className="container section-spacing">
-        <div className="about-hero-grid">
-          <div>
-            <span className="badge-gold" style={{ marginBottom: '1rem' }}>Direct Factory Lineage</span>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', marginBottom: '1.25rem', fontFamily: 'var(--font-serif)' }}>
-              Bathroom Fittings and Hardware from Jamnagar
-            </h2>
-            <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-              <strong>Aquahevan Enterprise</strong> serves trade and retail customers from Jamnagar, Gujarat.
-            </p>
-            <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.8, marginBottom: '1.75rem' }}>
-              Our product range includes showers, body jets, faucets, plumbing accessories and Masterpiece Brass Hardware. Contact our team for current model and ordering information.
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Direct Factory Manufacturing in Jamnagar, Gujarat</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Masterpiece Brass Hardware</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Aquahevan Bathroom Fittings and Plumbing Accessories</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <CheckCircle2 size={18} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '500' }}>Wholesale and Retail Inquiries</span>
-              </div>
+export default function About({ onInquire, manufacturing = false }) {
+  const topic = manufacturing ? 'Manufacturing & Trade Supply' : 'Company & Trade Enquiry';
+  return (
+    <div className="corporate">
+      <div className="corporate-shell">
+        <nav className="corporate-nav" aria-label="Company">
+          <a href={pages.about.path} aria-current={!manufacturing ? 'page' : undefined}>About us</a>
+          <a href={pages.manufacturing.path} aria-current={manufacturing ? 'page' : undefined}>Manufacturing</a>
+        </nav>
+        <header className="corporate-hero">
+          <div className="corporate-intro">
+            <p className="corporate-kicker">Jamnagar, Gujarat · India</p>
+            <h1>{manufacturing ? <>Bathroom fittings.<br /><em>Made in Jamnagar.</em></> : <>About Aquahevan <em>Enterprise.</em></>}</h1>
+            <p>{manufacturing
+              ? 'Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Discuss showers, plumbing accessories and hardware for your range or project with our team.'
+              : 'Based in Dared, Jamnagar, Aquahevan Enterprise manufactures bathroom fittings and serves wholesale and retail buyers. We also handle enquiries for Masterpiece architectural hardware.'}</p>
+            <div className="corporate-actions">
+              <TradeButton onInquire={onInquire} product={topic} label={manufacturing ? 'Start a trade enquiry' : 'Talk to our team'} />
+              <a className="corporate-link" href={manufacturing ? '#capabilities' : pages.manufacturing.path}>
+                {manufacturing ? 'View capabilities' : 'Explore manufacturing'}
+              </a>
             </div>
-
-            <button
-              type="button"
-              className="btn-primary"
-              onClick={() => onInquire({ brand: 'General Inquiry', product: 'Dealership & Direct Supply Terms' })}
-            >
-              <span>Connect with Vivek Akbari</span>
-              <ArrowRight size={16} />
-            </button>
           </div>
+          <figure className="corporate-photo corporate-hero-photo">
+            <img src={manufacturing ? '/assets/editorial/aquavortex-isolated-768.webp' : '/assets/editorial/aquaround-isolated-720.webp'}
+              alt={manufacturing ? 'AquaVortex square overhead shower in chrome finish' : 'AquaRound overhead shower with concentric spray outlets'}
+              width="768" height="768" fetchPriority="high" />
+            <figcaption>{manufacturing ? 'AquaVortex' : 'AquaRound'} · Aquahevan overhead shower</figcaption>
+          </figure>
+        </header>
+      </div>
 
-          {/* Right Image Showcase Card */}
-          <div className="about-image-card">
-            <img
-              src="/assets/hero/factory_craft_hero.jpg"
-              alt="Brass casting beside a finished handle and hardware"
-              width="1376"
-              height="768"
-              loading="lazy"
-              decoding="async"
-              srcSet="/assets/hero/factory-craft-768.webp 768w, /assets/hero/factory-craft-960.webp 960w, /assets/hero/factory-craft-1376.webp 1376w"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              style={{ width: '100%', height: 'auto', display: 'block' }}
-            />
-            <div style={{ padding: '1.25rem', background: 'var(--bg-card)', borderTop: '1px solid var(--border-dark)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.35rem' }}>
-                <MapPin size={16} color="var(--accent-champagne)" />
-                <span style={{ color: '#f8fafc', fontWeight: '600', fontSize: '0.95rem' }}>
-                  Jamnagar, Gujarat, India
-                </span>
-              </div>
-              <p style={{ fontSize: '0.82rem', color: '#94a3b8', margin: 0 }}>
-                GIDC Phase 2, Dared
-              </p>
-            </div>
+      <section className="corporate-ivory" id="capabilities">
+        <div className="corporate-shell corporate-section corporate-columns">
+          <header>
+            <p className="corporate-kicker">{manufacturing ? 'Manufacturing and supply' : 'Our business'}</p>
+            <h2>{manufacturing ? 'One enquiry. Two distinct product ranges.' : 'From Jamnagar to your project.'}</h2>
+            <p>{manufacturing
+              ? 'We confirm the source, specification and available options for the model you are considering.'
+              : 'We work with buyers to identify the right models, clarify the available finishes and confirm quantities and ordering terms before they place an order.'}</p>
+          </header>
+          <div className="corporate-lines">
+            <section>
+              <img className="corporate-mark" src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan" width="96" height="48" loading="lazy" />
+              <h3>{manufacturing ? 'In-house manufacturing' : 'Bathroom fittings and plumbing'}</h3>
+              <p>Aquahevan manufactures bathroom fittings in Jamnagar. Its catalogue includes overhead showers, hand showers, health faucets and plumbing accessories. Ask us about the manufacturing source and details for individual models.</p>
+              <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </section>
+            <section>
+              <img className="corporate-mark" src={masterpieceLogo} alt="Masterpiece" width="96" height="48" loading="lazy" />
+              <h3>Architectural and brass hardware</h3>
+              <p>Masterpiece is a separate brand in our supply portfolio. Enquire about architectural hardware, brass door fittings and bathroom accessories from its collection.</p>
+              <a className="corporate-link" href={masterpieceProductsHref}>Browse Masterpiece products <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </section>
           </div>
         </div>
       </section>
 
-      {/* 3 Engineering Pillars */}
-      <section className="section-spacing" style={{ background: 'rgba(13, 16, 23, 0.75)', borderTop: '1px solid var(--border-dark)', borderBottom: '1px solid var(--border-dark)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem auto' }}>
-            <span className="badge-gold">Product and Trade Information</span>
-            <h2 style={{ fontSize: 'clamp(1.9rem, 3vw, 2.4rem)', marginTop: '0.5rem', marginBottom: '0.75rem' }}>
-              Planning Your Product Inquiry
-            </h2>
-            <p style={{ color: 'var(--text-muted)' }}>
-              Share your requirements with our Jamnagar team before you order.
-            </p>
-          </div>
+      {manufacturing && <section className="corporate-shell corporate-section corporate-quality">
+        <figure className="corporate-photo corporate-detail-photo">
+          <img src="/assets/editorial/aquaround-isolated-720.webp" alt="Close view of the AquaRound shower face and spray outlets" width="720" height="720" loading="lazy" />
+          <figcaption>AquaRound · Shower face and spray outlet detail</figcaption>
+        </figure>
+        <div>
+          <p className="corporate-kicker">Quality and craftsmanship</p>
+          <h2>Look closely at the details.</h2>
+          <p>From the shape of a shower face to the position of its outlets, the details inform how a fitting looks and fits. Send us the model reference so we can discuss the material, finish and dimensions that apply to it.</p>
+          <a className="corporate-link" href={pages.overheadShowers.path}>Explore overhead showers <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </section>}
 
-          <div className="craft-pillars-grid">
-            <div className="craft-pillar-card">
-              <div className="strength-icon-box">
-                <Flame size={24} color="var(--accent-champagne)" />
-              </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                Materials and Dimensions
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                Identify the model you are considering and ask for its material, dimensions and installation details.
-              </p>
-            </div>
-
-            <div className="craft-pillar-card">
-              <div className="strength-icon-box" style={{ background: 'rgba(114, 179, 216, 0.08)', borderColor: 'rgba(114, 179, 216, 0.3)' }}>
-                <Layers size={24} color="#72b3d8" />
-              </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                Finish Options
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                Ask which finishes are available for the model you have selected.
-              </p>
-            </div>
-
-            <div className="craft-pillar-card">
-              <div className="strength-icon-box" style={{ background: 'rgba(74, 222, 128, 0.08)', borderColor: 'rgba(74, 222, 128, 0.3)' }}>
-                <BadgeCheck size={24} color="#4ade80" />
-              </div>
-              <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', fontFamily: 'var(--font-sans)', fontWeight: '600' }}>
-                Order Details
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6 }}>
-                Contact our team to confirm availability, quantities and any applicable terms before placing an order.
-              </p>
-            </div>
-          </div>
+      <section className={manufacturing ? 'corporate-ivory' : 'corporate-trade'}>
+        <div className="corporate-shell corporate-section">
+          <p className="corporate-kicker">Business supply</p>
+          <h2>Let’s plan your order.</h2>
+          <ul className="corporate-audiences">
+            {audiences.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}
+          </ul>
         </div>
       </section>
-
-      {/* Leadership & Direct Factory Promise */}
-      <section className="container section-spacing">
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--accent-border)', borderRadius: 'var(--radius-md)', padding: 'clamp(2rem, 4vw, 3.5rem)', position: 'relative', overflow: 'hidden' }}>
-          <div style={{ maxWidth: '750px' }}>
-            <span className="badge-gold" style={{ marginBottom: '1rem' }}>Factory Contact</span>
-            <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.2rem)', marginBottom: '1rem', fontFamily: 'var(--font-serif)' }}>
-              Talk to Our Jamnagar Team
-            </h2>
-            <p style={{ fontSize: '1.05rem', color: '#cbd5e1', lineHeight: 1.8, marginBottom: '2rem' }}>
-              We welcome inquiries from retail customers, dealers, architects and project teams. Tell us what you need and which products you are considering.
-            </p>
-            <div>
-              <div style={{ fontSize: '1.2rem', fontWeight: '700', color: '#f8fafc' }}>
-                Vivek Akbari
-              </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--accent-champagne)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                Managing Director, Aquahevan Enterprise
-              </div>
-            </div>
+      <section className="corporate-contact corporate-shell corporate-section corporate-columns">
+        <div>
+          <p className="corporate-kicker">Contact our Jamnagar team</p>
+          <h2>Discuss your next order.</h2>
+          <div className="corporate-actions">
+            <TradeButton onInquire={onInquire} product={topic} label="Discuss your requirements" />
+            <a className="corporate-link" href={whatsappLink(`Hello Aquahevan Enterprise, I would like to discuss ${topic.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
+        <address>
+          <strong>{companyInfo.name}</strong>
+          <p>{companyInfo.fullAddress}</p>
+          <a className="corporate-link" href={pages.contact.path}>Contact and directions <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </address>
       </section>
     </div>
   );
