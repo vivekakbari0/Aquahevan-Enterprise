@@ -1,15 +1,17 @@
+import { gridSizes, responsiveImage } from '../data/responsiveImages';
 import { ArrowUpRight } from 'lucide-react';
 import { showroomImage } from '../data/showroomImages';
 import { productEnquiry } from '../data/masterpiece';
 
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
+  const image = showroomImage(product);
   const inquiry = productEnquiry(product);
 
   return (
     <article className="showroom-card" data-brand={product.brandId}>
       <button type="button" className="showroom-card-image" aria-haspopup="dialog"
         onClick={(event) => onQuickView(product, event.currentTarget)} aria-label={`Quick view: ${product.name}`}>
-        <img src={showroomImage(product)} alt={product.imageAlt}
+        <img {...responsiveImage(image, gridSizes(image))} alt={product.imageAlt}
           loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className="showroom-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
       </button>

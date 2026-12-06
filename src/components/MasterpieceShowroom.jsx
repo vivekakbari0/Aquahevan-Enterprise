@@ -1,9 +1,11 @@
+import { avifSources, hardwareSizes, responsiveImage } from '../data/responsiveImages';
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { catalogues } from '../data/catalogues';
 import { whatsappLink } from '../data/companyData';
 import { masterpieceLogo } from '../data/masterpiece';
 import '../styles/masterpiece-showroom.css';
 
+const hero = '/images/masterpiece/mortise-door-handle-9015.webp';
 const catalogue = catalogues.find(({ id }) => id === 'masterpiece');
 const tradeMessage = 'Hello Aquahevan Enterprise, I would like to discuss Masterpiece hardware for a trade or project order.';
 
@@ -30,7 +32,10 @@ export function MasterpieceShowroomHero({ heading, onInquire }) {
         </div>
       </div>
       <figure className="masterpiece-showroom-photo">
-        <img src="/images/masterpiece/mortise-door-handle-9015.webp" alt="Masterpiece mortise lever and matching escutcheon on a textured surface" width="719" height="527" fetchPriority="high" />
+        <picture>
+          <source type="image/avif" srcSet={avifSources(hero)} sizes={hardwareSizes} />
+          <img {...responsiveImage(hero, hardwareSizes)} alt="Masterpiece mortise lever and matching escutcheon on a textured surface" fetchPriority="high" />
+        </picture>
         <figcaption>Masterpiece mortise collection · Model 9015</figcaption>
       </figure>
     </header>
@@ -43,7 +48,7 @@ export function MasterpieceShowroomStory({ onInquire }) {
       <section className="masterpiece-showroom-story">
         <div className="showroom-wrap">
           <figure className="masterpiece-showroom-photo">
-            <img src="/images/masterpiece/long-cabinet-handle-8002.webp" alt="Masterpiece long cabinet handles arranged in a range of profiles and finishes" width="781" height="546" loading="lazy" />
+            <img {...responsiveImage('/images/masterpiece/long-cabinet-handle-8002.webp', 'auto, 46vw')} alt="Masterpiece long cabinet handles arranged in a range of profiles and finishes" width="781" height="546" loading="lazy" />
             <figcaption>Masterpiece long cabinet handle collection · Model 8002</figcaption>
           </figure>
           <div>

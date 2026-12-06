@@ -1,0 +1,552 @@
+{
+  "/assets/editorial/aquahevan-hand-shower-640.webp": {
+    "width": 640,
+    "height": 640,
+    "widths": [
+      240,
+      320,
+      480
+    ]
+  },
+  "/assets/editorial/aquahevan-health-faucet-640.webp": {
+    "width": 640,
+    "height": 640,
+    "widths": [
+      240,
+      320,
+      480
+    ]
+  },
+  "/assets/editorial/aqualux-overhead-shower-640.webp": {
+    "width": 640,
+    "height": 640,
+    "widths": [
+      240,
+      320,
+      480
+    ]
+  },
+  "/assets/editorial/aquaround-isolated-720.webp": {
+    "width": 720,
+    "height": 720,
+    "widths": [
+      240,
+      320,
+      480
+    ]
+  },
+  "/assets/products/Door handle 1.png": {
+    "width": 358,
+    "height": 249,
+    "widths": [
+      160,
+      358
+    ]
+  },
+  "/images/catalogues/aquahevan-bathroom-fittings-catalogue-cover.webp": {
+    "width": 1080,
+    "height": 1010,
+    "widths": [
+      240,
+      320,
+      480,
+      640,
+      768
+    ]
+  },
+  "/images/catalogues/masterpiece-architectural-hardware-catalogue-cover.webp": {
+    "width": 1080,
+    "height": 1528,
+    "widths": [
+      240,
+      320,
+      480,
+      640,
+      768
+    ]
+  },
+  "/images/masterpiece/cabinet-handle-6001.webp": {
+    "width": 714,
+    "height": 390,
+    "widths": [
+      160,
+      320,
+      480
+    ]
+  },
+  "/images/masterpiece/cabinet-handle-6015.webp": {
+    "width": 806,
+    "height": 359,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/combo-brass-z-black-bathroom-organizer.webp": {
+    "width": 775,
+    "height": 539,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/conceal-handle-7001.webp": {
+    "width": 775,
+    "height": 546,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/creast-3943-liquid-soap-dispenser.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/cylinder-key-knob.webp": {
+    "width": 596,
+    "height": 316,
+    "widths": [
+      160,
+      320,
+      480
+    ]
+  },
+  "/images/masterpiece/ellipse-3943-double-robe-hook.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/family-combo-9008.webp": {
+    "width": 730,
+    "height": 472,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/fantatik-black-brass-soap-dish.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/ikonik-black-gold-robe-hook.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/knob-1005.webp": {
+    "width": 124,
+    "height": 124,
+    "widths": []
+  },
+  "/images/masterpiece/knob-1016.webp": {
+    "width": 131,
+    "height": 124,
+    "widths": []
+  },
+  "/images/masterpiece/lock-body.webp": {
+    "width": 453,
+    "height": 372,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "/images/masterpiece/long-cabinet-handle-8002.webp": {
+    "width": 781,
+    "height": 546,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/mortise-door-handle-9015.webp": {
+    "width": 719,
+    "height": 527,
+    "widths": [
+      160,
+      320,
+      480
+    ],
+    "avif": [
+      320,
+      480,
+      719
+    ]
+  },
+  "/images/masterpiece/mortise-door-handle-9031.webp": {
+    "width": 776,
+    "height": 533,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/profile-handle-7003.webp": {
+    "width": 787,
+    "height": 533,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/project-round-brass-soap-dish.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/project-square-napkin-ring.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/pull-handle-3007.webp": {
+    "width": 769,
+    "height": 540,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/qubix-3943-rose-gold-soap-dish.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/royal-valentine-gold-brass-soap-dish.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/s-thetic-rose-gold-tumbler-holder.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/sere-gold-napkin-ring.webp": {
+    "width": 1000,
+    "height": 696,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/masterpiece/shelf-khutti-brass-glass-shelf.webp": {
+    "width": 490,
+    "height": 248,
+    "widths": [
+      160,
+      320
+    ]
+  },
+  "/images/masterpiece/window-handle-4001.webp": {
+    "width": 769,
+    "height": 540,
+    "widths": [
+      160,
+      320,
+      480,
+      640
+    ]
+  },
+  "/images/showroom/aq-faucet-01.webp": {
+    "width": 473,
+    "height": 927,
+    "widths": [
+      82,
+      163,
+      245,
+      327,
+      473
+    ]
+  },
+  "/images/showroom/aq-faucet-02.webp": {
+    "width": 470,
+    "height": 822,
+    "widths": [
+      91,
+      183,
+      274,
+      366,
+      470
+    ]
+  },
+  "/images/showroom/aq-faucet-03.webp": {
+    "width": 456,
+    "height": 880,
+    "widths": [
+      83,
+      166,
+      249,
+      332,
+      456
+    ]
+  },
+  "/images/showroom/aq-faucet-04.webp": {
+    "width": 345,
+    "height": 873,
+    "widths": [
+      63,
+      126,
+      190,
+      253,
+      345
+    ]
+  },
+  "/images/showroom/aq-faucet-05.webp": {
+    "width": 481,
+    "height": 832,
+    "widths": [
+      92,
+      185,
+      278,
+      370,
+      481
+    ]
+  },
+  "/images/showroom/aq-faucet-06.webp": {
+    "width": 410,
+    "height": 802,
+    "widths": [
+      82,
+      164,
+      245,
+      327,
+      410
+    ]
+  },
+  "/images/showroom/aq-faucet-07.webp": {
+    "width": 467,
+    "height": 866,
+    "widths": [
+      86,
+      173,
+      259,
+      345,
+      467
+    ]
+  },
+  "/images/showroom/aq-faucet-08.webp": {
+    "width": 543,
+    "height": 888,
+    "widths": [
+      98,
+      196,
+      294,
+      391,
+      543
+    ]
+  },
+  "/images/showroom/aq-hand-01.webp": {
+    "width": 523,
+    "height": 1294,
+    "widths": [
+      65,
+      129,
+      194,
+      259,
+      388,
+      523
+    ]
+  },
+  "/images/showroom/aq-hand-02.webp": {
+    "width": 600,
+    "height": 1318,
+    "widths": [
+      73,
+      146,
+      219,
+      291,
+      437,
+      600
+    ]
+  },
+  "/images/showroom/aq-hand-03.webp": {
+    "width": 635,
+    "height": 1405,
+    "widths": [
+      72,
+      145,
+      217,
+      289,
+      434,
+      635
+    ]
+  },
+  "/images/showroom/aq-hand-04.webp": {
+    "width": 635,
+    "height": 1374,
+    "widths": [
+      74,
+      148,
+      222,
+      296,
+      444,
+      635
+    ]
+  },
+  "/images/showroom/aq-hand-05.webp": {
+    "width": 695,
+    "height": 1361,
+    "widths": [
+      82,
+      163,
+      245,
+      327,
+      490,
+      695
+    ]
+  },
+  "/images/showroom/aq-shower-01.webp": {
+    "width": 917,
+    "height": 889,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      917
+    ]
+  },
+  "/images/showroom/aq-shower-02.webp": {
+    "width": 897,
+    "height": 863,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      897
+    ]
+  },
+  "/images/showroom/aq-shower-03.webp": {
+    "width": 955,
+    "height": 917,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      955
+    ]
+  },
+  "/images/showroom/aq-shower-04.webp": {
+    "width": 900,
+    "height": 940,
+    "widths": [
+      153,
+      306,
+      460,
+      613,
+      900
+    ]
+  },
+  "/images/showroom/aq-shower-05.webp": {
+    "width": 1075,
+    "height": 994,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      1075
+    ]
+  },
+  "/images/showroom/aq-shower-06.webp": {
+    "width": 928,
+    "height": 830,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      928
+    ]
+  },
+  "/images/showroom/aq-shower-07.webp": {
+    "width": 717,
+    "height": 772,
+    "widths": [
+      149,
+      297,
+      446,
+      594,
+      717
+    ]
+  },
+  "/images/showroom/aq-shower-08.webp": {
+    "width": 981,
+    "height": 904,
+    "widths": [
+      160,
+      320,
+      480,
+      640,
+      981
+    ]
+  }
+}

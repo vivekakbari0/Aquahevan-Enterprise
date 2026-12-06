@@ -1,3 +1,4 @@
+import { responsiveImage } from '../../data/responsiveImages';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { pages } from '../../data/pages';
@@ -69,7 +70,7 @@ export default function CollectionRail() {
             <li key={path} data-motion-collection={index}>
               <a className="editorial-collection" href={path}>
                 <div className={`editorial-collection-image ${brand === 'Masterpiece' ? 'editorial-photo' : ''}`}>
-                  <img src={image} alt="" loading="lazy" decoding="async" />
+                  <img {...responsiveImage(image, 'auto, (max-width: 649px) 68vw, 28vw')} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className="editorial-collection-label">
                   <div><p className="editorial-kicker">{brand}</p><h3>{title}</h3></div>

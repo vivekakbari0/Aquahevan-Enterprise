@@ -101,7 +101,7 @@ export default function Products({ page, onQuickView, onInquire }) {
         {filtered.length ? (
           <div className="showroom-grid">
             {filtered.map((product, index) => (
-              <ProductCard key={product.id} product={product} eager={index === 0} onQuickView={onQuickView} onInquire={onInquire} />
+              <ProductCard key={product.id} product={product} eager={!masterpieceView && index < 2} onQuickView={onQuickView} onInquire={onInquire} />
             ))}
           </div>
         ) : (

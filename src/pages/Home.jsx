@@ -1,3 +1,4 @@
+import { responsiveImage } from '../data/responsiveImages';
 import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
 import CinematicHero from '../components/home/CinematicHero';
@@ -26,7 +27,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
         <div className="editorial-shell editorial-showcase-grid">
           <figure className="editorial-showcase-figure">
             <div className="editorial-showcase-image">
-              <img src={editorial + 'aquaround-isolated-720.webp'} alt={featuredShower.imageAlt} width="720" height="720" loading="lazy" decoding="async" />
+              <img {...responsiveImage(editorial + 'aquaround-isolated-720.webp', 'auto, 50vw')} alt={featuredShower.imageAlt} width="720" height="720" loading="lazy" decoding="async" />
             </div>
             <figcaption><span>{featuredShower.name}</span><span>Aquahevan</span></figcaption>
           </figure>

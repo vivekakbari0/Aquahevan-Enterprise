@@ -1,3 +1,4 @@
+import { responsiveImage } from '../data/responsiveImages';
 import { useLayoutEffect, useRef } from 'react';
 import {
   ArrowRight, Bath, Building2, CookingPot, Dumbbell, Gem, Hospital, House, Layers, Shield, Sofa, Sparkles, Wrench, X,
@@ -162,7 +163,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
                 const product = masterpieceProducts.find((entry) => entry.slug === slug);
                 return (
                   <figure key={slug}>
-                    <img src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight} loading="lazy" decoding="async" />
+                    <img {...responsiveImage(product.image, 'auto, 160px')} alt={product.imageAlt} loading="lazy" decoding="async" />
                     <figcaption><strong>{finish}</strong><span>{product.name}</span></figcaption>
                   </figure>
                 );
