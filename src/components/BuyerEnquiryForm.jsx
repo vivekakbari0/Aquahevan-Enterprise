@@ -24,21 +24,23 @@ const emptyFields = {
     businessType: '', category: '', quantity: '', message: '',
 };
 
-export default function BuyerEnquiryForm({ initialData, onClose }) {
+export default function BuyerEnquiryForm({ initialData, onClose, onSuccess, successTitleId }) {
   const id = useId();
   const successHeading = useRef(null);
   const [form, setForm] = useState(() => ({ ...emptyFields, ...initialData }));
   const { loading, error, submitted, handleSubmit, resetSubmission } = useInquiryForm(form);
   useEffect(() => {
-    if (submitted) successHeading.current?.focus();
-  }, [submitted]);
+    if (!submitted) return;
+    onSuccess?.();
+    successHeading.current?.focus({ preventScroll: true });
+  }, [submitted, onSuccess]);
   const whatsapp = inquiryWhatsAppUrl(form);
   const setField = ({ target }) => setForm((previous) => ({ ...previous, [target.name]: target.value }));
 
   if (submitted) return (
     <div className="buyer-confirmation" role="status">
       <span className="buyer-confirmation-mark" aria-hidden="true"><Check size={30} /></span>
-      <h3 tabIndex={-1} ref={successHeading}>Enquiry received.</h3>
+      <h3 id={successTitleId} tabIndex={-1} ref={successHeading}>Enquiry received.</h3>
       <p className="buyer-confirmation-thanks">Thank you for connecting with us.</p>
       <p>Our team will review your requirements and get in touch with you.</p>
       <div className="buyer-actions">

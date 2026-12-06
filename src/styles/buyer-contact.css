@@ -92,42 +92,34 @@
   @keyframes buyer-enter { from { opacity: .8; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 }
 
-.buyer-dialog:has(> .buyer-confirmation) {
+.buyer-dialog.buyer-dialog-confirmed {
   inset: 0;
-  width: min(calc(100% - 2rem), 31rem);
+  width: min(calc(100% - 2rem), 32rem);
   height: fit-content;
   max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)) - max(1rem, env(safe-area-inset-bottom)));
   padding: 0;
   border: 1px solid #b8c1c54a;
   border-radius: 1rem;
   box-shadow: 0 18px 60px #0007;
+  overflow: auto;
 }
-.buyer-dialog:has(> .buyer-confirmation) .buyer-dialog-header {
+.buyer-dialog.buyer-dialog-confirmed .buyer-dialog-header {
   align-items: center;
   padding: .5rem clamp(.8rem, 4vw, 1.5rem);
   border: 0;
 }
-.buyer-dialog:has(> .buyer-confirmation) .buyer-dialog-header h2 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.buyer-dialog:has(> .buyer-confirmation) .buyer-dialog-header button:focus-visible {
+.buyer-dialog.buyer-dialog-confirmed .buyer-dialog-header button:focus-visible {
   outline: 2px solid var(--buyer-gold);
   outline-offset: -2px;
 }
 .buyer-confirmation { text-align: center; }
-.buyer-dialog > .buyer-confirmation { padding: .4rem clamp(1rem, 5vw, 2.25rem) clamp(1.25rem, 5vw, 2rem); }
+.buyer-dialog > .buyer-confirmation { padding: .65rem clamp(1rem, 5vw, 2.25rem) clamp(1.25rem, 5vw, 2rem); }
 .buyer-confirmation-mark {
   display: grid;
   place-items: center;
-  width: 3.75rem;
+  width: clamp(3.25rem, 12vw, 4rem);
   aspect-ratio: 1;
-  margin: 0 auto .75rem;
+  margin: 0 auto 1rem;
   border: 1px solid #659e87;
   border-radius: 50%;
   background: #17342e;
@@ -138,6 +130,8 @@
   line-height: 1.15;
   margin: 0 0 .5rem;
 }
+.buyer-dialog .buyer-confirmation h3 { margin: 0 0 .65rem; }
+.buyer-dialog .buyer-confirmation p:not(.buyer-kicker) { max-width: 34ch; }
 .buyer-confirmation p { margin: .4rem auto 0; line-height: 1.55; }
 .buyer-dialog .buyer-confirmation p.buyer-confirmation-thanks { color: var(--buyer-gold); }
 .buyer-ivory .buyer-confirmation-thanks { color: var(--buyer-aqua); }
@@ -156,11 +150,14 @@
   line-height: 1.3;
 }
 .buyer-confirmation .buyer-link { border: 1px solid currentColor; text-decoration: none; }
-.buyer-dialog .buyer-confirmation .buyer-link { color: var(--buyer-gold); }
+.buyer-dialog .buyer-confirmation .buyer-link { color: var(--buyer-gold); font-size: .875rem; }
 .buyer-confirmation .buyer-link:hover { text-decoration: underline; }
 .buyer-confirmation .buyer-link svg { flex-shrink: 0; }
 @media (max-width: 600px) {
   .buyer-confirmation .buyer-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 601px) and (max-width: 700px) {
+  .buyer-dialog .buyer-confirmation .buyer-actions { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .buyer-confirmation { animation: buyer-enter 240ms ease-out both; }

@@ -1,9 +1,15 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import BuyerEnquiryForm from './BuyerEnquiryForm';
 
 export default function InquiryModal({ initialData, opener, onClose }) {
   const dialogRef = useRef(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const showConfirmation = useCallback(() => setConfirmed(true), []);
+
+  useLayoutEffect(() => {
+    if (confirmed) dialogRef.current.scrollTop = 0;
+  }, [confirmed]);
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     dialog.showModal();
@@ -33,8 +39,8 @@ export default function InquiryModal({ initialData, opener, onClose }) {
   return (
     <dialog
       ref={dialogRef}
-      className="buyer-dialog"
-      aria-labelledby="inquiry-dialog-title"
+      className={confirmed ? 'buyer-dialog buyer-dialog-confirmed' : 'buyer-dialog'}
+      aria-labelledby={confirmed ? 'inquiry-success-title' : 'inquiry-dialog-title'}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onKeyDown={containTab}
       onClick={(event) => {
@@ -44,10 +50,10 @@ export default function InquiryModal({ initialData, opener, onClose }) {
       }}
     >
       <header className="buyer-dialog-header">
-        <div><p className="buyer-kicker">Aquahevan Enterprise</p><h2 id="inquiry-dialog-title">Connect with Aquahevan</h2></div>
+        <div><p className="buyer-kicker">Aquahevan Enterprise</p>{!confirmed && <h2 id="inquiry-dialog-title">Connect with Aquahevan</h2>}</div>
         <button type="button" onClick={onClose} aria-label="Close"><X size={22} aria-hidden="true" /></button>
       </header>
-      <BuyerEnquiryForm initialData={initialData} onClose={onClose} />
+      <BuyerEnquiryForm initialData={initialData} onClose={onClose} onSuccess={showConfirmation} successTitleId="inquiry-success-title" />
     </dialog>
   );
 }
