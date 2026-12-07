@@ -1,3 +1,7 @@
+import { masterpieceLogoSrcSet } from '../data/masterpieceBrand';
+import '../styles/showroom.css';
+import '../styles/catalogue.css';
+import { coverSizes, responsiveImage } from '../data/responsiveImages';
 import { Download } from 'lucide-react';
 import { catalogues } from '../data/catalogues';
 
@@ -10,10 +14,11 @@ export default function Catalogue() {
       </header>
 
       <div className="showroom-wrap catalogue-grid">
-        {catalogues.map(({ id, name, subtitle, logo, cover, format, size, downloadUrl }) => (
+        {catalogues.map(({ id, name, subtitle, logo, cover, format, size, downloadUrl }, index) => (
           <article className="catalogue-card" data-brand={id} key={id} aria-labelledby={`catalogue-${id}`}>
             <div className="catalogue-cover-stage">
-              <img className="catalogue-cover" {...cover} decoding="async" />
+              <img className="catalogue-cover" {...responsiveImage(cover.src, coverSizes(cover))} alt={cover.alt}
+                fetchPriority={index === 0 ? 'high' : undefined} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
             </div>
 
             <div className="catalogue-card-body">
@@ -23,7 +28,7 @@ export default function Catalogue() {
                   <p>{subtitle}</p>
                 </div>
                 <div className={`catalogue-brand-mark catalogue-brand-mark-${id}`}>
-                  <img src={logo} alt="" width="96" height="40" decoding="async" />
+                  <img src={logo} srcSet={id === 'masterpiece' ? masterpieceLogoSrcSet : undefined} sizes={id === 'masterpiece' ? '96px' : undefined} alt="" width="96" height="40" decoding="async" />
                 </div>
               </div>
 

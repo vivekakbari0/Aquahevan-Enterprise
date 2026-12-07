@@ -1,19 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import MasterpieceProfile from './components/MasterpieceProfile';
-import Home from './pages/Home';
-import Products from './pages/Products';
-import Catalogue from './pages/Catalogue';
-import About from './pages/About';
-import Contact from './pages/Contact';
 import { pages } from './data/pages';
 import { usePageScrollLock } from './utils/usePageScrollLock';
 
+const MasterpieceProfile = lazy(() => import('./components/MasterpieceProfile'));
 const ProductModal = lazy(() => import('./components/ProductModal'));
 const InquiryModal = lazy(() => import('./components/InquiryModal'));
 
-export default function App({ page }) {
+export default function App({ page, Page }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickView, setQuickView] = useState(null);
   const [brandProfile, setBrandProfile] = useState(null);
@@ -52,21 +47,15 @@ export default function App({ page }) {
             </div>
           </section>
         ) : (
-          <>
-            {activePage === 'home' && <Home {...productActions} onOpenMasterpiece={setBrandProfile} motionPaused={overlayOpen} />}
-            {activePage === 'products' && <Products page={page} {...productActions} />}
-            {activePage === 'catalogue' && <Catalogue />}
-            {(activePage === 'about' || activePage === 'manufacturing') && <About onInquire={openInquiry} manufacturing={activePage === 'manufacturing'} />}
-            {activePage === 'contact' && <Contact />}
-          </>
+          <Page page={page} {...productActions} onOpenMasterpiece={setBrandProfile}
+            motionPaused={overlayOpen} manufacturing={activePage === 'manufacturing'} />
         )}
       </main>
 
       <Footer />
 
-      {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
-
       <Suspense fallback={null}>
+        {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
         {quickView && (
           <ProductModal
             product={quickView.product}

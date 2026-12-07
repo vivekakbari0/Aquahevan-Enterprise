@@ -1,3 +1,4 @@
+import { responsiveImage } from '../data/responsiveImages';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { companyInfo } from '../data/companyData';
@@ -113,7 +114,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
         <h3 id="related-product-title">Related products</h3>
         <ul>{related.map((item) => <li key={item.id}>
           <button type="button" onClick={() => setProduct(item)}>
-            <img src={showroomImage(item)} alt="" loading="lazy" />
+            <img {...responsiveImage(showroomImage(item), '3.5rem')} alt="" loading="lazy" />
             <span>{item.name}</span><ArrowUpRight size={15} aria-hidden="true" />
           </button>
         </li>)}</ul>

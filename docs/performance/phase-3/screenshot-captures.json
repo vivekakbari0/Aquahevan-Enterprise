@@ -1,0 +1,234 @@
+[
+ {
+  "phase": "before",
+  "route": "/products",
+  "width": 390,
+  "mode": "normal",
+  "cls": 0.00010095419307378905,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 49,
+    "end": 62,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 103,
+    "end": 205,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 108,
+    "end": 205,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products",
+  "width": 1350,
+  "mode": "normal",
+  "cls": 0.002881487391646966,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 15,
+    "end": 59,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 88,
+    "end": 263,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 93,
+    "end": 263,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "width": 390,
+  "mode": "normal",
+  "cls": 0.0003531357732353658,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 70,
+    "end": 83,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 145,
+    "end": 246,
+    "bytes": 32592
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 161,
+    "end": 246,
+    "bytes": 23960
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 161,
+    "end": 246,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "width": 1350,
+  "mode": "normal",
+  "cls": 0.0673552269211686,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 25,
+    "end": 44,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 90,
+    "end": 147,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 96,
+    "end": 147,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 96,
+    "end": 147,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "width": 390,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 24,
+    "end": 66,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 25,
+    "end": 67,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "width": 1350,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 18,
+    "end": 34,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 19,
+    "end": 34,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "width": 390,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 36,
+    "end": 81,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 36,
+    "end": 81,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 229,
+    "end": 302,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "width": 1350,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 15,
+    "end": 30,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 15,
+    "end": 31,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 87,
+    "end": 111,
+    "bytes": 23960
+   }
+  ]
+ }
+]

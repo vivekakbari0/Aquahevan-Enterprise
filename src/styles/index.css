@@ -1,3 +1,5 @@
+@import './typefaces.css';
+
 :root {
   /* Ultra-Luxury Minimal Palette: Obsidian Slate & Brushed Champagne Silk */
   --bg-dark: #0a0c10;
@@ -45,9 +47,9 @@
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.55);
 
   /* Fonts */
-  --font-serif: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', serif;
-  --font-sans: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Cinzel', 'Cormorant Garamond', 'Cormorant fallback', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Cormorant fallback', serif;
+  --font-sans: 'Outfit', 'Outfit fallback', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout & Standard Rounded Corners */
   --container-max: 1280px;

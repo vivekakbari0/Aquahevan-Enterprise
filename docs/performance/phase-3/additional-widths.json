@@ -1,0 +1,1706 @@
+[
+ {
+  "phase": "before",
+  "route": "/",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.10225686732543006,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 26,
+    "end": 85,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 120,
+    "end": 294,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 142,
+    "end": 294,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 143,
+    "end": 294,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.0018729864020866013,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 16,
+    "end": 90,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 224,
+    "end": 307,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 234,
+    "end": 308,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 235,
+    "end": 308,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.0028913506241586224,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 27,
+    "end": 92,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 118,
+    "end": 233,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 132,
+    "end": 235,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 132,
+    "end": 240,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/about",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.0014549519838350687,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 30,
+    "end": 57,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 107,
+    "end": 155,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 117,
+    "end": 153,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 117,
+    "end": 157,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/about",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.0003542142608988598,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 17,
+    "end": 26,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 122,
+    "end": 136,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 129,
+    "end": 137,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 129,
+    "end": 137,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/about",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.02014665579288564,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 20,
+    "end": 39,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 94,
+    "end": 195,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 103,
+    "end": 195,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 103,
+    "end": 195,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.0002518763498283537,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 15,
+    "end": 27,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 166,
+    "end": 224,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 170,
+    "end": 227,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products",
+  "width": 430,
+  "mode": "normal",
+  "cls": 4.7316425537178776e-05,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 20,
+    "end": 37,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 102,
+    "end": 197,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 105,
+    "end": 201,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.002718288124030363,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 17,
+    "end": 33,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 93,
+    "end": 172,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 100,
+    "end": 173,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/catalogue",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.00013522819172513958,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 34,
+    "end": 48,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 70,
+    "end": 164,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 77,
+    "end": 164,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/catalogue",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 17,
+    "end": 29,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 79,
+    "end": 99,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 82,
+    "end": 99,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/catalogue",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.0009310126699172578,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 15,
+    "end": 62,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 80,
+    "end": 160,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 83,
+    "end": 161,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.04164294151765505,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 50,
+    "end": 66,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 140,
+    "end": 178,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 150,
+    "end": 178,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 151,
+    "end": 178,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.0003541905734468927,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 47,
+    "end": 66,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 94,
+    "end": 170,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 101,
+    "end": 170,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 103,
+    "end": 170,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.10529431745540696,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 62,
+    "end": 85,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 101,
+    "end": 203,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 149,
+    "end": 202,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 149,
+    "end": 202,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/contact",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.0014387590538705297,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 20,
+    "end": 33,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 59,
+    "end": 147,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 99,
+    "end": 147,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 99,
+    "end": 147,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/contact",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.011492917287365638,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 20,
+    "end": 65,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 125,
+    "end": 186,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 133,
+    "end": 187,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 133,
+    "end": 188,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/contact",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.00641503327482167,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 17,
+    "end": 33,
+    "bytes": 1114
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 93,
+    "end": 154,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 102,
+    "end": 154,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 102,
+    "end": 154,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/hand-showers",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.00013522819172513958,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 45,
+    "end": 64,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 82,
+    "end": 160,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 86,
+    "end": 161,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/hand-showers",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.017721700732731847,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 44,
+    "end": 60,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 87,
+    "end": 161,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 90,
+    "end": 161,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/hand-showers",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.00200549922429078,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 19,
+    "end": 32,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 76,
+    "end": 132,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 78,
+    "end": 132,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/overhead-showers",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.00013522819172513958,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 19,
+    "end": 41,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 56,
+    "end": 149,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 89,
+    "end": 149,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/overhead-showers",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.016360124362412753,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 14,
+    "end": 59,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 89,
+    "end": 186,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 91,
+    "end": 191,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/overhead-showers",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.002718288124030363,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 9,
+    "end": 29,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 48,
+    "end": 113,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 50,
+    "end": 113,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/health-faucets",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.00013522819172513958,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 17,
+    "end": 54,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 74,
+    "end": 129,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 77,
+    "end": 129,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/health-faucets",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 19,
+    "end": 33,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 56,
+    "end": 134,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 59,
+    "end": 134,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/health-faucets",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.0008258228186769438,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 25,
+    "end": 50,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 92,
+    "end": 145,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 94,
+    "end": 148,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/brass-door-handles",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.00013522819172513958,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 15,
+    "end": 32,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 72,
+    "end": 113,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 74,
+    "end": 114,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/brass-door-handles",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 15,
+    "end": 57,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 72,
+    "end": 119,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 76,
+    "end": 119,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/brass-door-handles",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.004766133193428635,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "typefaces.css",
+    "start": 13,
+    "end": 31,
+    "bytes": 1114
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 64,
+    "end": 168,
+    "bytes": 37940
+   },
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 98,
+    "end": 168,
+    "bytes": 32592
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0.0013029920605729089,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 36,
+    "end": 54,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 36,
+    "end": 54,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 137,
+    "end": 159,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0.0010908770739680167,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 16,
+    "end": 31,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 16,
+    "end": 31,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 78,
+    "end": 115,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0.001245589019558954,
+  "overflow": false,
+  "title": "Precision engineered. Designed to inspire.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 53,
+    "end": 67,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 53,
+    "end": 71,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 94,
+    "end": 171,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/about",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 55,
+    "end": 68,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 55,
+    "end": 75,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 107,
+    "end": 218,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/about",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 68,
+    "end": 97,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 69,
+    "end": 97,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 176,
+    "end": 270,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/about",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "About Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 53,
+    "end": 80,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 53,
+    "end": 80,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 141,
+    "end": 180,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 24,
+    "end": 33,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 25,
+    "end": 33,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 25,
+    "end": 43,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 25,
+    "end": 45,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "The product collections",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 29,
+    "end": 43,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 31,
+    "end": 44,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/catalogue",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 24,
+    "end": 51,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 25,
+    "end": 51,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/catalogue",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 12,
+    "end": 25,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 12,
+    "end": 30,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/catalogue",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Product Catalogues",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 13,
+    "end": 36,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 15,
+    "end": 38,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 19,
+    "end": 73,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 21,
+    "end": 76,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 119,
+    "end": 182,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 49,
+    "end": 59,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 50,
+    "end": 62,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 153,
+    "end": 180,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Bathroom fittings.\nMade in Jamnagar.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 17,
+    "end": 63,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 17,
+    "end": 65,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 90,
+    "end": 155,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/contact",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 15,
+    "end": 66,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 50,
+    "end": 66,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 106,
+    "end": 174,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/contact",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 16,
+    "end": 46,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 17,
+    "end": 46,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 148,
+    "end": 237,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/contact",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Contact Aquahevan Enterprise.",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 37,
+    "end": 57,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 39,
+    "end": 62,
+    "bytes": 37940
+   },
+   {
+    "file": "co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2",
+    "start": 129,
+    "end": 173,
+    "bytes": 23960
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/hand-showers",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 34,
+    "end": 53,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 35,
+    "end": 54,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/hand-showers",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 22,
+    "end": 89,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 23,
+    "end": 89,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/hand-showers",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Hand Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 22,
+    "end": 41,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 22,
+    "end": 50,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/overhead-showers",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 15,
+    "end": 26,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 17,
+    "end": 26,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/overhead-showers",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 21,
+    "end": 37,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 22,
+    "end": 39,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/overhead-showers",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Overhead Showers",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 54,
+    "end": 81,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 63,
+    "end": 83,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/health-faucets",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 17,
+    "end": 34,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 17,
+    "end": 48,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/health-faucets",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 55,
+    "end": 77,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 57,
+    "end": 78,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/health-faucets",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Health Faucets",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 15,
+    "end": 31,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 15,
+    "end": 36,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/brass-door-handles",
+  "width": 360,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 18,
+    "end": 38,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 18,
+    "end": 38,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/brass-door-handles",
+  "width": 430,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 14,
+    "end": 23,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 15,
+    "end": 29,
+    "bytes": 37940
+   }
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/brass-door-handles",
+  "width": 1440,
+  "mode": "normal",
+  "cls": 0,
+  "overflow": false,
+  "title": "Masterpiece Brass Door Handles",
+  "fonts": [
+   {
+    "file": "QGYvz_MVcBeNP4NJtEtq.woff2",
+    "start": 16,
+    "end": 25,
+    "bytes": 32592
+   },
+   {
+    "file": "co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2",
+    "start": 18,
+    "end": 26,
+    "bytes": 37940
+   }
+  ]
+ }
+]

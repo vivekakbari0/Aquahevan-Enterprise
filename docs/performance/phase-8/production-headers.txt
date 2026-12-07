@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+date: Mon, 07 Dec 2026 16:27:18 GMT
+server: envoy
+
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 0
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-security-policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'
+content-type: text/html; charset=utf-8
+date: Mon, 07 Dec 2026 16:27:19 GMT
+etag: "e2429d6db2ea80d51e6857000af9a557"
+last-modified: Mon, 07 Dec 2026 16:27:19 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: envoy
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: MISS
+x-vercel-id: cle1::pftsp-1796660839437-726386463ee3
+content-length: 27130
+x-envoy-upstream-service-time: 683
+

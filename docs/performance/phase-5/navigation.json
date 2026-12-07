@@ -1,0 +1,446 @@
+[
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 316
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 100,
+  "search_ms": 25,
+  "detail_ms": 333.60000000009313
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 124
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 96
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 64
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 140
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 92,
+  "search_ms": 4.399999999906868,
+  "detail_ms": 321.79999999981374
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 88
+ },
+ {
+  "phase": "before",
+  "run": 1,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 72
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 248
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 112,
+  "search_ms": 10.200000000186265,
+  "detail_ms": 321.39999999990687
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 84,
+  "search_ms": 8.100000000093132,
+  "detail_ms": 324.70000000018626
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 88
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 68
+ },
+ {
+  "phase": "after",
+  "run": 1,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 172
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 108,
+  "search_ms": 5.2000000001862645,
+  "detail_ms": 315.29999999981374
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 80
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 68
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 120
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 72
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 84,
+  "search_ms": 15.600000000093132,
+  "detail_ms": 316.29999999981374
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 80
+ },
+ {
+  "phase": "after",
+  "run": 2,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 72
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 216
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 128,
+  "search_ms": 10.300000000279397,
+  "detail_ms": 310.79999999981374
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 92
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 88
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 88
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 92,
+  "search_ms": 12.399999999906868,
+  "detail_ms": 317.79999999981374
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 72
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 96
+ },
+ {
+  "phase": "before",
+  "run": 2,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 72
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 208
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 152,
+  "search_ms": 4.7000000001862645,
+  "detail_ms": 318.60000000009313
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 80
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 80
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 68
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 80
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 100,
+  "search_ms": 4.599999999627471,
+  "detail_ms": 315.60000000009313
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "before",
+  "run": 3,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "cold",
+  "path": "/",
+  "fcp_ms": 212
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "cold",
+  "path": "/products",
+  "fcp_ms": 116,
+  "search_ms": 9.800000000279397,
+  "detail_ms": 312.40000000037253
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "cold",
+  "path": "/catalogue",
+  "fcp_ms": 64
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "cold",
+  "path": "/manufacturing",
+  "fcp_ms": 76
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "cold",
+  "path": "/contact",
+  "fcp_ms": 128
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "warm",
+  "path": "/",
+  "fcp_ms": 92
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "warm",
+  "path": "/products",
+  "fcp_ms": 104,
+  "search_ms": 9.799999999813735,
+  "detail_ms": 320.5
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "warm",
+  "path": "/catalogue",
+  "fcp_ms": 84
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "warm",
+  "path": "/manufacturing",
+  "fcp_ms": 68
+ },
+ {
+  "phase": "after",
+  "run": 3,
+  "passType": "warm",
+  "path": "/contact",
+  "fcp_ms": 60
+ }
+]

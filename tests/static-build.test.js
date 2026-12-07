@@ -60,7 +60,7 @@ test('serves ten prerendered public URLs with canonical metadata and consistent 
       assert.equal(website.publisher['@id'], business['@id']);
     }
     if (path === '/contact') {
-      assert.ok(html.includes('cid=14496648221512948145&amp;output=embed'));
+      assert.equal(new URL(companyInfo.mapEmbedUrl).searchParams.get('cid'), '14496648221512948145');
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
@@ -156,4 +156,41 @@ test('prerenders Masterpiece catalogue items only in the existing product archit
   assert.match(homeHtml, /aria-haspopup="dialog".*?View Masterpiece Profile/);
   assert.doesNotMatch(homeHtml, /href="\/masterpiece(?:\/|")/);
   assert.ok(!files.some((file) => /^masterpiece(?:\.html$|[\/\\])|\.pdf$/i.test(file)));
+});
+
+test('prerenders the Contact map on demand with independent directions', async () => {
+  const html = await readFile('dist/contact.html', 'utf8');
+  assert.match(html, /Load Interactive Map<\/button>/);
+  assert.ok(html.includes(companyInfo.mapUrl));
+  assert.doesNotMatch(html, /<iframe\b|rel="(?:preconnect|prefetch)"[^>]*google/i);
+});
+
+test('direct URLs load their own page family and critical CSS from the document head', async () => {
+  for (const [route, family] of [
+    ['index', 'Home'], ['products', 'Products'], ['catalogue', 'Catalogue'],
+    ['about', 'About'], ['manufacturing', 'About'], ['contact', 'Contact'],
+    ...Object.values(pages).filter(page => page.category).map(page => [page.path.slice(1), 'Products']),
+  ]) {
+    const head = (await readFile(`dist/${route}.html`, 'utf8')).split('</head>')[0];
+    const entries = [...head.matchAll(/<script type="module" crossorigin src="([^"]+)"/g)];
+    assert.equal(entries.length, 1, route);
+    assert.ok(entries[0][1].startsWith(`/assets/${family}-`), route);
+    const styles = [...head.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)"/g)];
+    assert.ok(styles.length > 0, route);
+    for (const [, asset] of [...entries, ...styles]) await readFile(`dist${asset}`);
+    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:ProductModal|InquiryModal|homeMotion|MasterpieceProfile)-/);
+  }
+});
+
+test('immutable policy covers fingerprinted build scripts and styles only', async () => {
+  const { headers } = JSON.parse(await readFile('vercel.json'));
+  const immutable = headers.filter(rule => rule.headers.some(h => h.value.includes('immutable')));
+  assert.equal(immutable.length, 1);
+  const source = immutable[0].source;
+  assert.ok(source.startsWith('/assets/:file('));
+  const match = new RegExp('^/assets/' + source.slice('/assets/:file('.length, -1) + '$');
+  const files = await readdir('dist/assets');
+  for (const file of files.filter(f => /\.(js|css)$/.test(f))) assert.ok(match.test('/assets/' + file), file);
+  for (const file of await readdir('public', {recursive: true})) assert.ok(!match.test('/' + file), file);
+  for (const path of ['/products', '/assets/main.js', '/sitemap.xml', '/robots.txt']) assert.ok(!match.test(path));
 });

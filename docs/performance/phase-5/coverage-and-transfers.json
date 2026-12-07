@@ -1,0 +1,676 @@
+[
+ {
+  "phase": "before",
+  "route": "/",
+  "js_chars": 311154,
+  "unused_js_chars": 187176,
+  "css_chars": 100365,
+  "used_css_rule_chars": 23204,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    25,
+    39
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    25,
+    76
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products",
+  "js_chars": 311154,
+  "unused_js_chars": 193329,
+  "css_chars": 100365,
+  "used_css_rule_chars": 15291,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    33,
+    49
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    33,
+    63
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/catalogue",
+  "js_chars": 311154,
+  "unused_js_chars": 197903,
+  "css_chars": 100365,
+  "used_css_rule_chars": 13498,
+  "requests": [
+   [
+    "index-CirZFh4f.js",
+    91966,
+    17,
+    48
+   ],
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    17,
+    34
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/about",
+  "js_chars": 311154,
+  "unused_js_chars": 195526,
+  "css_chars": 100365,
+  "used_css_rule_chars": 13859,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    27,
+    48
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    27,
+    53
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/manufacturing",
+  "js_chars": 311154,
+  "unused_js_chars": 194484,
+  "css_chars": 100365,
+  "used_css_rule_chars": 13902,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    25,
+    44
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    25,
+    53
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/contact",
+  "js_chars": 311154,
+  "unused_js_chars": 192140,
+  "css_chars": 100365,
+  "used_css_rule_chars": 13821,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    19,
+    30
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    19,
+    43
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/overhead-showers",
+  "js_chars": 311154,
+  "unused_js_chars": 193854,
+  "css_chars": 100365,
+  "used_css_rule_chars": 15164,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    18,
+    67
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    18,
+    73
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/hand-showers",
+  "js_chars": 311154,
+  "unused_js_chars": 194207,
+  "css_chars": 100365,
+  "used_css_rule_chars": 15212,
+  "requests": [
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    29,
+    75
+   ],
+   [
+    "index-CirZFh4f.js",
+    91966,
+    29,
+    83
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/health-faucets",
+  "js_chars": 311154,
+  "unused_js_chars": 193854,
+  "css_chars": 100365,
+  "used_css_rule_chars": 15164,
+  "requests": [
+   [
+    "index-CirZFh4f.js",
+    91966,
+    18,
+    72
+   ],
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    19,
+    68
+   ]
+  ]
+ },
+ {
+  "phase": "before",
+  "route": "/products/brass-door-handles",
+  "js_chars": 311154,
+  "unused_js_chars": 191596,
+  "css_chars": 100365,
+  "used_css_rule_chars": 16436,
+  "requests": [
+   [
+    "index-CirZFh4f.js",
+    91966,
+    29,
+    70
+   ],
+   [
+    "index-CFgY-vZo.css",
+    19735,
+    29,
+    55
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/",
+  "js_chars": 273727,
+  "unused_js_chars": 153821,
+  "css_chars": 76669,
+  "used_css_rule_chars": 23346,
+  "requests": [
+   [
+    "Home-B0I384xG.css",
+    4150,
+    16,
+    33
+   ],
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    16,
+    40
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    16,
+    33
+   ],
+   [
+    "Home-wwyzz9wX.js",
+    4257,
+    16,
+    47
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    16,
+    46
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    16,
+    47
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products",
+  "js_chars": 269095,
+  "unused_js_chars": 155840,
+  "css_chars": 72335,
+  "used_css_rule_chars": 15239,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    22,
+    50
+   ],
+   [
+    "Products-CWVH-QB5.css",
+    1099,
+    22,
+    50
+   ],
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    22,
+    50
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    22,
+    61
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    22,
+    59
+   ],
+   [
+    "Products-XyLbr47b.js",
+    3430,
+    22,
+    61
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    22,
+    60
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/catalogue",
+  "js_chars": 244319,
+  "unused_js_chars": 152819,
+  "css_chars": 72188,
+  "used_css_rule_chars": 13446,
+  "requests": [
+   [
+    "Catalogue-DlUMT8Kl.css",
+    1160,
+    23,
+    45
+   ],
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    23,
+    48
+   ],
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    23,
+    46
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    23,
+    50
+   ],
+   [
+    "Catalogue-w9Fvoe77.js",
+    1114,
+    23,
+    52
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    23,
+    54
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/about",
+  "js_chars": 243346,
+  "unused_js_chars": 154653,
+  "css_chars": 60940,
+  "used_css_rule_chars": 10240,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    15,
+    46
+   ],
+   [
+    "About-Dy_h8b_G.js",
+    2560,
+    15,
+    49
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    15,
+    55
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/manufacturing",
+  "js_chars": 243346,
+  "unused_js_chars": 153735,
+  "css_chars": 60940,
+  "used_css_rule_chars": 10240,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    12,
+    28
+   ],
+   [
+    "About-Dy_h8b_G.js",
+    2560,
+    13,
+    34
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    13,
+    35
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/contact",
+  "js_chars": 267071,
+  "unused_js_chars": 155738,
+  "css_chars": 60940,
+  "used_css_rule_chars": 13769,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    14,
+    26
+   ],
+   [
+    "inquiryService-edsyPg1K.js",
+    2147,
+    14,
+    28
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    14,
+    28
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    14,
+    33
+   ],
+   [
+    "BuyerEnquiryForm-CWFW8FLg.js",
+    2938,
+    14,
+    34
+   ],
+   [
+    "Contact-DwebMPsk.js",
+    1666,
+    14,
+    35
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/overhead-showers",
+  "js_chars": 269095,
+  "unused_js_chars": 156257,
+  "css_chars": 72335,
+  "used_css_rule_chars": 14959,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    15,
+    31
+   ],
+   [
+    "Products-CWVH-QB5.css",
+    1099,
+    15,
+    31
+   ],
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    15,
+    30
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    15,
+    35
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    15,
+    37
+   ],
+   [
+    "Products-XyLbr47b.js",
+    3430,
+    15,
+    37
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    15,
+    58
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/hand-showers",
+  "js_chars": 269095,
+  "unused_js_chars": 156174,
+  "css_chars": 72335,
+  "used_css_rule_chars": 15160,
+  "requests": [
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    26,
+    56
+   ],
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    26,
+    56
+   ],
+   [
+    "Products-CWVH-QB5.css",
+    1099,
+    26,
+    54
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    26,
+    56
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    26,
+    88
+   ],
+   [
+    "Products-XyLbr47b.js",
+    3430,
+    26,
+    91
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    26,
+    100
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/health-faucets",
+  "js_chars": 269095,
+  "unused_js_chars": 156693,
+  "css_chars": 72335,
+  "used_css_rule_chars": 15112,
+  "requests": [
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    49,
+    66
+   ],
+   [
+    "Products-CWVH-QB5.css",
+    1099,
+    49,
+    66
+   ],
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    49,
+    66
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    49,
+    77
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    49,
+    72
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    49,
+    72
+   ],
+   [
+    "Products-XyLbr47b.js",
+    3430,
+    49,
+    72
+   ]
+  ]
+ },
+ {
+  "phase": "after",
+  "route": "/products/brass-door-handles",
+  "js_chars": 269095,
+  "unused_js_chars": 153589,
+  "css_chars": 72335,
+  "used_css_rule_chars": 16384,
+  "requests": [
+   [
+    "Products-CWVH-QB5.css",
+    1099,
+    17,
+    50
+   ],
+   [
+    "shell-94_bFaVw.css",
+    12400,
+    17,
+    50
+   ],
+   [
+    "showroom-DOPEGc3z.css",
+    2726,
+    17,
+    50
+   ],
+   [
+    "products-data-DA5xR2Q5.js",
+    4226,
+    17,
+    56
+   ],
+   [
+    "Products-XyLbr47b.js",
+    3430,
+    17,
+    56
+   ],
+   [
+    "responsiveImages-CDc5jT0k.js",
+    2010,
+    17,
+    56
+   ],
+   [
+    "shell-BGtw1VML.js",
+    73135,
+    17,
+    60
+   ]
+  ]
+ }
+]

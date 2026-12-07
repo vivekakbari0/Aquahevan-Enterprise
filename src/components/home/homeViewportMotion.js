@@ -47,6 +47,15 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
     if (!frame && !paused && !suspended) frame = requestAnimationFrame(update);
   }
 
+  // Start tracking the mobile showcase before it enters the viewport.
+  const proximity = desktop ? null : new IntersectionObserver((entries) => {
+    const entry = entries[entries.length - 1];
+    window.removeEventListener('scroll', schedule);
+    if (paused || suspended) return;
+    if (entry.isIntersecting) window.addEventListener('scroll', schedule, { passive: true });
+    schedule();
+  }, { rootMargin: '150px 0px' });
+
   function play(element, frames, duration, delay = 0) {
     if (element.matches(':focus-visible, :focus-within')) return;
     const animation = element.animate(frames, { duration, delay, easing: editorialEase, fill: 'backwards' });
@@ -87,10 +96,12 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
       cancelAnimationFrame(frame);
       frame = 0;
       observer.disconnect();
+      proximity?.disconnect();
+      window.removeEventListener('scroll', schedule);
       for (const animation of running.values()) animation.finish();
     } else {
       for (const target of pending) observer.observe(target);
-      schedule();
+      proximity?.observe(product);
     }
   }
 
@@ -105,8 +116,7 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
   }
 
   root.addEventListener('focusin', onFocus);
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
+  if (!desktop) window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pagehide', onPageHide);
   window.addEventListener('pageshow', onPageShow);
   syncActivity();
@@ -118,8 +128,10 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
       syncActivity();
     },
     destroy() {
+      suspended = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      proximity?.disconnect();
       for (const animation of running.values()) animation.cancel();
       for (const property of ['--showcase-shift', '--showcase-drift', '--showcase-mask']) product.style.removeProperty(property);
       delete root.dataset.nativeMotion;

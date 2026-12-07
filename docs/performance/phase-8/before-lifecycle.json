@@ -1,0 +1,156 @@
+[
+ {
+  "visit": 0,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3428068,
+  "detached": 2,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 791.1000000014901,
+  "fcp": 340
+ },
+ {
+  "visit": 1,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3640192,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 128.10000000149012,
+  "fcp": 76
+ },
+ {
+  "visit": 2,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3662852,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 133.30000000447035,
+  "fcp": 68
+ },
+ {
+  "visit": 3,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3672548,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 135.10000000149012,
+  "fcp": 72
+ },
+ {
+  "visit": 4,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3641336,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 153.80000000447035,
+  "fcp": 120
+ },
+ {
+  "visit": 5,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3660420,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 111.10000000149012,
+  "fcp": 60
+ },
+ {
+  "visit": 6,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3662740,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 111.5,
+  "fcp": 76
+ },
+ {
+  "visit": 7,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3644520,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 127,
+  "fcp": 124
+ },
+ {
+  "visit": 8,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3661320,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 140.10000000149012,
+  "fcp": 108
+ },
+ {
+  "visit": 9,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3661188,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 120.60000000149012,
+  "fcp": 108
+ },
+ {
+  "visit": 10,
+  "documents": 1,
+  "nodes": 531,
+  "jsEventListeners": 228,
+  "heap": 3634624,
+  "detached": 3,
+  "counts": [
+   1,
+   1
+  ],
+  "init_ms": 125.70000000298023,
+  "fcp": 92
+ }
+]

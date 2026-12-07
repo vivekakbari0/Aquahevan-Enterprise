@@ -38,7 +38,7 @@ export class ErrorBoundary extends React.Component {
             stack: this.state.error?.stack,
             componentStack: this.state.errorInfo?.componentStack
           }}
-          onRetry={this.handleReset}
+          onRetry={() => window.location.reload()}
           onGoHome={this.handleReset}
         />
       );

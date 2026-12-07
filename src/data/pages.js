@@ -79,3 +79,10 @@ export function getPage(pathname) {
 export function pageTitle(page) {
   return `${page.title} | ${page.titleSuffix ?? name}`;
 }
+
+export function routeComponent(page) {
+  if (page.noindex) return null;
+  if (page.category || page === pages.products) return 'Products';
+  if (page === pages.about || page === pages.manufacturing) return 'About';
+  return page === pages.home ? 'Home' : page === pages.contact ? 'Contact' : 'Catalogue';
+}
