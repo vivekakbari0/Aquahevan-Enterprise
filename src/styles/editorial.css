@@ -4,8 +4,8 @@
   --editorial-chrome: #b8c1c5;
   --editorial-champagne: #c9b58e;
   --editorial-aqua: #12464a;
-  --editorial-display: 'Cormorant Garamond', Georgia, serif;
-  --editorial-sans: 'Outfit', system-ui, sans-serif;
+  --editorial-display: 'Cormorant Garamond', 'Cormorant fallback', Georgia, serif;
+  --editorial-sans: 'Outfit', 'Outfit fallback', system-ui, sans-serif;
   --editorial-width: 1440px;
   --editorial-gutter: clamp(1.25rem, 5.3vw, 6rem);
   --editorial-section: clamp(4rem, 8vw, 8.5rem);
