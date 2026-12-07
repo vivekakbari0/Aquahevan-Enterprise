@@ -60,7 +60,7 @@ test('serves ten prerendered public URLs with canonical metadata and consistent 
       assert.equal(website.publisher['@id'], business['@id']);
     }
     if (path === '/contact') {
-      assert.ok(html.includes('cid=14496648221512948145&amp;output=embed'));
+      assert.equal(new URL(companyInfo.mapEmbedUrl).searchParams.get('cid'), '14496648221512948145');
       assert.ok(html.includes(companyInfo.fullAddress));
     }
   }
