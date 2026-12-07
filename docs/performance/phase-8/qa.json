@@ -1,0 +1,798 @@
+[
+  {
+    "phase": "before",
+    "route": "",
+    "seo": {
+      "title": "Bathroom Fittings & Brass Hardware in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/",
+      "description": "Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "products",
+    "seo": {
+      "title": "Bathroom Fittings & Brass Hardware Catalog | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products",
+      "description": "Browse Aquahevan showers and health faucets alongside Masterpiece brass door hardware. Contact our Jamnagar team about fittings, body jets and plumbing accessories.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "catalogue",
+    "seo": {
+      "title": "Product Catalogues | Aquahevan Enterprise & Masterpiece",
+      "canonical": "https://aquahevan-enterprise.vercel.app/catalogue",
+      "description": "Explore and download Aquahevan Enterprise and Masterpiece product catalogues featuring premium bathroom fittings, architectural hardware and designer accessories in Jamnagar, Gujarat.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "about",
+    "seo": {
+      "title": "About Our Jamnagar Manufacturing Business | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/about",
+      "description": "Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "manufacturing",
+    "seo": {
+      "title": "Bathroom Fittings Manufacturing & Trade Supply in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/manufacturing",
+      "description": "Explore Aquahevan\u2019s bathroom fittings manufacturing in Jamnagar and enquire about showers, architectural hardware and supply for your showroom or project.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "contact",
+    "seo": {
+      "title": "Contact & Directions in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/contact",
+      "description": "Call or WhatsApp Aquahevan Enterprise at +91 8511657132, send a product inquiry, or find our address opposite Apple Gate 2 in GIDC Phase 2, Dared, Jamnagar.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "products/overhead-showers",
+    "seo": {
+      "title": "Overhead Rain Showers in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/overhead-showers",
+      "description": "Browse Aquahevan overhead showers, including square and round rain shower designs. Contact our Jamnagar team for details and wholesale or retail inquiries.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "products/hand-showers",
+    "seo": {
+      "title": "Hand Showers in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/hand-showers",
+      "description": "Explore Aquahevan hand showers, including square and round handheld designs. Ask Aquahevan Enterprise in Jamnagar about options for your bathroom project.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "products/health-faucets",
+    "seo": {
+      "title": "Bathroom Health Faucets in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/health-faucets",
+      "description": "Compare Aquahevan health faucet designs in the catalog. Contact our Jamnagar team for product information, trade inquiries or retail purchases.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "route": "products/brass-door-handles",
+    "seo": {
+      "title": "Masterpiece Brass Door Handles in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles",
+      "description": "Explore the Royal Crest door handle in the Masterpiece Brass Hardware collection. Contact Aquahevan Enterprise in Jamnagar to confirm the model and availability.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 320,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 360,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 430,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 768,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1024,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1440,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "before",
+    "width": 1920,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "route": "",
+    "seo": {
+      "title": "Bathroom Fittings & Brass Hardware in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/",
+      "description": "Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "products",
+    "seo": {
+      "title": "Bathroom Fittings & Brass Hardware Catalog | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products",
+      "description": "Browse Aquahevan showers and health faucets alongside Masterpiece brass door hardware. Contact our Jamnagar team about fittings, body jets and plumbing accessories.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "catalogue",
+    "seo": {
+      "title": "Product Catalogues | Aquahevan Enterprise & Masterpiece",
+      "canonical": "https://aquahevan-enterprise.vercel.app/catalogue",
+      "description": "Explore and download Aquahevan Enterprise and Masterpiece product catalogues featuring premium bathroom fittings, architectural hardware and designer accessories in Jamnagar, Gujarat.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "about",
+    "seo": {
+      "title": "About Our Jamnagar Manufacturing Business | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/about",
+      "description": "Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "manufacturing",
+    "seo": {
+      "title": "Bathroom Fittings Manufacturing & Trade Supply in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/manufacturing",
+      "description": "Explore Aquahevan\u2019s bathroom fittings manufacturing in Jamnagar and enquire about showers, architectural hardware and supply for your showroom or project.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "contact",
+    "seo": {
+      "title": "Contact & Directions in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/contact",
+      "description": "Call or WhatsApp Aquahevan Enterprise at +91 8511657132, send a product inquiry, or find our address opposite Apple Gate 2 in GIDC Phase 2, Dared, Jamnagar.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "products/overhead-showers",
+    "seo": {
+      "title": "Overhead Rain Showers in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/overhead-showers",
+      "description": "Browse Aquahevan overhead showers, including square and round rain shower designs. Contact our Jamnagar team for details and wholesale or retail inquiries.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "products/hand-showers",
+    "seo": {
+      "title": "Hand Showers in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/hand-showers",
+      "description": "Explore Aquahevan hand showers, including square and round handheld designs. Ask Aquahevan Enterprise in Jamnagar about options for your bathroom project.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "products/health-faucets",
+    "seo": {
+      "title": "Bathroom Health Faucets in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/health-faucets",
+      "description": "Compare Aquahevan health faucet designs in the catalog. Contact our Jamnagar team for product information, trade inquiries or retail purchases.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "route": "products/brass-door-handles",
+    "seo": {
+      "title": "Masterpiece Brass Door Handles in Jamnagar | Aquahevan Enterprise",
+      "canonical": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles",
+      "description": "Explore the Royal Crest door handle in the Masterpiece Brass Hardware collection. Contact Aquahevan Enterprise in Jamnagar to confirm the model and availability.",
+      "h1": 1,
+      "missingAlt": 0
+    }
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 320,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 360,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 430,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 768,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1024,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "route": "contact",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "products",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "catalogue",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "about",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "manufacturing",
+    "overflow": false
+  },
+  {
+    "phase": "after",
+    "width": 1920,
+    "route": "contact",
+    "overflow": false
+  }
+]

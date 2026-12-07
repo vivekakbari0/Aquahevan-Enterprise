@@ -1,0 +1,160 @@
+[
+  {
+    "width": 320,
+    "mode": "normal",
+    "seconds": 2.665,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 360,
+    "mode": "normal",
+    "seconds": 2.758,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 390,
+    "mode": "normal",
+    "seconds": 2.686,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 430,
+    "mode": "normal",
+    "seconds": 2.207,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 768,
+    "mode": "normal",
+    "seconds": 2.379,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 1024,
+    "mode": "normal",
+    "seconds": 2.165,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 1440,
+    "mode": "normal",
+    "seconds": 2.28,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps",
+      "https://www.google.com/maps/embed",
+      "https://maps.gstatic.com/maps-api-v3/embed/js/67/3d/init_embed.js",
+      "https://maps.googleapis.com/maps/api/js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/search.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/geometry.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js",
+      "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/common.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/util.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/map.js",
+      "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/controls.js"
+    ]
+  },
+  {
+    "width": 390,
+    "mode": "slow",
+    "seconds": 12.462,
+    "status": "Map unavailable or slow? Use Get Directions.",
+    "googleRequests": [
+      "https://maps.google.com/maps"
+    ]
+  },
+  {
+    "width": 390,
+    "mode": "blocked",
+    "seconds": 0.113,
+    "status": "",
+    "googleRequests": [
+      "https://maps.google.com/maps"
+    ]
+  }
+]

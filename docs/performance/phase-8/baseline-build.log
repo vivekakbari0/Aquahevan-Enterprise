@@ -1,0 +1,25 @@
+
+> aquahevan-enterprise@1.0.0 build
+> vite build && vite build --ssr src/entry-server.jsx --outDir node_modules/.cache/aquahevan-ssr --emptyOutDir && node scripts/prerender.mjs
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1863 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         1.13 kB │ gzip:  0.59 kB
+dist/assets/index-BF_2MUQO.css         93.42 kB │ gzip: 18.33 kB
+dist/assets/InquiryModal-DfwCP2Gc.js    1.68 kB │ gzip:  0.84 kB
+dist/assets/ProductModal-BUfKYaA7.js    5.23 kB │ gzip:  2.03 kB
+dist/assets/homeMotion-BjiFzzF6.js    120.60 kB │ gzip: 47.45 kB
+dist/assets/index-BWpntQJx.js         304.05 kB │ gzip: 89.75 kB
+✓ built in 1.63s
+vite v6.4.6 building SSR bundle for production...
+transforming...
+✓ 35 modules transformed.
+rendering chunks...
+node_modules/.cache/aquahevan-ssr/assets/InquiryModal-B_cTB7Ng.js    2.93 kB
+node_modules/.cache/aquahevan-ssr/assets/ProductModal-DlzQuYgd.js    7.84 kB
+node_modules/.cache/aquahevan-ssr/assets/homeMotion-BU0Sirdn.js      8.86 kB
+node_modules/.cache/aquahevan-ssr/entry-server.js                  120.71 kB
+✓ built in 321ms
