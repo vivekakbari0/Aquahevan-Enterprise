@@ -2,7 +2,7 @@ import { avifSources, hardwareSizes, responsiveImage } from '../data/responsiveI
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { catalogues } from '../data/catalogues';
 import { whatsappLink } from '../data/companyData';
-import { masterpieceLogo } from '../data/masterpiece';
+import { masterpieceLogo } from '../data/masterpieceBrand';
 import '../styles/masterpiece-showroom.css';
 
 const hero = '/images/masterpiece/mortise-door-handle-9015.webp';

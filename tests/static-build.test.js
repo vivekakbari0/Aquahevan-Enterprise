@@ -164,3 +164,20 @@ test('prerenders the Contact map on demand with independent directions', async (
   assert.ok(html.includes(companyInfo.mapUrl));
   assert.doesNotMatch(html, /<iframe\b|rel="(?:preconnect|prefetch)"[^>]*google/i);
 });
+
+test('direct URLs load their own page family and critical CSS from the document head', async () => {
+  for (const [route, family] of [
+    ['index', 'Home'], ['products', 'Products'], ['catalogue', 'Catalogue'],
+    ['about', 'About'], ['manufacturing', 'About'], ['contact', 'Contact'],
+    ...Object.values(pages).filter(page => page.category).map(page => [page.path.slice(1), 'Products']),
+  ]) {
+    const head = (await readFile(`dist/${route}.html`, 'utf8')).split('</head>')[0];
+    const entries = [...head.matchAll(/<script type="module" crossorigin src="([^"]+)"/g)];
+    assert.equal(entries.length, 1, route);
+    assert.ok(entries[0][1].startsWith(`/assets/${family}-`), route);
+    const styles = [...head.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)"/g)];
+    assert.ok(styles.length > 0, route);
+    for (const [, asset] of [...entries, ...styles]) await readFile(`dist${asset}`);
+    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:ProductModal|InquiryModal|homeMotion|MasterpieceProfile)-/);
+  }
+});

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { companyInfo, whatsappLink } from '../data/companyData';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpiece';
+import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { pages } from '../data/pages';
 import '../styles/corporate.css';
 

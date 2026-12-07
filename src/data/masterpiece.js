@@ -1,7 +1,6 @@
 import catalogue from './masterpieceCatalogue.json' with { type: 'json' };
 
-export const masterpieceProductsHref = '/products?brand=masterpiece';
-export const masterpieceLogo = '/images/masterpiece/masterpiece-logo.webp';
+export { masterpieceLogo, masterpieceProductsHref } from './masterpieceBrand.js';
 
 export const masterpieceProducts = catalogue.map((item) => ({
   ...item,

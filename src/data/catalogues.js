@@ -1,4 +1,4 @@
-import { masterpieceLogo } from './masterpiece.js';
+import { masterpieceLogo } from './masterpieceBrand.js';
 
 const drive = 'https://drive.google.com';
 

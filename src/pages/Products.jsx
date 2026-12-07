@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { productsData } from '../data/productsData';
 import { whatsappLink } from '../data/companyData';
-import { masterpieceProductsHref } from '../data/masterpiece';
+import { masterpieceProductsHref } from '../data/masterpieceBrand';
 import { categoryPages, pages } from '../data/pages';
 import { MasterpieceShowroomHero, MasterpieceShowroomStory } from '../components/MasterpieceShowroom';
 import ProductCard from '../components/ProductCard';

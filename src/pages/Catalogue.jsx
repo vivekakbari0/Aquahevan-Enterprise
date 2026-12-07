@@ -1,3 +1,5 @@
+import '../styles/showroom.css';
+import '../styles/catalogue.css';
 import { coverSizes, responsiveImage } from '../data/responsiveImages';
 import { Download } from 'lucide-react';
 import { catalogues } from '../data/catalogues';

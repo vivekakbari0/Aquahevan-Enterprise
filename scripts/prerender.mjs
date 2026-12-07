@@ -1,8 +1,41 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { companyInfo, notFoundPage, pages, pageTitle, render } from '../node_modules/.cache/aquahevan-ssr/entry-server.js';
+import { companyInfo, notFoundPage, pages, pageTitle, render, routeComponent } from '../node_modules/.cache/aquahevan-ssr/entry-server.js';
 
 const template = await readFile('dist/index.html', 'utf8');
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+
+async function entryHead(page) {
+  const name = routeComponent(page);
+  const entry = manifest[name ? `src/entries/${name}.jsx` : 'index.html'];
+  const dependencies = new Set();
+  function visit(chunk) {
+    for (const key of chunk.imports || []) {
+      if (dependencies.has(key)) continue;
+      visit(manifest[key]);
+      dependencies.add(key);
+    }
+  }
+  visit(entry);
+  const imports = [...dependencies].map(key => manifest[key]);
+  const css = new Set([...imports, entry].flatMap(chunk => chunk.css || []));
+  // The small corporate stylesheet fits in the document and avoids an extra
+  // render-blocking request alongside the two Phase 3 font preloads.
+  const corporate = name === 'About';
+  const priority = corporate ? ' fetchpriority="low"' : '';
+  const styles = await Promise.all([...css].map(async file => {
+    if (corporate && entry.css?.includes(file)) {
+      return `<style>${await readFile('dist/' + file, 'utf8')}</style>`;
+    }
+    return `<link rel="stylesheet" crossorigin href="/${file}">`;
+  }));
+  return [
+    ...styles,
+    ...imports.map(chunk => `<link rel="modulepreload" crossorigin href="/${chunk.file}"${priority}>`),
+    `<script type="module" crossorigin src="/${entry.file}"${priority}></script>`,
+  ].join('\n    ');
+}
+
 const homepage = companyInfo.website + '/';
 const logo = new URL('/assets/brand/aquahevan-logo.png', homepage).href;
 const businessId = homepage + '#business';
@@ -78,7 +111,10 @@ function renderHead(page) {
 
 for (const page of [...Object.values(pages), notFoundPage]) {
   const file = page.path === '/' ? 'dist/index.html' : `dist${page.path}.html`;
+  const assets = await entryHead(page);
   const markup = template
+    .replace(/<script type="module" crossorigin src="[^"]+"><\/script>|<link rel="(?:modulepreload|stylesheet)" crossorigin href="[^"]+">/g, '')
+    .replace('</head>', () => assets + '\n  </head>')
     .replace(/<title>.*?<\/title>/, () => renderHead(page))
     .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${render(page)}</div>`);
   if (!markup.includes('data-prerendered="true"') || !markup.includes('<h1')) {

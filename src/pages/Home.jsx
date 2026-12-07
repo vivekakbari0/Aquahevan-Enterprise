@@ -1,3 +1,4 @@
+import '../styles/editorial-home.css';
 import { responsiveImage } from '../data/responsiveImages';
 import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
@@ -5,7 +6,7 @@ import CinematicHero from '../components/home/CinematicHero';
 import CollectionRail from '../components/home/CollectionRail';
 import { useHomeMotion } from '../components/home/useHomeMotion';
 import { companyInfo } from '../data/companyData';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpiece';
+import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 

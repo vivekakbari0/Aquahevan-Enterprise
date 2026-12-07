@@ -1,3 +1,4 @@
+import '../styles/masterpiece.css';
 import { responsiveImage } from '../data/responsiveImages';
 import { useLayoutEffect, useRef } from 'react';
 import {

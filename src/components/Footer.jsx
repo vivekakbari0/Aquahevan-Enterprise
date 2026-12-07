@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpiece';
+import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { companyInfo } from '../data/companyData';
 import { catalogues } from '../data/catalogues';
 import '../styles/buyer-contact.css';

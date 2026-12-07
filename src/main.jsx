@@ -1,37 +1,12 @@
-import React from 'react';
-import { createRoot, hydrateRoot } from 'react-dom/client';
-import App from './App.jsx';
-import ErrorBoundary from './components/ErrorBoundary.jsx';
-import { getPage, pages } from './data/pages.js';
-import './styles/index.css';
-import './styles/luxury-theme.css';
-import './styles/masterpiece.css';
-import './styles/catalogue.css';
-import './styles/responsive.css';
-import './styles/editorial.css';
+import { start } from './start';
+import { getPage, routeComponent } from './data/pages';
 
-const root = document.getElementById('root');
-const hash = window.location.hash.slice(1).toLowerCase();
-const legacyPage = ['home', 'products', 'about', 'contact'].includes(hash) ? pages[hash] : undefined;
-
-if (window.location.pathname === '/' && legacyPage && legacyPage !== pages.home) {
-  window.location.replace(legacyPage.path + window.location.search);
+// Production documents have a build-time entry for their page family.
+if (import.meta.env.DEV) {
+  const pages = import.meta.glob('./pages/*.jsx');
+  const name = routeComponent(getPage(location.pathname));
+  if (name) pages[`./pages/${name}.jsx`]().then(module => start(module.default));
+  else start(null);
 } else {
-  if (window.location.pathname === '/' && legacyPage === pages.home) {
-    window.history.replaceState(null, '', '/' + window.location.search);
-  }
-
-  const app = (
-    <React.StrictMode>
-      <ErrorBoundary>
-        <App page={getPage(window.location.pathname)} />
-      </ErrorBoundary>
-    </React.StrictMode>
-  );
-
-  if (root.dataset.prerendered) {
-    hydrateRoot(root, app);
-  } else {
-    createRoot(root).render(app);
-  }
+  start(null);
 }
