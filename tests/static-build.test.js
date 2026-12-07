@@ -157,3 +157,10 @@ test('prerenders Masterpiece catalogue items only in the existing product archit
   assert.doesNotMatch(homeHtml, /href="\/masterpiece(?:\/|")/);
   assert.ok(!files.some((file) => /^masterpiece(?:\.html$|[\/\\])|\.pdf$/i.test(file)));
 });
+
+test('prerenders the Contact map on demand with independent directions', async () => {
+  const html = await readFile('dist/contact.html', 'utf8');
+  assert.match(html, /Load Interactive Map<\/button>/);
+  assert.ok(html.includes(companyInfo.mapUrl));
+  assert.doesNotMatch(html, /<iframe\b|rel="(?:preconnect|prefetch)"[^>]*google/i);
+});

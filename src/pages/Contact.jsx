@@ -1,7 +1,34 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
 import { companyInfo } from '../data/companyData';
 import { pages } from '../data/pages';
 import BuyerEnquiryForm from '../components/BuyerEnquiryForm';
+
+function OfficeMap() {
+  const [status, setStatus] = useState('idle');
+  const frame = useRef(null);
+
+  useEffect(() => {
+    if (status !== 'loading') return;
+    frame.current?.focus({ preventScroll: true });
+    const timer = window.setTimeout(() => setStatus('slow'), 12000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  return (
+    <div className="office-map">
+      {status === 'idle' ? <div className="office-map-cover">
+        <MapPin size={32} aria-hidden="true" />
+        <strong>{companyInfo.name}</strong>
+        <button className="buyer-button" type="button" onClick={() => setStatus('loading')}>Load Interactive Map</button>
+      </div> : <iframe ref={frame} title="Aquahevan Enterprise location on Google Maps"
+        src={companyInfo.mapEmbedUrl} referrerPolicy="no-referrer-when-downgrade"
+        onLoad={() => setStatus('loaded')} onError={() => setStatus('error')} />}
+      <span role="status" className="office-map-status">{status === 'loading' ? 'Loading map…'
+        : status === 'slow' || status === 'error' ? 'Map unavailable or slow? Use Get Directions.' : ''}</span>
+    </div>
+  );
+}
 
 export default function Contact() {
   return (
@@ -47,9 +74,9 @@ export default function Contact() {
           <p className="buyer-kicker">Find us</p>
           <h2 id="buyer-location-title">Visit us in Dared.</h2>
           <p>{companyInfo.fullAddress}</p>
-          <a className="buyer-link" href={companyInfo.mapUrl} target="_blank" rel="noopener noreferrer">Open Google Maps <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="buyer-link" href={companyInfo.mapUrl} target="_blank" rel="noopener noreferrer">Get Directions <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
-        <iframe title="Aquahevan Enterprise location on Google Maps" src={companyInfo.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <OfficeMap />
       </section>
     </div>
   );
