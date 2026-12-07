@@ -1,0 +1,172 @@
+{
+  "_BuyerEnquiryForm-CWFW8FLg.js": {
+    "file": "assets/BuyerEnquiryForm-CWFW8FLg.js",
+    "name": "BuyerEnquiryForm",
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_inquiryService-edsyPg1K.js",
+      "_products-data-DA5xR2Q5.js"
+    ]
+  },
+  "_inquiryService-edsyPg1K.js": {
+    "file": "assets/inquiryService-edsyPg1K.js",
+    "name": "inquiryService",
+    "imports": [
+      "_shell-BGtw1VML.js"
+    ]
+  },
+  "_products-data-DA5xR2Q5.js": {
+    "file": "assets/products-data-DA5xR2Q5.js",
+    "name": "products-data"
+  },
+  "_responsiveImages-CDc5jT0k.js": {
+    "file": "assets/responsiveImages-CDc5jT0k.js",
+    "name": "responsiveImages"
+  },
+  "_shell-94_bFaVw.css": {
+    "file": "assets/shell-94_bFaVw.css",
+    "src": "_shell-94_bFaVw.css"
+  },
+  "_shell-BGtw1VML.js": {
+    "file": "assets/shell-BGtw1VML.js",
+    "name": "shell",
+    "dynamicImports": [
+      "src/components/MasterpieceProfile.jsx",
+      "src/components/ProductModal.jsx",
+      "src/components/InquiryModal.jsx"
+    ],
+    "css": [
+      "assets/shell-94_bFaVw.css"
+    ]
+  },
+  "_showroom-DOPEGc3z.css": {
+    "file": "assets/showroom-DOPEGc3z.css",
+    "src": "_showroom-DOPEGc3z.css"
+  },
+  "index.html": {
+    "file": "assets/index-6oKXFDXx.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js"
+    ]
+  },
+  "src/components/InquiryModal.jsx": {
+    "file": "assets/InquiryModal-rbM15AZ5.js",
+    "name": "InquiryModal",
+    "src": "src/components/InquiryModal.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_BuyerEnquiryForm-CWFW8FLg.js",
+      "_inquiryService-edsyPg1K.js",
+      "_products-data-DA5xR2Q5.js"
+    ]
+  },
+  "src/components/MasterpieceProfile.jsx": {
+    "file": "assets/MasterpieceProfile-BcdKwPOK.js",
+    "name": "MasterpieceProfile",
+    "src": "src/components/MasterpieceProfile.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_responsiveImages-CDc5jT0k.js",
+      "_products-data-DA5xR2Q5.js"
+    ],
+    "css": [
+      "assets/MasterpieceProfile-6MW3H7CW.css"
+    ]
+  },
+  "src/components/ProductModal.jsx": {
+    "file": "assets/ProductModal-C7ve40w5.js",
+    "name": "ProductModal",
+    "src": "src/components/ProductModal.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_responsiveImages-CDc5jT0k.js",
+      "_products-data-DA5xR2Q5.js",
+      "_inquiryService-edsyPg1K.js"
+    ],
+    "css": [
+      "assets/showroom-DOPEGc3z.css"
+    ]
+  },
+  "src/components/home/homeMotion.js": {
+    "file": "assets/homeMotion-BjiFzzF6.js",
+    "name": "homeMotion",
+    "src": "src/components/home/homeMotion.js",
+    "isDynamicEntry": true
+  },
+  "src/entries/About.jsx": {
+    "file": "assets/About-Dy_h8b_G.js",
+    "name": "About",
+    "src": "src/entries/About.jsx",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js"
+    ],
+    "css": [
+      "assets/About-C6FT-pr-.css"
+    ]
+  },
+  "src/entries/Catalogue.jsx": {
+    "file": "assets/Catalogue-w9Fvoe77.js",
+    "name": "Catalogue",
+    "src": "src/entries/Catalogue.jsx",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_responsiveImages-CDc5jT0k.js"
+    ],
+    "css": [
+      "assets/Catalogue-DlUMT8Kl.css",
+      "assets/showroom-DOPEGc3z.css"
+    ]
+  },
+  "src/entries/Contact.jsx": {
+    "file": "assets/Contact-DwebMPsk.js",
+    "name": "Contact",
+    "src": "src/entries/Contact.jsx",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_BuyerEnquiryForm-CWFW8FLg.js",
+      "_inquiryService-edsyPg1K.js",
+      "_products-data-DA5xR2Q5.js"
+    ]
+  },
+  "src/entries/Home.jsx": {
+    "file": "assets/Home-wwyzz9wX.js",
+    "name": "Home",
+    "src": "src/entries/Home.jsx",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_responsiveImages-CDc5jT0k.js",
+      "_products-data-DA5xR2Q5.js"
+    ],
+    "dynamicImports": [
+      "src/components/home/homeMotion.js"
+    ],
+    "css": [
+      "assets/Home-B0I384xG.css"
+    ]
+  },
+  "src/entries/Products.jsx": {
+    "file": "assets/Products-XyLbr47b.js",
+    "name": "Products",
+    "src": "src/entries/Products.jsx",
+    "isEntry": true,
+    "imports": [
+      "_shell-BGtw1VML.js",
+      "_products-data-DA5xR2Q5.js",
+      "_responsiveImages-CDc5jT0k.js"
+    ],
+    "css": [
+      "assets/Products-CWVH-QB5.css",
+      "assets/showroom-DOPEGc3z.css"
+    ]
+  }
+}
