@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "before",
+    "scenario": "hover-click",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9077,
+    "delivery": "navigational-prefetch"
+  },
+  {
+    "phase": "before",
+    "scenario": "focus-click",
+    "prefetchRequests": 0,
+    "prefetchBodyBytes": 0,
+    "delivery": ""
+  },
+  {
+    "phase": "before",
+    "scenario": "abandoned",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9077,
+    "delivery": ""
+  },
+  {
+    "phase": "before",
+    "scenario": "save-data",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9077,
+    "delivery": ""
+  },
+  {
+    "phase": "before",
+    "scenario": "slow-network",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9077,
+    "delivery": ""
+  },
+  {
+    "phase": "after",
+    "scenario": "hover-click",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9443,
+    "delivery": "navigational-prefetch"
+  },
+  {
+    "phase": "after",
+    "scenario": "focus-click",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9443,
+    "delivery": "navigational-prefetch"
+  },
+  {
+    "phase": "after",
+    "scenario": "abandoned",
+    "prefetchRequests": 1,
+    "prefetchBodyBytes": 9443,
+    "delivery": ""
+  },
+  {
+    "phase": "after",
+    "scenario": "save-data",
+    "prefetchRequests": 0,
+    "prefetchBodyBytes": 0,
+    "delivery": ""
+  },
+  {
+    "phase": "after",
+    "scenario": "slow-network",
+    "prefetchRequests": 0,
+    "prefetchBodyBytes": 0,
+    "delivery": ""
+  }
+]
