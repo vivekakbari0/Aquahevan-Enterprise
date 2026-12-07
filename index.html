@@ -31,6 +31,7 @@
           const link = document.createElement('a');
           link.id = 'entry-retry';
           link.className = 'buyer-button';
+          Object.assign(link.style, { position: 'fixed', top: '1rem', left: '1rem', zIndex: '2147483647' });
           link.href = location.href;
           link.textContent = 'Reload to enable page controls';
           link.onclick = function (e) { e.preventDefault(); location.reload(); };
