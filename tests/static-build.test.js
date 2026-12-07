@@ -181,3 +181,16 @@ test('direct URLs load their own page family and critical CSS from the document 
     assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:ProductModal|InquiryModal|homeMotion|MasterpieceProfile)-/);
   }
 });
+
+test('immutable policy covers fingerprinted build scripts and styles only', async () => {
+  const { headers } = JSON.parse(await readFile('vercel.json'));
+  const immutable = headers.filter(rule => rule.headers.some(h => h.value.includes('immutable')));
+  assert.equal(immutable.length, 1);
+  const source = immutable[0].source;
+  assert.ok(source.startsWith('/assets/:file('));
+  const match = new RegExp('^/assets/' + source.slice('/assets/:file('.length, -1) + '$');
+  const files = await readdir('dist/assets');
+  for (const file of files.filter(f => /\.(js|css)$/.test(f))) assert.ok(match.test('/assets/' + file), file);
+  for (const file of await readdir('public', {recursive: true})) assert.ok(!match.test('/' + file), file);
+  for (const path of ['/products', '/assets/main.js', '/sitemap.xml', '/robots.txt']) assert.ok(!match.test(path));
+});

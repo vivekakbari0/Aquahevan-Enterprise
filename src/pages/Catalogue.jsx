@@ -1,3 +1,4 @@
+import { masterpieceLogoSrcSet } from '../data/masterpieceBrand';
 import '../styles/showroom.css';
 import '../styles/catalogue.css';
 import { coverSizes, responsiveImage } from '../data/responsiveImages';
@@ -27,7 +28,7 @@ export default function Catalogue() {
                   <p>{subtitle}</p>
                 </div>
                 <div className={`catalogue-brand-mark catalogue-brand-mark-${id}`}>
-                  <img src={logo} alt="" width="96" height="40" decoding="async" />
+                  <img src={logo} srcSet={id === 'masterpiece' ? masterpieceLogoSrcSet : undefined} sizes={id === 'masterpiece' ? '96px' : undefined} alt="" width="96" height="40" decoding="async" />
                 </div>
               </div>
 

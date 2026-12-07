@@ -19,13 +19,26 @@
     <link rel="preload" href="/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2" as="font" type="font/woff2" crossorigin />
 
-    <script type="speculationrules">
-      {
-        "prefetch": [{
-          "where": { "selector_matches": ".desktop-nav .nav-link:not([aria-current])" },
-          "eagerness": "moderate"
-        }]
-      }
+
+    <script>
+      // A tab may still reference an entry from a previous deployment.
+      // Offer a fresh document without automatically reloading or losing input.
+      document.addEventListener('error', function (event) {
+        const entry = event.target;
+        if (entry.tagName !== 'SCRIPT' || entry.type !== 'module' || !entry.src) return;
+        function showRetry() {
+          if (document.getElementById('entry-retry')) return;
+          const link = document.createElement('a');
+          link.id = 'entry-retry';
+          link.className = 'buyer-button';
+          link.href = location.href;
+          link.textContent = 'Reload to enable page controls';
+          link.onclick = function (e) { e.preventDefault(); location.reload(); };
+          document.body.prepend(link);
+        }
+        if (document.body) showRetry();
+        else document.addEventListener('DOMContentLoaded', showRetry, { once: true });
+      }, true);
     </script>
   </head>
 

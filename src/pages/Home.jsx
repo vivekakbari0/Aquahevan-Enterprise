@@ -6,7 +6,7 @@ import CinematicHero from '../components/home/CinematicHero';
 import CollectionRail from '../components/home/CollectionRail';
 import { useHomeMotion } from '../components/home/useHomeMotion';
 import { companyInfo } from '../data/companyData';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
+import { masterpieceLogoSrcSet, masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 
@@ -65,7 +65,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
               <span className="editorial-motion-rule" data-motion-rule aria-hidden="true" />
             </article>
             <article className="editorial-brand-row" data-motion-group>
-              <img className="editorial-brand-mark" src={masterpieceLogo} alt="" width="385" height="161" fetchPriority="low" />
+              <img className="editorial-brand-mark" src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="clamp(100px, 9.6vw, 138px)" alt="" width="385" height="161" fetchPriority="low" />
               <div><h3 data-motion-reveal>Masterpiece</h3><p data-motion-reveal>Architectural hardware and bathroom accessories from Masterpiece.</p>
                 <button type="button" className="editorial-text-link" aria-haspopup="dialog" onClick={(event) => onOpenMasterpiece(event.currentTarget)}>
                   <Eye size={17} aria-hidden="true" /> View Masterpiece Profile

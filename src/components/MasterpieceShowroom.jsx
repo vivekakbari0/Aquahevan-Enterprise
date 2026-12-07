@@ -2,7 +2,7 @@ import { avifSources, hardwareSizes, responsiveImage } from '../data/responsiveI
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react';
 import { catalogues } from '../data/catalogues';
 import { whatsappLink } from '../data/companyData';
-import { masterpieceLogo } from '../data/masterpieceBrand';
+import { masterpieceLogoSrcSet, masterpieceLogo } from '../data/masterpieceBrand';
 import '../styles/masterpiece-showroom.css';
 
 const hero = '/images/masterpiece/mortise-door-handle-9015.webp';
@@ -23,7 +23,7 @@ export function MasterpieceShowroomHero({ heading, onInquire }) {
   return (
     <header className="masterpiece-showroom-hero showroom-wrap">
       <div>
-        <img className="masterpiece-showroom-logo" src={masterpieceLogo} width="385" height="161" alt="Masterpiece" />
+        <img className="masterpiece-showroom-logo" src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="clamp(104px, 12vw, 144px)" width="385" height="161" alt="Masterpiece" />
         <h1>{heading || 'Masterpiece Architectural Hardware'}</h1>
         <p>Door furniture, cabinet handles and bathroom details from the Masterpiece catalogue. Explore the range with Aquahevan Enterprise in Jamnagar.</p>
         <div className="showroom-actions">

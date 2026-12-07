@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
+import { masterpieceLogoSrcSet, masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { companyInfo } from '../data/companyData';
 import { catalogues } from '../data/catalogues';
 import '../styles/buyer-contact.css';
@@ -49,7 +49,7 @@ export default function Footer() {
             <a href={pages.home.path} className="editorial-footer-logo" aria-label="Aquahevan Enterprise home">
               <img src="/assets/brand/aquahevan-logo-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async" />
             </a>
-            <a className="buyer-footer-masterpiece" href={masterpieceProductsHref}><img src={masterpieceLogo} width="385" height="161" alt="Masterpiece collections" loading="lazy" decoding="async" /></a>
+            <a className="buyer-footer-masterpiece" href={masterpieceProductsHref}><img src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="91px" width="385" height="161" alt="Masterpiece collections" loading="lazy" decoding="async" /></a>
             <p>Aquahevan Enterprise</p>
             <p>Bathroom fittings manufacturing and wholesale in Jamnagar, Gujarat.</p>
           </div>

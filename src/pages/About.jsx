@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { companyInfo, whatsappLink } from '../data/companyData';
-import { masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
+import { masterpieceLogoSrcSet, masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
 import { pages } from '../data/pages';
 import '../styles/corporate.css';
 
@@ -72,7 +72,7 @@ export default function About({ onInquire, manufacturing = false }) {
               <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
             </section>
             <section>
-              <img className="corporate-mark" src={masterpieceLogo} alt="Masterpiece" width="96" height="48" loading="lazy" />
+              <img className="corporate-mark" src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="96px" alt="Masterpiece" width="96" height="48" loading="lazy" />
               <h3>Architectural and brass hardware</h3>
               <p>Masterpiece is a separate brand in our supply portfolio. Enquire about architectural hardware, brass door fittings and bathroom accessories from its collection.</p>
               <a className="corporate-link" href={masterpieceProductsHref}>Browse Masterpiece products <ArrowUpRight size={15} aria-hidden="true" /></a>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { enableNavigationIntent } from './utils/navigationIntent';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -9,6 +10,8 @@ import './styles/responsive.css';
 import './styles/editorial.css';
 
 export function start(Page) {
+  if (document.readyState === "complete") enableNavigationIntent();
+  else window.addEventListener("load", enableNavigationIntent, { once: true });
   const root = document.getElementById('root');
   const hash = window.location.hash.slice(1).toLowerCase();
   const legacyPage = ['home', 'products', 'about', 'contact'].includes(hash) ? pages[hash] : undefined;

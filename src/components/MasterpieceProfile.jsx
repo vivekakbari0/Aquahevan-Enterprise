@@ -1,3 +1,4 @@
+import { masterpieceLogoSrcSet } from '../data/masterpieceBrand';
 import '../styles/masterpiece.css';
 import { responsiveImage } from '../data/responsiveImages';
 import { useLayoutEffect, useRef } from 'react';
@@ -78,7 +79,7 @@ export default function MasterpieceProfile({ opener, onClose }) {
     >
       <div className="masterpiece-profile-shell">
         <header className="masterpiece-profile-header">
-          <img src={masterpieceLogo} alt="Masterpiece" width="385" height="161" />
+          <img src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="96px" alt="Masterpiece" width="385" height="161" />
           <button type="button" ref={closeRef} onClick={onClose} aria-label="Close Masterpiece profile"><X aria-hidden="true" size={22} /></button>
         </header>
 
