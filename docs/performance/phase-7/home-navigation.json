@@ -1,0 +1,156 @@
+[
+ {
+  "phase": "before",
+  "visit": 0,
+  "init": 289.69999999552965,
+  "fcp": 216,
+  "transfer": 374627
+ },
+ {
+  "phase": "before",
+  "visit": 1,
+  "init": 70.29999999701977,
+  "fcp": 72,
+  "transfer": 28320
+ },
+ {
+  "phase": "before",
+  "visit": 2,
+  "init": 69.60000000149012,
+  "fcp": 72,
+  "transfer": 6600
+ },
+ {
+  "phase": "before",
+  "visit": 3,
+  "init": 66.69999999552965,
+  "fcp": 72,
+  "transfer": 6900
+ },
+ {
+  "phase": "before",
+  "visit": 4,
+  "init": 85.90000000596046,
+  "fcp": 100,
+  "transfer": 6600
+ },
+ {
+  "phase": "before",
+  "visit": 5,
+  "init": 74.39999999850988,
+  "fcp": 96,
+  "transfer": 6900
+ },
+ {
+  "phase": "before",
+  "visit": 6,
+  "init": 82,
+  "fcp": 80,
+  "transfer": 6600
+ },
+ {
+  "phase": "before",
+  "visit": 7,
+  "init": 87.5,
+  "fcp": 84,
+  "transfer": 6600
+ },
+ {
+  "phase": "before",
+  "visit": 8,
+  "init": 66.30000000447035,
+  "fcp": 76,
+  "transfer": 6600
+ },
+ {
+  "phase": "before",
+  "visit": 9,
+  "init": 77,
+  "fcp": 64,
+  "transfer": 6900
+ },
+ {
+  "phase": "before",
+  "visit": 10,
+  "init": 78.69999999552965,
+  "fcp": 84,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 0,
+  "init": 306.5,
+  "fcp": 248,
+  "transfer": 374682
+ },
+ {
+  "phase": "after",
+  "visit": 1,
+  "init": 53.100000001490116,
+  "fcp": 68,
+  "transfer": 34403
+ },
+ {
+  "phase": "after",
+  "visit": 2,
+  "init": 65,
+  "fcp": 68,
+  "transfer": 28020
+ },
+ {
+  "phase": "after",
+  "visit": 3,
+  "init": 65.5,
+  "fcp": 68,
+  "transfer": 6900
+ },
+ {
+  "phase": "after",
+  "visit": 4,
+  "init": 52.79999999701977,
+  "fcp": 56,
+  "transfer": 6900
+ },
+ {
+  "phase": "after",
+  "visit": 5,
+  "init": 47.70000000298023,
+  "fcp": 56,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 6,
+  "init": 96.39999999850988,
+  "fcp": 92,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 7,
+  "init": 68.29999999701977,
+  "fcp": 64,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 8,
+  "init": 55.100000001490116,
+  "fcp": 60,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 9,
+  "init": 81.79999999701977,
+  "fcp": 60,
+  "transfer": 6600
+ },
+ {
+  "phase": "after",
+  "visit": 10,
+  "init": 83.60000000149012,
+  "fcp": 68,
+  "transfer": 6900
+ }
+]
