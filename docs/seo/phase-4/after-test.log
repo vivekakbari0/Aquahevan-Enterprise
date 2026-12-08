@@ -1,0 +1,32 @@
+
+> aquahevan-enterprise@1.0.0 test
+> node --test tests/*.test.js
+
+✔ mobile showcase scroll work follows proximity and cannot resume after cleanup (5.145453ms)
+✔ sends the Web3Forms JSON contract and normalizes both Indian mobile formats (21.302966ms)
+✔ supports international numbers and omits blank optional fields (0.39499ms)
+✔ rejects invalid details, a checked honeypot, and missing configuration without a request (0.215852ms)
+✔ prevents overlapping requests and unlocks after failure (0.460698ms)
+✔ requires a positive API response and distinguishes provider and network errors (3.520607ms)
+✔ prefills a WhatsApp inquiry with the entered details on the official number (1.285635ms)
+✔ carries optional B2B fields and product identifiers through email and WhatsApp (0.896119ms)
+✔ repository guard blocks staged records and finds records removed before a branch tip (168.274966ms)
+✔ Vercel uses the full build and maps each non-homepage URL to its prerendered HTML (5.896424ms)
+✔ serves ten prerendered public URLs with canonical metadata and consistent contacts (90.261877ms)
+✔ publishes the catalogue page with original covers and direct Drive download links (3.026909ms)
+✔ publishes both homepage brand marks outside reveal targets and without lazy loading (1.344968ms)
+✔ prerenders one original shower across three cinematic chapters with a static heading and collection link (0.637452ms)
+✔ excludes records, secrets and retired backend code from the static artifact (7.622335ms)
+✔ prerenders Masterpiece catalogue items only in the existing product architecture (3.60927ms)
+✔ prerenders the Contact map on demand with independent directions (0.504874ms)
+✔ direct URLs load their own page family and critical CSS from the document head (3.755377ms)
+✔ immutable policy covers fingerprinted build scripts and styles only (3.130794ms)
+✔ prerenders distinct buyer guidance after product browsing and preserves catalogue provenance (1.023448ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.247981

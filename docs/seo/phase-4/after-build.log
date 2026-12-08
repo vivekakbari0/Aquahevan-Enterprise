@@ -1,0 +1,44 @@
+
+> aquahevan-enterprise@1.0.0 build
+> vite build && vite build --ssr src/entry-server.jsx --outDir node_modules/.cache/aquahevan-ssr --emptyOutDir && node scripts/prerender.mjs
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1875 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                2.23 kB │ gzip:  1.05 kB
+dist/.vite/manifest.json                       4.45 kB │ gzip:  0.79 kB
+dist/assets/Catalogue-DlUMT8Kl.css             2.25 kB │ gzip:  0.86 kB
+dist/assets/Products-CWVH-QB5.css              2.40 kB │ gzip:  0.80 kB
+dist/assets/About-C6FT-pr-.css                 4.48 kB │ gzip:  1.47 kB
+dist/assets/MasterpieceProfile-6MW3H7CW.css    5.84 kB │ gzip:  1.54 kB
+dist/assets/showroom-BoUyOSlB.css              9.78 kB │ gzip:  2.59 kB
+dist/assets/Home-B0I384xG.css                 15.73 kB │ gzip:  3.85 kB
+dist/assets/shell-94_bFaVw.css                60.94 kB │ gzip: 12.10 kB
+dist/assets/index-DG1kc4g_.js                  0.76 kB │ gzip:  0.44 kB
+dist/assets/InquiryModal-B2-6piAD.js           1.80 kB │ gzip:  0.90 kB
+dist/assets/Catalogue-ChzL7e0G.js              3.71 kB │ gzip:  1.46 kB
+dist/assets/Contact-COwx8sH1.js                3.95 kB │ gzip:  1.40 kB
+dist/assets/inquiryService-B541FQlH.js         3.96 kB │ gzip:  1.85 kB
+dist/assets/ProductModal-BjPVlgOL.js           4.63 kB │ gzip:  1.88 kB
+dist/assets/BuyerEnquiryForm-ofelz3Lj.js       5.53 kB │ gzip:  2.64 kB
+dist/assets/responsiveImages-CDc5jT0k.js       6.18 kB │ gzip:  1.71 kB
+dist/assets/MasterpieceProfile-BaM01KnO.js     7.86 kB │ gzip:  2.87 kB
+dist/assets/About-D4bczDaI.js                  8.43 kB │ gzip:  2.55 kB
+dist/assets/Products-CvOjy8sl.js              13.46 kB │ gzip:  4.52 kB
+dist/assets/Home-CdOkUKtF.js                  13.99 kB │ gzip:  4.03 kB
+dist/assets/products-data-DA5xR2Q5.js         17.48 kB │ gzip:  3.93 kB
+dist/assets/homeMotion-CstLoi8i.js           120.88 kB │ gzip: 47.51 kB
+dist/assets/shell-6totxGi5.js                237.83 kB │ gzip: 73.54 kB
+✓ built in 1.50s
+vite v6.4.6 building SSR bundle for production...
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+node_modules/.cache/aquahevan-ssr/assets/InquiryModal-B_cTB7Ng.js          2.93 kB
+node_modules/.cache/aquahevan-ssr/assets/ProductModal-TO7SZ-cd.js          7.89 kB
+node_modules/.cache/aquahevan-ssr/assets/homeMotion-CV04PxdH.js            9.41 kB
+node_modules/.cache/aquahevan-ssr/assets/MasterpieceProfile-BcbYD7aG.js   12.19 kB
+node_modules/.cache/aquahevan-ssr/entry-server.js                        139.95 kB
+✓ built in 261ms

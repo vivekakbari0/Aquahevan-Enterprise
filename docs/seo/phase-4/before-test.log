@@ -1,0 +1,31 @@
+
+> aquahevan-enterprise@1.0.0 test
+> node --test tests/*.test.js
+
+✔ mobile showcase scroll work follows proximity and cannot resume after cleanup (2.126352ms)
+✔ sends the Web3Forms JSON contract and normalizes both Indian mobile formats (19.145541ms)
+✔ supports international numbers and omits blank optional fields (0.63071ms)
+✔ rejects invalid details, a checked honeypot, and missing configuration without a request (0.38199ms)
+✔ prevents overlapping requests and unlocks after failure (0.806693ms)
+✔ requires a positive API response and distinguishes provider and network errors (3.567482ms)
+✔ prefills a WhatsApp inquiry with the entered details on the official number (0.233448ms)
+✔ carries optional B2B fields and product identifiers through email and WhatsApp (0.468949ms)
+✔ repository guard blocks staged records and finds records removed before a branch tip (162.97373ms)
+✔ Vercel uses the full build and maps each non-homepage URL to its prerendered HTML (5.931869ms)
+✔ serves ten prerendered public URLs with canonical metadata and consistent contacts (96.091069ms)
+✔ publishes the catalogue page with original covers and direct Drive download links (6.223634ms)
+✔ publishes both homepage brand marks outside reveal targets and without lazy loading (2.491657ms)
+✔ prerenders one original shower across three cinematic chapters with a static heading and collection link (0.657391ms)
+✔ excludes records, secrets and retired backend code from the static artifact (8.334804ms)
+✔ prerenders Masterpiece catalogue items only in the existing product architecture (3.596245ms)
+✔ prerenders the Contact map on demand with independent directions (0.564102ms)
+✔ direct URLs load their own page family and critical CSS from the document head (3.903813ms)
+✔ immutable policy covers fingerprinted build scripts and styles only (2.314282ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 531.580616
