@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "schemaValidator": {
+    "codeInputPasses": 9,
+    "homepage": "certificate interruption followed by HTTP 429 robot check; no bypass"
+  },
+  "googleRichResults": {
+    "codeInputPasses": 10,
+    "groups": [
+      "Local businesses",
+      "Organization"
+    ],
+    "nonCriticalIssue": "one Local business issue; exact optional field detail not captured"
+  },
+  "preview": {
+    "deploymentId": 8379001813,
+    "commit": "1f9a1b29210f348c54f83934243e4f873a3ca9e6",
+    "state": "success",
+    "anonymousHTTP": 302,
+    "redirect": "Vercel SSO",
+    "url": "https://aquahevan-enterprise-e46hshix7-vivekakbari0s-projects.vercel.app/"
+  },
+  "testTrustException": "external browser ignore HTTPS errors for workspace trust environment, not production TLS verification"
+}

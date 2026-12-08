@@ -1,0 +1,43 @@
+
+> aquahevan-enterprise@1.0.0 test
+> node --test tests/*.test.js
+
+✔ mobile showcase scroll work follows proximity and cannot resume after cleanup (5.076424ms)
+✔ sends the Web3Forms JSON contract and normalizes both Indian mobile formats (17.103778ms)
+✔ supports international numbers and omits blank optional fields (0.402521ms)
+✔ rejects invalid details, a checked honeypot, and missing configuration without a request (0.214219ms)
+✔ prevents overlapping requests and unlocks after failure (0.493767ms)
+✔ requires a positive API response and distinguishes provider and network errors (3.914871ms)
+✔ prefills a WhatsApp inquiry with the entered details on the official number (0.285847ms)
+✔ carries optional B2B fields and product identifiers through email and WhatsApp (0.454087ms)
+✔ repository guard blocks staged records and finds records removed before a branch tip (164.584894ms)
+✔ Vercel uses the full build and maps each non-homepage URL to its prerendered HTML (6.381421ms)
+✔ serves ten prerendered public URLs with canonical metadata and consistent contacts (90.968631ms)
+✔ publishes the catalogue page with original covers and direct Drive download links (3.024222ms)
+✔ publishes both homepage brand marks outside reveal targets and without lazy loading (0.936117ms)
+✔ prerenders one original shower across three cinematic chapters with a static heading and collection link (0.667385ms)
+✔ excludes records, secrets and retired backend code from the static artifact (7.67439ms)
+✔ prerenders Masterpiece catalogue items only in the existing product architecture (3.744627ms)
+✔ prerenders the Contact map on demand with independent directions (0.442229ms)
+✔ direct URLs load their own page family and critical CSS from the document head (3.962822ms)
+✔ immutable policy covers fingerprinted build scripts and styles only (2.435234ms)
+✔ prerenders distinct buyer guidance after product browsing and preserves catalogue provenance (1.194612ms)
+✔ product cards expose existing catalogue records in server HTML without inventing missing details (1.66849ms)
+✔ all product enquiry payloads retain identity and only existing model references (1.652466ms)
+✔ all ten prerendered schemas share business identity and production entity references (7.505548ms)
+✔ listing schemas mirror visible names without unsupported product or commercial assertions (0.662118ms)
+✔ catalogue documents reference original PDFs without attributing ownership (0.197765ms)
+✔ JSON-LD serialization preserves values while protecting script boundaries (0.156754ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 562.043667
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
