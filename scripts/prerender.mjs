@@ -1,3 +1,4 @@
+import { createPageSchema, serializeSchema } from './structured-data.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { companyInfo, notFoundPage, pages, pageTitle, render, routeComponent } from '../node_modules/.cache/aquahevan-ssr/entry-server.js';
@@ -38,36 +39,6 @@ async function entryHead(page) {
 
 const homepage = companyInfo.website + '/';
 const logo = new URL('/assets/brand/aquahevan-logo.png', homepage).href;
-const businessId = homepage + '#business';
-const websiteId = homepage + '#website';
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Store',
-      '@id': businessId,
-      name: companyInfo.name,
-      url: homepage,
-      image: logo,
-      logo,
-      telephone: companyInfo.phone,
-      email: companyInfo.email,
-      description: pages.home.description,
-      address: { '@type': 'PostalAddress', ...companyInfo.address },
-      hasMap: companyInfo.mapUrl,
-    },
-    {
-      '@type': 'WebSite',
-      '@id': websiteId,
-      name: companyInfo.name,
-      url: homepage,
-      inLanguage: 'en-IN',
-      publisher: { '@id': businessId },
-    },
-  ],
-};
-
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -102,9 +73,7 @@ function renderHead(page) {
     `<meta name="twitter:image" content="${logo}">`,
   );
 
-  if (page === pages.home || page === pages.contact) {
-    meta.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
-  }
+  meta.push(`<script type="application/ld+json">${serializeSchema(createPageSchema(page))}</script>`);
 
   return meta.join('\n    ');
 }
