@@ -1,0 +1,4783 @@
+[
+  {
+    "id": "mp-door-01",
+    "name": "Royal Crest Door Handle",
+    "brand": "MASTERPIECE",
+    "category": "Door Handles",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/Door handle 1.png",
+    "gridAndDialogImage": "/assets/products/Door handle 1.png",
+    "imageAlt": "Royal Crest brass-coloured door lever beside a keyhole plate",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      358,
+      249
+    ],
+    "gridImagePixels": [
+      358,
+      249
+    ],
+    "originalSHA256": "ec3c1870624bad773d0d9426a967b0ea6dc234b5f3ff0fc8a2bd6262fbe0159b",
+    "responsiveVariants": [
+      "images/responsive/Door handle 1-160.webp",
+      "images/responsive/Door handle 1-358.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "No verified catalogue match",
+    "enquiry": {
+      "brand": "MASTERPIECE",
+      "product": "Royal Crest Door Handle",
+      "productId": "mp-door-01",
+      "model": "",
+      "category": "Door Handles"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": true,
+    "verificationStatus": "OWNER IDENTITY/PHOTO REVIEW REQUIRED",
+    "searchDiscoverability": {
+      "id": "mp-door-01",
+      "name": "Royal Crest Door Handle",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/brass-door-handles"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-01",
+    "name": "AquaLux Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0135.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-01.webp",
+    "imageAlt": "AquaLux slim square overhead shower head",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      917,
+      889
+    ],
+    "originalSHA256": "3f4d615689bed2a071b8e185b89256d43effff56fcb4e0953a243956aa012594",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-01-160.webp",
+      "images/responsive/aq-shower-01-320.webp",
+      "images/responsive/aq-shower-01-480.webp",
+      "images/responsive/aq-shower-01-640.webp",
+      "images/responsive/aq-shower-01-917.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaLux Square Overhead Shower",
+      "productId": "aq-shower-01",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-01",
+      "name": "AquaLux Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-02",
+    "name": "AquaCurv Curved Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0136.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-02.webp",
+    "imageAlt": "AquaCurv curved square overhead shower head",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      897,
+      863
+    ],
+    "originalSHA256": "b8a0b6aa952218d01cbe5a53f173e673644f4ad2291aa6fa75ced19ea5a7a666",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-02-160.webp",
+      "images/responsive/aq-shower-02-320.webp",
+      "images/responsive/aq-shower-02-480.webp",
+      "images/responsive/aq-shower-02-640.webp",
+      "images/responsive/aq-shower-02-897.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaCurv Curved Square Overhead Shower",
+      "productId": "aq-shower-02",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-02",
+      "name": "AquaCurv Curved Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-03",
+    "name": "AquaQuad Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0137.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-03.webp",
+    "imageAlt": "AquaQuad square overhead shower head",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      955,
+      917
+    ],
+    "originalSHA256": "cac537a745bad94f19905088d86532c46346a6100a922365d3d82ee8090234f5",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-03-160.webp",
+      "images/responsive/aq-shower-03-320.webp",
+      "images/responsive/aq-shower-03-480.webp",
+      "images/responsive/aq-shower-03-640.webp",
+      "images/responsive/aq-shower-03-955.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaQuad Square Overhead Shower",
+      "productId": "aq-shower-03",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-03",
+      "name": "AquaQuad Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-04",
+    "name": "AquaBox Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0139.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-04.webp",
+    "imageAlt": "AquaBox overhead shower head with a bevelled square rim",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      900,
+      940
+    ],
+    "originalSHA256": "b19ac8de4b6500667106fc83cd97657f0175925f97a52c1ed4115173f0bfc4a3",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-04-153.webp",
+      "images/responsive/aq-shower-04-306.webp",
+      "images/responsive/aq-shower-04-460.webp",
+      "images/responsive/aq-shower-04-613.webp",
+      "images/responsive/aq-shower-04-900.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaBox Square Overhead Shower",
+      "productId": "aq-shower-04",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-04",
+      "name": "AquaBox Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-05",
+    "name": "AquaDual Layric Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0140.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-05.webp",
+    "imageAlt": "AquaDual square overhead shower head with a blue face",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      1075,
+      994
+    ],
+    "originalSHA256": "83ef62a982cbc383691f8e4da2c7401f2e50c4fc9242455fdb8278f3e4a8fbb6",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-05-160.webp",
+      "images/responsive/aq-shower-05-320.webp",
+      "images/responsive/aq-shower-05-480.webp",
+      "images/responsive/aq-shower-05-640.webp",
+      "images/responsive/aq-shower-05-1075.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaDual Layric Square Overhead Shower",
+      "productId": "aq-shower-05",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-05",
+      "name": "AquaDual Layric Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-06",
+    "name": "AquaVortex Square Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0141.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-06.webp",
+    "imageAlt": "AquaVortex square overhead shower head with a spiral spray pattern",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      928,
+      830
+    ],
+    "originalSHA256": "8f0939ccefb91a87ded2874c325cd9aaafb2cfe673fdeadab5692b822e729345",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-06-160.webp",
+      "images/responsive/aq-shower-06-320.webp",
+      "images/responsive/aq-shower-06-480.webp",
+      "images/responsive/aq-shower-06-640.webp",
+      "images/responsive/aq-shower-06-928.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaVortex Square Overhead Shower",
+      "productId": "aq-shower-06",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-06",
+      "name": "AquaVortex Square Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-07",
+    "name": "Aquaselect Round Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0142.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-07.webp",
+    "imageAlt": "Aquaselect round overhead shower head with a bell-shaped profile",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      717,
+      772
+    ],
+    "originalSHA256": "a06fee1c23585f8ffa8b459791b14a4a880b8332f41e666187bb5ea8dbf9b6c4",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-07-149.webp",
+      "images/responsive/aq-shower-07-297.webp",
+      "images/responsive/aq-shower-07-446.webp",
+      "images/responsive/aq-shower-07-594.webp",
+      "images/responsive/aq-shower-07-717.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "Aquaselect Round Overhead Shower",
+      "productId": "aq-shower-07",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-07",
+      "name": "Aquaselect Round Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-shower-08",
+    "name": "AquaRound Round Overhead Shower",
+    "brand": "Aquahevan",
+    "category": "Overhead Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0144.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-shower-08.webp",
+    "imageAlt": "AquaRound round overhead shower head with concentric spray rings",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      981,
+      904
+    ],
+    "originalSHA256": "f1658a382d269fefc4b925a47d8aebb5f55dc80a64747dede3cae9544dee9108",
+    "responsiveVariants": [
+      "images/responsive/aq-shower-08-160.webp",
+      "images/responsive/aq-shower-08-320.webp",
+      "images/responsive/aq-shower-08-480.webp",
+      "images/responsive/aq-shower-08-640.webp",
+      "images/responsive/aq-shower-08-981.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaRound Round Overhead Shower",
+      "productId": "aq-shower-08",
+      "model": "",
+      "category": "Overhead Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-shower-08",
+      "name": "AquaRound Round Overhead Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/overhead-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-hand-01",
+    "name": "AquaPaddle Hand Shower",
+    "brand": "Aquahevan",
+    "category": "Hand Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0107.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-hand-01.webp",
+    "imageAlt": "AquaPaddle rectangular paddle hand shower",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      523,
+      1294
+    ],
+    "originalSHA256": "c8dc60e1c4756525661b0039cf426099e3a9c2b70f8b5dfdf720f436f21c3d3c",
+    "responsiveVariants": [
+      "images/responsive/aq-hand-01-65.webp",
+      "images/responsive/aq-hand-01-129.webp",
+      "images/responsive/aq-hand-01-194.webp",
+      "images/responsive/aq-hand-01-259.webp",
+      "images/responsive/aq-hand-01-388.webp",
+      "images/responsive/aq-hand-01-523.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaPaddle Hand Shower",
+      "productId": "aq-hand-01",
+      "model": "",
+      "category": "Hand Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": true,
+    "verificationStatus": "OWNER IDENTITY/PHOTO REVIEW REQUIRED",
+    "searchDiscoverability": {
+      "id": "aq-hand-01",
+      "name": "AquaPaddle Hand Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/hand-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-hand-02",
+    "name": "AquaSwitch Round Hand Shower",
+    "brand": "Aquahevan",
+    "category": "Hand Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0108.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-hand-02.webp",
+    "imageAlt": "AquaSwitch round hand shower with a selector lever",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      600,
+      1318
+    ],
+    "originalSHA256": "c054c1539e15caf8ccbbb4e5c3114de46008122cc34604441fcf17bb16863eb9",
+    "responsiveVariants": [
+      "images/responsive/aq-hand-02-73.webp",
+      "images/responsive/aq-hand-02-146.webp",
+      "images/responsive/aq-hand-02-219.webp",
+      "images/responsive/aq-hand-02-291.webp",
+      "images/responsive/aq-hand-02-437.webp",
+      "images/responsive/aq-hand-02-600.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaSwitch Round Hand Shower",
+      "productId": "aq-hand-02",
+      "model": "",
+      "category": "Hand Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-hand-02",
+      "name": "AquaSwitch Round Hand Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/hand-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-hand-03",
+    "name": "AquaPanda Round Hand Shower",
+    "brand": "Aquahevan",
+    "category": "Hand Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0109.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-hand-03.webp",
+    "imageAlt": "AquaPanda round hand shower with grouped spray outlets",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      635,
+      1405
+    ],
+    "originalSHA256": "ccd55b9cfbb99115f17433ab060b4fad5471c61173a15973dd376cb574b55abd",
+    "responsiveVariants": [
+      "images/responsive/aq-hand-03-72.webp",
+      "images/responsive/aq-hand-03-145.webp",
+      "images/responsive/aq-hand-03-217.webp",
+      "images/responsive/aq-hand-03-289.webp",
+      "images/responsive/aq-hand-03-434.webp",
+      "images/responsive/aq-hand-03-635.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaPanda Round Hand Shower",
+      "productId": "aq-hand-03",
+      "model": "",
+      "category": "Hand Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": true,
+    "verificationStatus": "OWNER IDENTITY/PHOTO REVIEW REQUIRED",
+    "searchDiscoverability": {
+      "id": "aq-hand-03",
+      "name": "AquaPanda Round Hand Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/hand-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-hand-04",
+    "name": "AquaSlate Square Hand Shower",
+    "brand": "Aquahevan",
+    "category": "Hand Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0113.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-hand-04.webp",
+    "imageAlt": "AquaSlate square hand shower with a charcoal face",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      635,
+      1374
+    ],
+    "originalSHA256": "c4730467152a0d680b508ae21fe1e3af69a9e172db1cff581854efd2624b3a63",
+    "responsiveVariants": [
+      "images/responsive/aq-hand-04-74.webp",
+      "images/responsive/aq-hand-04-148.webp",
+      "images/responsive/aq-hand-04-222.webp",
+      "images/responsive/aq-hand-04-296.webp",
+      "images/responsive/aq-hand-04-444.webp",
+      "images/responsive/aq-hand-04-635.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaSlate Square Hand Shower",
+      "productId": "aq-hand-04",
+      "model": "",
+      "category": "Hand Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-hand-04",
+      "name": "AquaSlate Square Hand Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/hand-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-hand-05",
+    "name": "AquaMassage Round Hand Shower",
+    "brand": "Aquahevan",
+    "category": "Hand Shower",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0116.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-hand-05.webp",
+    "imageAlt": "AquaMassage round hand shower with concentric spray rings",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      695,
+      1361
+    ],
+    "originalSHA256": "7a5ae9a68c56a296f309da2548ded30b5bbf70cc4d53ddabd98b16f4f5f7e0b5",
+    "responsiveVariants": [
+      "images/responsive/aq-hand-05-82.webp",
+      "images/responsive/aq-hand-05-163.webp",
+      "images/responsive/aq-hand-05-245.webp",
+      "images/responsive/aq-hand-05-327.webp",
+      "images/responsive/aq-hand-05-490.webp",
+      "images/responsive/aq-hand-05-695.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaMassage Round Hand Shower",
+      "productId": "aq-hand-05",
+      "model": "",
+      "category": "Hand Shower"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-hand-05",
+      "name": "AquaMassage Round Hand Shower",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/hand-showers"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-01",
+    "name": "AquaSquare Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0103.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-01.webp",
+    "imageAlt": "AquaSquare angular health faucet",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      473,
+      927
+    ],
+    "originalSHA256": "70ecdac8cc2a701abe8b3042da554dd9513fb6502a0578f81e5a9790a76f597f",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-01-82.webp",
+      "images/responsive/aq-faucet-01-163.webp",
+      "images/responsive/aq-faucet-01-245.webp",
+      "images/responsive/aq-faucet-01-327.webp",
+      "images/responsive/aq-faucet-01-473.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaSquare Health Faucet",
+      "productId": "aq-faucet-01",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-01",
+      "name": "AquaSquare Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-02",
+    "name": "AquaDelux Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0119.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-02.webp",
+    "imageAlt": "AquaDelux health faucet with a grey spray face",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      470,
+      822
+    ],
+    "originalSHA256": "0ed42c47a000edb26161b387e8c2407c86cbe0c5a2e5faa4ac0fe45c7febb246",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-02-91.webp",
+      "images/responsive/aq-faucet-02-183.webp",
+      "images/responsive/aq-faucet-02-274.webp",
+      "images/responsive/aq-faucet-02-366.webp",
+      "images/responsive/aq-faucet-02-470.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaDelux Health Faucet",
+      "productId": "aq-faucet-02",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-02",
+      "name": "AquaDelux Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-03",
+    "name": "AquaSlim Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0121.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-03.webp",
+    "imageAlt": "AquaSlim round health faucet with a white lever",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      456,
+      880
+    ],
+    "originalSHA256": "6f6b8b85cb86d092328120fd3d81478cbd90bded1baf4d12425992ccb1960b6a",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-03-83.webp",
+      "images/responsive/aq-faucet-03-166.webp",
+      "images/responsive/aq-faucet-03-249.webp",
+      "images/responsive/aq-faucet-03-332.webp",
+      "images/responsive/aq-faucet-03-456.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaSlim Health Faucet",
+      "productId": "aq-faucet-03",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-03",
+      "name": "AquaSlim Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-04",
+    "name": "AquaPrimium Two-Tone Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0122.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-04.webp",
+    "imageAlt": "AquaPrimium health faucet with a black handle and chrome-coloured head",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      345,
+      873
+    ],
+    "originalSHA256": "fc3b21dab1cc117f054c919a0b0c9f743a11b6f46dc67ba09be2a45108fb8de3",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-04-63.webp",
+      "images/responsive/aq-faucet-04-126.webp",
+      "images/responsive/aq-faucet-04-190.webp",
+      "images/responsive/aq-faucet-04-253.webp",
+      "images/responsive/aq-faucet-04-345.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaPrimium Two-Tone Health Faucet",
+      "productId": "aq-faucet-04",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-04",
+      "name": "AquaPrimium Two-Tone Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-05",
+    "name": "AquaMesh Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0124.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-05.webp",
+    "imageAlt": "AquaMesh health faucet with a T-shaped head and reflective finish",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      481,
+      832
+    ],
+    "originalSHA256": "134cedc5221fa6ff52a5301dad7482a9336efb6099d1aa40baac44ffd62b80c2",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-05-92.webp",
+      "images/responsive/aq-faucet-05-185.webp",
+      "images/responsive/aq-faucet-05-278.webp",
+      "images/responsive/aq-faucet-05-370.webp",
+      "images/responsive/aq-faucet-05-481.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaMesh Health Faucet",
+      "productId": "aq-faucet-05",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-05",
+      "name": "AquaMesh Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-06",
+    "name": "AquaQuad-Noir Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0129.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-06.webp",
+    "imageAlt": "AquaQuad-Noir square health faucet with a black spray face",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      410,
+      802
+    ],
+    "originalSHA256": "2cd88ecd463f75d03b2e01fa021e967af091f71998bca6232785bfe3ec74aa38",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-06-82.webp",
+      "images/responsive/aq-faucet-06-164.webp",
+      "images/responsive/aq-faucet-06-245.webp",
+      "images/responsive/aq-faucet-06-327.webp",
+      "images/responsive/aq-faucet-06-410.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaQuad-Noir Health Faucet",
+      "productId": "aq-faucet-06",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-06",
+      "name": "AquaQuad-Noir Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-07",
+    "name": "AquaCuba Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0130.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-07.webp",
+    "imageAlt": "AquaCuba tapered health faucet with a white spray face",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      467,
+      866
+    ],
+    "originalSHA256": "ea979635ecf54f6793493ff97ad1959dd9a6083b2cbf02f9de6e948e3a27900f",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-07-86.webp",
+      "images/responsive/aq-faucet-07-173.webp",
+      "images/responsive/aq-faucet-07-259.webp",
+      "images/responsive/aq-faucet-07-345.webp",
+      "images/responsive/aq-faucet-07-467.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaCuba Health Faucet",
+      "productId": "aq-faucet-07",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-07",
+      "name": "AquaCuba Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "aq-faucet-08",
+    "name": "AquaCreta Health Faucet",
+    "brand": "Aquahevan",
+    "category": "Health Faucet",
+    "collection": null,
+    "modelReference": null,
+    "description": null,
+    "descriptionStatus": "none; dialog shows generic confirmation guidance",
+    "originalImage": "/assets/products/IMG-20250122-WA0133.jpg",
+    "gridAndDialogImage": "/images/showroom/aq-faucet-08.webp",
+    "imageAlt": "AquaCreta health faucet with concentric spray rings",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1600,
+      1600
+    ],
+    "gridImagePixels": [
+      543,
+      888
+    ],
+    "originalSHA256": "709fdc27a13b6c2ace67551d0c0458490207e170801fe5f69c01c1d55e51adc8",
+    "responsiveVariants": [
+      "images/responsive/aq-faucet-08-98.webp",
+      "images/responsive/aq-faucet-08-196.webp",
+      "images/responsive/aq-faucet-08-294.webp",
+      "images/responsive/aq-faucet-08-391.webp",
+      "images/responsive/aq-faucet-08-543.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Aquahevan listing; general bathroom-fittings manufacturing stated, individual model source unverified",
+    "catalogueReference": "No verified product-to-PDF crosswalk; Waterweg relationship unresolved",
+    "enquiry": {
+      "brand": "Aquahevan",
+      "product": "AquaCreta Health Faucet",
+      "productId": "aq-faucet-08",
+      "model": "",
+      "category": "Health Faucet"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "documented description",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "website identity and original image documented; technical fields unverified",
+    "searchDiscoverability": {
+      "id": "aq-faucet-08",
+      "name": "AquaCreta Health Faucet",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": false,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": false
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/health-faucets"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "No verified technical crosswalk or specification source",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "masterpiece-s-thetic-rose-gold-tumbler-holder",
+    "name": "Rose Gold Tumbler Holder",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "S-Thetic",
+    "modelReference": "ASR003",
+    "description": "A wall-mounted holder that pairs a textured clear tumbler with a rose gold mount.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/s-thetic-rose-gold-tumbler-holder.webp",
+    "gridAndDialogImage": "/images/masterpiece/s-thetic-rose-gold-tumbler-holder.webp",
+    "imageAlt": "S-Thetic rose gold wall mount and textured clear tumbler",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "49661e00982b926df5d1570ee7e317ea735ee85a78d853d6e3130cb144fb7ddf",
+    "responsiveVariants": [
+      "images/responsive/s-thetic-rose-gold-tumbler-holder-160.webp",
+      "images/responsive/s-thetic-rose-gold-tumbler-holder-320.webp",
+      "images/responsive/s-thetic-rose-gold-tumbler-holder-480.webp",
+      "images/responsive/s-thetic-rose-gold-tumbler-holder-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Rose Gold (PVD)"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 7",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "S-Thetic Rose Gold Tumbler Holder (ASR003)",
+      "productId": "masterpiece-s-thetic-rose-gold-tumbler-holder",
+      "model": "ASR003",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-s-thetic-rose-gold-tumbler-holder",
+      "name": "Rose Gold Tumbler Holder",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Rose Gold (PVD)"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-fantatik-black-brass-soap-dish",
+    "name": "Black Brass Soap Dish",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Fantatik",
+    "modelReference": "FPZ002",
+    "description": "A wall-mounted brass soap dish with a shallow rectangular tray.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/fantatik-black-brass-soap-dish.webp",
+    "gridAndDialogImage": "/images/masterpiece/fantatik-black-brass-soap-dish.webp",
+    "imageAlt": "Fantatik black rectangular brass soap dish",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "c3b3bdff916aac9432552338d50fd304b0fc6f1dc4e278addac779ecb1e991c6",
+    "responsiveVariants": [
+      "images/responsive/fantatik-black-brass-soap-dish-160.webp",
+      "images/responsive/fantatik-black-brass-soap-dish-320.webp",
+      "images/responsive/fantatik-black-brass-soap-dish-480.webp",
+      "images/responsive/fantatik-black-brass-soap-dish-640.webp"
+    ],
+    "material": "Brass",
+    "finishes": [
+      "Piano Black (PVD)"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 14",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Fantatik Black Brass Soap Dish (FPZ002)",
+      "productId": "masterpiece-fantatik-black-brass-soap-dish",
+      "model": "FPZ002",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-fantatik-black-brass-soap-dish",
+      "name": "Black Brass Soap Dish",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": true,
+          "after": true
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass",
+      "catalogueFinishes": [
+        "Piano Black (PVD)"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-ikonik-black-gold-robe-hook",
+    "name": "Black & Gold Robe Hook",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Ikonik",
+    "modelReference": "IKG005",
+    "description": "A two-hook robe holder with a black backplate and gold arms.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/ikonik-black-gold-robe-hook.webp",
+    "gridAndDialogImage": "/images/masterpiece/ikonik-black-gold-robe-hook.webp",
+    "imageAlt": "Ikonik black backplate with two gold robe hooks",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "938fd169e614731f8d206c12aa440c4cb8658258b0221630c208fb072040ae70",
+    "responsiveVariants": [
+      "images/responsive/ikonik-black-gold-robe-hook-160.webp",
+      "images/responsive/ikonik-black-gold-robe-hook-320.webp",
+      "images/responsive/ikonik-black-gold-robe-hook-480.webp",
+      "images/responsive/ikonik-black-gold-robe-hook-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Z Black + Gold"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 18",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Ikonik Black & Gold Robe Hook (IKG005)",
+      "productId": "masterpiece-ikonik-black-gold-robe-hook",
+      "model": "IKG005",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-ikonik-black-gold-robe-hook",
+      "name": "Black & Gold Robe Hook",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Z Black + Gold"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-royal-valentine-gold-brass-soap-dish",
+    "name": "Gold Brass Soap Dish",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Royal Valentine",
+    "modelReference": "VPG002",
+    "description": "A gold wall-mounted brass soap dish with an open slatted tray.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/royal-valentine-gold-brass-soap-dish.webp",
+    "gridAndDialogImage": "/images/masterpiece/royal-valentine-gold-brass-soap-dish.webp",
+    "imageAlt": "Royal Valentine gold brass soap dish with slatted tray",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "c84c1b09e4a450a88c04d4f5777ce0cfbed7c53dbc46268f91f1a1ac2b48928a",
+    "responsiveVariants": [
+      "images/responsive/royal-valentine-gold-brass-soap-dish-160.webp",
+      "images/responsive/royal-valentine-gold-brass-soap-dish-320.webp",
+      "images/responsive/royal-valentine-gold-brass-soap-dish-480.webp",
+      "images/responsive/royal-valentine-gold-brass-soap-dish-640.webp"
+    ],
+    "material": "Brass",
+    "finishes": [
+      "Gold (PVD)"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 23",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Royal Valentine Gold Brass Soap Dish (VPG002)",
+      "productId": "masterpiece-royal-valentine-gold-brass-soap-dish",
+      "model": "VPG002",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-royal-valentine-gold-brass-soap-dish",
+      "name": "Gold Brass Soap Dish",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": true,
+          "after": true
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass",
+      "catalogueFinishes": [
+        "Gold (PVD)"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-qubix-3943-rose-gold-soap-dish",
+    "name": "Rose Gold Soap Dish",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Qubix 3943",
+    "modelReference": "SPR002",
+    "description": "A square-profile brass dish with a slatted tray and rose gold finish.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/qubix-3943-rose-gold-soap-dish.webp",
+    "gridAndDialogImage": "/images/masterpiece/qubix-3943-rose-gold-soap-dish.webp",
+    "imageAlt": "Qubix 3943 rose gold slatted brass soap dish",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "865988cc98c7e0d23ca35034b52f8b757492cf1b8b49b93ea125e78fea144398",
+    "responsiveVariants": [
+      "images/responsive/qubix-3943-rose-gold-soap-dish-160.webp",
+      "images/responsive/qubix-3943-rose-gold-soap-dish-320.webp",
+      "images/responsive/qubix-3943-rose-gold-soap-dish-480.webp",
+      "images/responsive/qubix-3943-rose-gold-soap-dish-640.webp"
+    ],
+    "material": "Brass",
+    "finishes": [
+      "Rose Gold (PVD)"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 27",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Qubix 3943 Rose Gold Soap Dish (SPR002)",
+      "productId": "masterpiece-qubix-3943-rose-gold-soap-dish",
+      "model": "SPR002",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-qubix-3943-rose-gold-soap-dish",
+      "name": "Rose Gold Soap Dish",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": true
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass",
+      "catalogueFinishes": [
+        "Rose Gold (PVD)"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-sere-gold-napkin-ring",
+    "name": "Gold Napkin Ring",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Sere",
+    "modelReference": "SEG001",
+    "description": "An open gold towel ring with a rounded wall mount.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/sere-gold-napkin-ring.webp",
+    "gridAndDialogImage": "/images/masterpiece/sere-gold-napkin-ring.webp",
+    "imageAlt": "Gold Sere napkin ring on a rounded wall mount",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "f7e8c627d524d368e22933de049cc41fd22820f960d43175d0b47061f5561de7",
+    "responsiveVariants": [
+      "images/responsive/sere-gold-napkin-ring-160.webp",
+      "images/responsive/sere-gold-napkin-ring-320.webp",
+      "images/responsive/sere-gold-napkin-ring-480.webp",
+      "images/responsive/sere-gold-napkin-ring-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Gold (PVD)"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 33",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Sere Gold Napkin Ring (SEG001)",
+      "productId": "masterpiece-sere-gold-napkin-ring",
+      "model": "SEG001",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-sere-gold-napkin-ring",
+      "name": "Gold Napkin Ring",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Gold (PVD)"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-creast-3943-liquid-soap-dispenser",
+    "name": "Liquid Soap Dispenser",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Creast 3943",
+    "modelReference": "CP008",
+    "description": "A wall-mounted pump dispenser with a chrome finish on the holder.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/creast-3943-liquid-soap-dispenser.webp",
+    "gridAndDialogImage": "/images/masterpiece/creast-3943-liquid-soap-dispenser.webp",
+    "imageAlt": "Creast 3943 liquid soap dispenser with chrome holder",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "98d9f3055dcd4813742e074034099a21e2e9648349f5199c01508b50f912b32c",
+    "responsiveVariants": [
+      "images/responsive/creast-3943-liquid-soap-dispenser-160.webp",
+      "images/responsive/creast-3943-liquid-soap-dispenser-320.webp",
+      "images/responsive/creast-3943-liquid-soap-dispenser-480.webp",
+      "images/responsive/creast-3943-liquid-soap-dispenser-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Chrome"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 35",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Creast 3943 Liquid Soap Dispenser (CP008)",
+      "productId": "masterpiece-creast-3943-liquid-soap-dispenser",
+      "model": "CP008",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-creast-3943-liquid-soap-dispenser",
+      "name": "Liquid Soap Dispenser",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Chrome"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-ellipse-3943-double-robe-hook",
+    "name": "Double Robe Hook",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Ellipse 3943",
+    "modelReference": "EP005",
+    "description": "A pair of robe hooks on an oval wall plate in a chrome finish.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/ellipse-3943-double-robe-hook.webp",
+    "gridAndDialogImage": "/images/masterpiece/ellipse-3943-double-robe-hook.webp",
+    "imageAlt": "Ellipse 3943 chrome double robe hook with oval wall plate",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "833b6b6e593106de0419f685c26184efca77cc608f18b5b8f73aeeba83f820db",
+    "responsiveVariants": [
+      "images/responsive/ellipse-3943-double-robe-hook-160.webp",
+      "images/responsive/ellipse-3943-double-robe-hook-320.webp",
+      "images/responsive/ellipse-3943-double-robe-hook-480.webp",
+      "images/responsive/ellipse-3943-double-robe-hook-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Chrome"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 36",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Ellipse 3943 Double Robe Hook (EP005)",
+      "productId": "masterpiece-ellipse-3943-double-robe-hook",
+      "model": "EP005",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-ellipse-3943-double-robe-hook",
+      "name": "Double Robe Hook",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Chrome"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-project-round-brass-soap-dish",
+    "name": "Brass Soap Dish",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Project Round",
+    "modelReference": "PR002",
+    "description": "A wall-mounted brass soap dish with a rounded tray and circular mount.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/project-round-brass-soap-dish.webp",
+    "gridAndDialogImage": "/images/masterpiece/project-round-brass-soap-dish.webp",
+    "imageAlt": "Project Round brass soap dish with a rounded tray",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "8f196a5a9d7d4e5101b30985cd2b20ada9574c6ec803d53aa12dd1b145a7dbe6",
+    "responsiveVariants": [
+      "images/responsive/project-round-brass-soap-dish-160.webp",
+      "images/responsive/project-round-brass-soap-dish-320.webp",
+      "images/responsive/project-round-brass-soap-dish-480.webp",
+      "images/responsive/project-round-brass-soap-dish-640.webp"
+    ],
+    "material": "Brass",
+    "finishes": [
+      "Chrome"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 37",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Project Round Brass Soap Dish (PR002)",
+      "productId": "masterpiece-project-round-brass-soap-dish",
+      "model": "PR002",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-project-round-brass-soap-dish",
+      "name": "Brass Soap Dish",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": true,
+          "after": true
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass",
+      "catalogueFinishes": [
+        "Chrome"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-project-square-napkin-ring",
+    "name": "Napkin Ring",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Project Square",
+    "modelReference": "PS001",
+    "description": "An open towel ring with a square wall plate and rounded bar.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/project-square-napkin-ring.webp",
+    "gridAndDialogImage": "/images/masterpiece/project-square-napkin-ring.webp",
+    "imageAlt": "Project Square chrome napkin ring with a square mount",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      1000,
+      696
+    ],
+    "gridImagePixels": [
+      1000,
+      696
+    ],
+    "originalSHA256": "750d53cbe62bb5e5c02ebcba7feefd3c7b6d6952d1bb1b22a5d77e1a946af5f8",
+    "responsiveVariants": [
+      "images/responsive/project-square-napkin-ring-160.webp",
+      "images/responsive/project-square-napkin-ring-320.webp",
+      "images/responsive/project-square-napkin-ring-480.webp",
+      "images/responsive/project-square-napkin-ring-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Chrome"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 38",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Project Square Napkin Ring (PS001)",
+      "productId": "masterpiece-project-square-napkin-ring",
+      "model": "PS001",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "material",
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-project-square-napkin-ring",
+      "name": "Napkin Ring",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Chrome"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-combo-brass-z-black-bathroom-organizer",
+    "name": "Z Black Bathroom Organizer",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Combo Brass",
+    "modelReference": "VPZ025",
+    "description": "A coordinated wall unit with a soap dish, tumbler holder, liquid soap dispenser and napkin ring.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/combo-brass-z-black-bathroom-organizer.webp",
+    "gridAndDialogImage": "/images/masterpiece/combo-brass-z-black-bathroom-organizer.webp",
+    "imageAlt": "Combo Brass bathroom organizer in z black",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      775,
+      539
+    ],
+    "gridImagePixels": [
+      775,
+      539
+    ],
+    "originalSHA256": "254f4a97d51ce988fcb0d724adad7bd41fafb6ac835205ff0d495dd73f84b84b",
+    "responsiveVariants": [
+      "images/responsive/combo-brass-z-black-bathroom-organizer-160.webp",
+      "images/responsive/combo-brass-z-black-bathroom-organizer-320.webp",
+      "images/responsive/combo-brass-z-black-bathroom-organizer-480.webp",
+      "images/responsive/combo-brass-z-black-bathroom-organizer-640.webp"
+    ],
+    "material": "Brass",
+    "finishes": [
+      "Z Black"
+    ],
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 39",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Combo Brass Z Black Bathroom Organizer (VPZ025)",
+      "productId": "masterpiece-combo-brass-z-black-bathroom-organizer",
+      "model": "VPZ025",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "size",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-combo-brass-z-black-bathroom-organizer",
+      "name": "Z Black Bathroom Organizer",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": true,
+          "after": true
+        },
+        "finishes": {
+          "before": true,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass",
+      "catalogueFinishes": [
+        "Z Black"
+      ]
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-shelf-khutti-brass-glass-shelf",
+    "name": "Brass Glass Shelf (6 mm)",
+    "brand": "Masterpiece",
+    "category": "Bathroom Accessories",
+    "collection": "Shelf & Khutti",
+    "modelReference": [
+      "SP301",
+      "SP302",
+      "SP303",
+      "SP304",
+      "SP305",
+      "SP306"
+    ],
+    "description": "A wall shelf with frosted glass and a brass rail.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/shelf-khutti-brass-glass-shelf.webp",
+    "gridAndDialogImage": "/images/masterpiece/shelf-khutti-brass-glass-shelf.webp",
+    "imageAlt": "Shelf & Khutti brass and frosted glass shelf with a chrome finish",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      490,
+      248
+    ],
+    "gridImagePixels": [
+      490,
+      248
+    ],
+    "originalSHA256": "93bc3ebfa3c767765a7bd096a463154ffa5ebea69be4a061ded9114ba8bed5fc",
+    "responsiveVariants": [
+      "images/responsive/shelf-khutti-brass-glass-shelf-160.webp",
+      "images/responsive/shelf-khutti-brass-glass-shelf-320.webp"
+    ],
+    "material": "Brass and frosted glass",
+    "finishes": [
+      "Chrome"
+    ],
+    "sizeOrConfiguration": "6 mm glass. Width \u00d7 depth: 10 \u00d7 5 in (SP301), 12 \u00d7 5 in (SP302), 14 \u00d7 5 in (SP303), 16 \u00d7 5 in (SP304), 18 \u00d7 5 in (SP305), 20 \u00d7 5 in (SP306).",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 40",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Shelf & Khutti Brass Glass Shelf (6 mm) (SP301, SP302, SP303, SP304, SP305, SP306)",
+      "productId": "masterpiece-shelf-khutti-brass-glass-shelf",
+      "model": "SP301, SP302, SP303, SP304, SP305, SP306",
+      "category": "Bathroom Accessories"
+    },
+    "missingInformation": [
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-shelf-khutti-brass-glass-shelf",
+      "name": "Brass Glass Shelf (6 mm)",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": true
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "material": "Brass and frosted glass",
+      "catalogueFinishes": [
+        "Chrome"
+      ],
+      "sizeOrConfiguration": "6 mm glass. Width \u00d7 depth: 10 \u00d7 5 in (SP301), 12 \u00d7 5 in (SP302), 14 \u00d7 5 in (SP303), 16 \u00d7 5 in (SP304), 18 \u00d7 5 in (SP305), 20 \u00d7 5 in (SP306)."
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-mortise-door-handle-9015",
+    "name": "Mortise Door Handle 9015",
+    "brand": "Masterpiece",
+    "category": "Door Handles",
+    "collection": "Mortise Door Handles",
+    "modelReference": "9015",
+    "description": "A straight mortise lever with a black grip and contrasting metal detailing.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/mortise-door-handle-9015.webp",
+    "gridAndDialogImage": "/images/masterpiece/mortise-door-handle-9015.webp",
+    "imageAlt": "Masterpiece 9015 mortise lever with black grip and gold detailing",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      719,
+      527
+    ],
+    "gridImagePixels": [
+      719,
+      527
+    ],
+    "originalSHA256": "083642f41ecf341462ca6b82084010c459309e0e6232bdc48880823a651b4cd6",
+    "responsiveVariants": [
+      "images/responsive/mortise-door-handle-9015-160.webp",
+      "images/responsive/mortise-door-handle-9015-320.webp",
+      "images/responsive/mortise-door-handle-9015-480.webp",
+      "images/responsive/mortise-door-handle-9015-320.avif",
+      "images/responsive/mortise-door-handle-9015-480.avif",
+      "images/responsive/mortise-door-handle-9015-719.avif"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique + B.P.L.",
+      "S.S Finish + Black",
+      "Graphite Matt Black + S.S",
+      "Rose Gold + Black (PVD)",
+      "Gold + Black (PVD)",
+      "Black + Gold (PVD)",
+      "Z Black + S.S"
+    ],
+    "sizeOrConfiguration": "On rose or 6 in plate",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 52",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Mortise Door Handles Mortise Door Handle 9015 (9015)",
+      "productId": "masterpiece-mortise-door-handle-9015",
+      "model": "9015",
+      "category": "Door Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-mortise-door-handle-9015",
+      "name": "Mortise Door Handle 9015",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/brass-door-handles"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": true,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique + B.P.L.",
+        "S.S Finish + Black",
+        "Graphite Matt Black + S.S",
+        "Rose Gold + Black (PVD)",
+        "Gold + Black (PVD)",
+        "Black + Gold (PVD)",
+        "Z Black + S.S"
+      ],
+      "sizeOrConfiguration": "On rose or 6 in plate"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-mortise-door-handle-9031",
+    "name": "Mortise Door Handle 9031",
+    "brand": "Masterpiece",
+    "category": "Door Handles",
+    "collection": "Mortise Door Handles",
+    "modelReference": "9031",
+    "description": "A geometric mortise lever with a patterned face, shown in several finishes.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/mortise-door-handle-9031.webp",
+    "gridAndDialogImage": "/images/masterpiece/mortise-door-handle-9031.webp",
+    "imageAlt": "Masterpiece 9031 patterned mortise handles arranged in different finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      776,
+      533
+    ],
+    "gridImagePixels": [
+      776,
+      533
+    ],
+    "originalSHA256": "711a7d804fa2c5d6c5aabc632892a4ef7ee1d58fded3b813a583f6473b77315c",
+    "responsiveVariants": [
+      "images/responsive/mortise-door-handle-9031-160.webp",
+      "images/responsive/mortise-door-handle-9031-320.webp",
+      "images/responsive/mortise-door-handle-9031-480.webp",
+      "images/responsive/mortise-door-handle-9031-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique",
+      "S.S Finish",
+      "Graphite Matt Black",
+      "Rose Gold (PVD)",
+      "Gold (PVD)",
+      "Piano Black (PVD)",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "On rose or 6 in plate",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 60",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Mortise Door Handles Mortise Door Handle 9031 (9031)",
+      "productId": "masterpiece-mortise-door-handle-9031",
+      "model": "9031",
+      "category": "Door Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-mortise-door-handle-9031",
+      "name": "Mortise Door Handle 9031",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products",
+      "/products/brass-door-handles"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": true,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique",
+        "S.S Finish",
+        "Graphite Matt Black",
+        "Rose Gold (PVD)",
+        "Gold (PVD)",
+        "Piano Black (PVD)",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "On rose or 6 in plate"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-long-cabinet-handle-8002",
+    "name": "Long Cabinet Handle 8002",
+    "brand": "Masterpiece",
+    "category": "Long Cabinet Handles",
+    "collection": "Long Cabinet Handles",
+    "modelReference": "8002",
+    "description": "An elongated handle design for cabinetry and tall furniture fronts.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/long-cabinet-handle-8002.webp",
+    "gridAndDialogImage": "/images/masterpiece/long-cabinet-handle-8002.webp",
+    "imageAlt": "Masterpiece 8002 long cabinet handles in multiple finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      781,
+      546
+    ],
+    "gridImagePixels": [
+      781,
+      546
+    ],
+    "originalSHA256": "a1c87dfa9bc063c54b3c3dc56500fb4635c4a6d93b0b9e08af145e3637707e75",
+    "responsiveVariants": [
+      "images/responsive/long-cabinet-handle-8002-160.webp",
+      "images/responsive/long-cabinet-handle-8002-320.webp",
+      "images/responsive/long-cabinet-handle-8002-480.webp",
+      "images/responsive/long-cabinet-handle-8002-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique Matt",
+      "SS Matt",
+      "Matt Black",
+      "Z Black",
+      "Gold (PVD)",
+      "Rose Gold (PVD)",
+      "Piano Black (PVD)"
+    ],
+    "sizeOrConfiguration": "11 mm wide. 160, 300, 450, 600 or 900 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 64",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Long Cabinet Handle 8002 (8002)",
+      "productId": "masterpiece-long-cabinet-handle-8002",
+      "model": "8002",
+      "category": "Long Cabinet Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-long-cabinet-handle-8002",
+      "name": "Long Cabinet Handle 8002",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique Matt",
+        "SS Matt",
+        "Matt Black",
+        "Z Black",
+        "Gold (PVD)",
+        "Rose Gold (PVD)",
+        "Piano Black (PVD)"
+      ],
+      "sizeOrConfiguration": "11 mm wide. 160, 300, 450, 600 or 900 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-conceal-handle-7001",
+    "name": "Conceal Handle 7001",
+    "brand": "Masterpiece",
+    "category": "Conceal Handles",
+    "collection": "Conceal Handles",
+    "modelReference": "7001",
+    "description": "A recessed grip with a straight rectangular profile for furniture fronts.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/conceal-handle-7001.webp",
+    "gridAndDialogImage": "/images/masterpiece/conceal-handle-7001.webp",
+    "imageAlt": "Masterpiece 7001 recessed conceal handles in dark and metallic finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      775,
+      546
+    ],
+    "gridImagePixels": [
+      775,
+      546
+    ],
+    "originalSHA256": "ceabd248aa5f221c5fdb2466cfa1fb946055756fb31c5d6a8136d65b993d8dce",
+    "responsiveVariants": [
+      "images/responsive/conceal-handle-7001-160.webp",
+      "images/responsive/conceal-handle-7001-320.webp",
+      "images/responsive/conceal-handle-7001-480.webp",
+      "images/responsive/conceal-handle-7001-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique Matt",
+      "SS Matt",
+      "Matt Black",
+      "Z Black",
+      "Gold (PVD)",
+      "Rose Gold (PVD)",
+      "Piano Black (PVD)"
+    ],
+    "sizeOrConfiguration": "96, 160, 300 or 600 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 66",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Conceal Handle 7001 (7001)",
+      "productId": "masterpiece-conceal-handle-7001",
+      "model": "7001",
+      "category": "Conceal Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-conceal-handle-7001",
+      "name": "Conceal Handle 7001",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique Matt",
+        "SS Matt",
+        "Matt Black",
+        "Z Black",
+        "Gold (PVD)",
+        "Rose Gold (PVD)",
+        "Piano Black (PVD)"
+      ],
+      "sizeOrConfiguration": "96, 160, 300 or 600 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-profile-handle-7003",
+    "name": "Profile Handle 7003",
+    "brand": "Masterpiece",
+    "category": "Profile Handles",
+    "collection": "Profile Handles",
+    "modelReference": "7003",
+    "description": "An edge-mounted profile handle for cabinetry and furniture.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/profile-handle-7003.webp",
+    "gridAndDialogImage": "/images/masterpiece/profile-handle-7003.webp",
+    "imageAlt": "Masterpiece 7003 profile handles shown on cabinet fronts",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      787,
+      533
+    ],
+    "gridImagePixels": [
+      787,
+      533
+    ],
+    "originalSHA256": "b3d8f327f952a5b8b81024dee24bae8c98fecec0bb399faf4b2ca3bbf1591556",
+    "responsiveVariants": [
+      "images/responsive/profile-handle-7003-160.webp",
+      "images/responsive/profile-handle-7003-320.webp",
+      "images/responsive/profile-handle-7003-480.webp",
+      "images/responsive/profile-handle-7003-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique Matt",
+      "SS Matt",
+      "Matt Black",
+      "Z Black",
+      "Gold (PVD)",
+      "Rose Gold (PVD)",
+      "Piano Black (PVD)"
+    ],
+    "sizeOrConfiguration": "8\u201336 in in 2 in increments",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 67",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Profile Handle 7003 (7003)",
+      "productId": "masterpiece-profile-handle-7003",
+      "model": "7003",
+      "category": "Profile Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-profile-handle-7003",
+      "name": "Profile Handle 7003",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique Matt",
+        "SS Matt",
+        "Matt Black",
+        "Z Black",
+        "Gold (PVD)",
+        "Rose Gold (PVD)",
+        "Piano Black (PVD)"
+      ],
+      "sizeOrConfiguration": "8\u201336 in in 2 in increments"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-window-handle-4001",
+    "name": "Window Handle 4001",
+    "brand": "Masterpiece",
+    "category": "Window Handles",
+    "collection": "Window Handles",
+    "modelReference": "4001",
+    "description": "A slim window handle with a gently curved grip.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/window-handle-4001.webp",
+    "gridAndDialogImage": "/images/masterpiece/window-handle-4001.webp",
+    "imageAlt": "Masterpiece 4001 window handles in several finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      769,
+      540
+    ],
+    "gridImagePixels": [
+      769,
+      540
+    ],
+    "originalSHA256": "f90fdeace1fc73477fffc049cf524068823ce3021d8a06e2985f47cc967d5525",
+    "responsiveVariants": [
+      "images/responsive/window-handle-4001-160.webp",
+      "images/responsive/window-handle-4001-320.webp",
+      "images/responsive/window-handle-4001-480.webp",
+      "images/responsive/window-handle-4001-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Antique Matt",
+      "SS Matt",
+      "Matt Black",
+      "Z Black",
+      "Gold (PVD)",
+      "Rose Gold (PVD)",
+      "Piano Black (PVD)"
+    ],
+    "sizeOrConfiguration": "11 mm wide; 4, 6 or 8 in size options",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 69",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Window Handle 4001 (4001)",
+      "productId": "masterpiece-window-handle-4001",
+      "model": "4001",
+      "category": "Window Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-window-handle-4001",
+      "name": "Window Handle 4001",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Antique Matt",
+        "SS Matt",
+        "Matt Black",
+        "Z Black",
+        "Gold (PVD)",
+        "Rose Gold (PVD)",
+        "Piano Black (PVD)"
+      ],
+      "sizeOrConfiguration": "11 mm wide; 4, 6 or 8 in size options"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-cabinet-handle-6001",
+    "name": "Cabinet Handle 6001",
+    "brand": "Masterpiece",
+    "category": "Cabinet Handles",
+    "collection": "Cabinet Handles",
+    "modelReference": "6001",
+    "description": "A coordinated cabinet handle design shown in multiple finishes.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/cabinet-handle-6001.webp",
+    "gridAndDialogImage": "/images/masterpiece/cabinet-handle-6001.webp",
+    "imageAlt": "Masterpiece 6001 cabinet handles in a range of finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      714,
+      390
+    ],
+    "gridImagePixels": [
+      714,
+      390
+    ],
+    "originalSHA256": "11de70c924f061b771e1937878f859c8f857803807f92cbe3cb2397c5346ead5",
+    "responsiveVariants": [
+      "images/responsive/cabinet-handle-6001-160.webp",
+      "images/responsive/cabinet-handle-6001-320.webp",
+      "images/responsive/cabinet-handle-6001-480.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Matt",
+      "PVD",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "96, 160, 224 or 288 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 69",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Cabinet Handle 6001 (6001)",
+      "productId": "masterpiece-cabinet-handle-6001",
+      "model": "6001",
+      "category": "Cabinet Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-cabinet-handle-6001",
+      "name": "Cabinet Handle 6001",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Matt",
+        "PVD",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "96, 160, 224 or 288 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-cabinet-handle-6015",
+    "name": "Cabinet Handle 6015",
+    "brand": "Masterpiece",
+    "category": "Cabinet Handles",
+    "collection": "Cabinet Handles",
+    "modelReference": "6015",
+    "description": "A coordinated cabinet handle design shown in multiple finishes.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/cabinet-handle-6015.webp",
+    "gridAndDialogImage": "/images/masterpiece/cabinet-handle-6015.webp",
+    "imageAlt": "Masterpiece 6015 cabinet handles in a range of finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      806,
+      359
+    ],
+    "gridImagePixels": [
+      806,
+      359
+    ],
+    "originalSHA256": "e845dc20f7bd4740b1ce8463e01a509d8a1138e9487c2c717079784186004aaa",
+    "responsiveVariants": [
+      "images/responsive/cabinet-handle-6015-160.webp",
+      "images/responsive/cabinet-handle-6015-320.webp",
+      "images/responsive/cabinet-handle-6015-480.webp",
+      "images/responsive/cabinet-handle-6015-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Matt",
+      "PVD",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "96, 160, 224 or 288 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 73",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Cabinet Handle 6015 (6015)",
+      "productId": "masterpiece-cabinet-handle-6015",
+      "model": "6015",
+      "category": "Cabinet Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-cabinet-handle-6015",
+      "name": "Cabinet Handle 6015",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Matt",
+        "PVD",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "96, 160, 224 or 288 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-pull-handle-3007",
+    "name": "Pull Handle 3007",
+    "brand": "Masterpiece",
+    "category": "Pull Handles",
+    "collection": "Pull Handles",
+    "modelReference": "3007",
+    "description": "A long pull handle with a textured grip.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/pull-handle-3007.webp",
+    "gridAndDialogImage": "/images/masterpiece/pull-handle-3007.webp",
+    "imageAlt": "Masterpiece 3007 textured long pull handles in several finishes",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      769,
+      540
+    ],
+    "gridImagePixels": [
+      769,
+      540
+    ],
+    "originalSHA256": "72bf7b96e5719ee7bd20f62dd38154caf5d54ae593e0af9c507761bf7c2b00b6",
+    "responsiveVariants": [
+      "images/responsive/pull-handle-3007-160.webp",
+      "images/responsive/pull-handle-3007-320.webp",
+      "images/responsive/pull-handle-3007-480.webp",
+      "images/responsive/pull-handle-3007-640.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "Matt",
+      "PVD",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "18, 24 or 36 in",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 75",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Pull Handle 3007 (3007)",
+      "productId": "masterpiece-pull-handle-3007",
+      "model": "3007",
+      "category": "Pull Handles"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-pull-handle-3007",
+      "name": "Pull Handle 3007",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Matt",
+        "PVD",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "18, 24 or 36 in"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-knob-1005",
+    "name": "Knob 1005",
+    "brand": "Masterpiece",
+    "category": "Knobs",
+    "collection": "Knobs",
+    "modelReference": "1005",
+    "description": "A rounded cabinet knob with a fluted, petal-like edge.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/knob-1005.webp",
+    "gridAndDialogImage": "/images/masterpiece/knob-1005.webp",
+    "imageAlt": "Masterpiece 1005 fluted cabinet knob in gold",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      124,
+      124
+    ],
+    "gridImagePixels": [
+      124,
+      124
+    ],
+    "originalSHA256": "471a5e595bb9b59e4bec6d6157ff620634816b0a64867741d3e4ed88d7d4b9e8",
+    "responsiveVariants": [],
+    "material": null,
+    "finishes": [
+      "Matt",
+      "PVD",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "35 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 76",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Knob 1005 (1005)",
+      "productId": "masterpiece-knob-1005",
+      "model": "1005",
+      "category": "Knobs"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-knob-1005",
+      "name": "Knob 1005",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Matt",
+        "PVD",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "35 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-knob-1016",
+    "name": "Knob 1016",
+    "brand": "Masterpiece",
+    "category": "Knobs",
+    "collection": "Knobs",
+    "modelReference": "1016",
+    "description": "A circular cabinet knob with a patterned face.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/knob-1016.webp",
+    "gridAndDialogImage": "/images/masterpiece/knob-1016.webp",
+    "imageAlt": "Masterpiece 1016 circular patterned knob in gold",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      131,
+      124
+    ],
+    "gridImagePixels": [
+      131,
+      124
+    ],
+    "originalSHA256": "101b2c443c2a9eddafb6125dc622fc883ec004a50ce9257ce98c251b2a380d91",
+    "responsiveVariants": [],
+    "material": null,
+    "finishes": [
+      "Matt",
+      "PVD",
+      "Z Black"
+    ],
+    "sizeOrConfiguration": "45 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 77",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Knob 1016 (1016)",
+      "productId": "masterpiece-knob-1016",
+      "model": "1016",
+      "category": "Knobs"
+    },
+    "missingInformation": [
+      "material",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-knob-1016",
+      "name": "Knob 1016",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": true,
+          "after": true
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": true,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "Matt",
+        "PVD",
+        "Z Black"
+      ],
+      "sizeOrConfiguration": "45 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Explicit catalogue-record reference; inventory SKU/MPN classification unconfirmed"
+  },
+  {
+    "id": "masterpiece-lock-body",
+    "name": "Lock Body",
+    "brand": "Masterpiece",
+    "category": "Locks",
+    "collection": "Lockbody & Cylinders",
+    "modelReference": null,
+    "description": "A mortise lock body shown with its matching face and strike plates.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/lock-body.webp",
+    "gridAndDialogImage": "/images/masterpiece/lock-body.webp",
+    "imageAlt": "Masterpiece lock body with faceplate and strike plate",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      453,
+      372
+    ],
+    "gridImagePixels": [
+      453,
+      372
+    ],
+    "originalSHA256": "c9512e3b9d1aa7a4a3cdb8fd32b8b74f8329100b318ed97e0d8c50380dd4e777",
+    "responsiveVariants": [
+      "images/responsive/lock-body-160.webp",
+      "images/responsive/lock-body-320.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "S.S Finish",
+      "Antique / Graphite Matt Black",
+      "Z Black",
+      "PVD"
+    ],
+    "sizeOrConfiguration": "50 \u00d7 85 or 60 \u00d7 85 (catalogue designation)",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 79",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Lockbody & Cylinders Lock Body",
+      "productId": "masterpiece-lock-body",
+      "model": "",
+      "category": "Locks"
+    },
+    "missingInformation": [
+      "material",
+      "documented model reference",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-lock-body",
+      "name": "Lock Body",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "S.S Finish",
+        "Antique / Graphite Matt Black",
+        "Z Black",
+        "PVD"
+      ],
+      "sizeOrConfiguration": "50 \u00d7 85 or 60 \u00d7 85 (catalogue designation)"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "masterpiece-cylinder-key-knob",
+    "name": "Cylinder Key & Knob",
+    "brand": "Masterpiece",
+    "category": "Locks",
+    "collection": "Lockbody & Cylinders",
+    "modelReference": null,
+    "description": "A cylinder with a key-operated side, thumbturn and five keys as listed in the catalogue.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/cylinder-key-knob.webp",
+    "gridAndDialogImage": "/images/masterpiece/cylinder-key-knob.webp",
+    "imageAlt": "Masterpiece key-and-knob cylinder with keys",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      596,
+      316
+    ],
+    "gridImagePixels": [
+      596,
+      316
+    ],
+    "originalSHA256": "7a12583e18105e39c8d59a14d6b3ad5ee9eeac13014d7ad77000f3f60cbd0e29",
+    "responsiveVariants": [
+      "images/responsive/cylinder-key-knob-160.webp",
+      "images/responsive/cylinder-key-knob-320.webp",
+      "images/responsive/cylinder-key-knob-480.webp"
+    ],
+    "material": null,
+    "finishes": [
+      "S.S Finish",
+      "Antique / Graphite Matt Black",
+      "Z Black",
+      "PVD"
+    ],
+    "sizeOrConfiguration": "60, 70, 80, 90 or 100 mm",
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 79",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Lockbody & Cylinders Cylinder Key & Knob",
+      "productId": "masterpiece-cylinder-key-knob",
+      "model": "",
+      "category": "Locks"
+    },
+    "missingInformation": [
+      "material",
+      "documented model reference",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-cylinder-key-knob",
+      "name": "Cylinder Key & Knob",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": true
+        },
+        "size": {
+          "before": false,
+          "after": true
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {
+      "catalogueFinishes": [
+        "S.S Finish",
+        "Antique / Graphite Matt Black",
+        "Z Black",
+        "PVD"
+      ],
+      "sizeOrConfiguration": "60, 70, 80, 90 or 100 mm"
+    },
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  },
+  {
+    "id": "masterpiece-family-combo-9008",
+    "name": "Family Combo with Mortise 9008",
+    "brand": "Masterpiece",
+    "category": "Family Combos",
+    "collection": "Family Combos",
+    "modelReference": null,
+    "description": "A coordinated selection featuring mortise handle 9008, cabinet handle 6001, pull handle 3002 and knob 1009.",
+    "descriptionStatus": "existing catalogue record; some wording describes appearance",
+    "originalImage": "/images/masterpiece/family-combo-9008.webp",
+    "gridAndDialogImage": "/images/masterpiece/family-combo-9008.webp",
+    "imageAlt": "Masterpiece Family Combo showing the mortise lever, cabinet handle, pull handle and knobs",
+    "altStatus": "visual description, not a material/finish test",
+    "originalImagePixels": [
+      730,
+      472
+    ],
+    "gridImagePixels": [
+      730,
+      472
+    ],
+    "originalSHA256": "8e67dfef2fd90339a0eab03093b19cbb6d47ac260bbb61ee85fae9fd46dd226e",
+    "responsiveVariants": [
+      "images/responsive/family-combo-9008-160.webp",
+      "images/responsive/family-combo-9008-320.webp",
+      "images/responsive/family-combo-9008-480.webp",
+      "images/responsive/family-combo-9008-640.webp"
+    ],
+    "material": null,
+    "finishes": null,
+    "sizeOrConfiguration": null,
+    "physicalDimensions": "Only the existing size/configuration field where present; all other dimensions unverified",
+    "responsibility": "Masterpiece supply; legal manufacturer unverified",
+    "catalogueReference": "Masterpiece PDF document page 80",
+    "enquiry": {
+      "brand": "Masterpiece",
+      "product": "Family Combo with Mortise 9008",
+      "productId": "masterpiece-family-combo-9008",
+      "model": "",
+      "category": "Family Combos"
+    },
+    "missingInformation": [
+      "material",
+      "finishes",
+      "size",
+      "documented model reference",
+      "model-level manufacturing entity",
+      "current availability",
+      "supplied components",
+      "installation compatibility"
+    ],
+    "photoReview": false,
+    "verificationStatus": "catalogue-record documented; current specification/options require confirmation",
+    "searchDiscoverability": {
+      "id": "masterpiece-family-combo-9008",
+      "name": "Family Combo with Mortise 9008",
+      "nameBefore": true,
+      "nameAfter": true,
+      "altPreserved": true,
+      "detailsBefore": false,
+      "detailsAfter": true,
+      "fields": {
+        "description": {
+          "before": false,
+          "after": true
+        },
+        "reference": {
+          "before": false,
+          "after": false
+        },
+        "material": {
+          "before": false,
+          "after": false
+        },
+        "finishes": {
+          "before": false,
+          "after": false
+        },
+        "size": {
+          "before": false,
+          "after": false
+        }
+      }
+    },
+    "appropriateRoutes": [
+      "/products"
+    ],
+    "hasRecordForFurtherPageResearch": false,
+    "conditionalPageShortlist": false,
+    "appropriateRouteHTMLVerified": true,
+    "documentedSpecifications": {},
+    "specificationEvidence": "Existing Masterpiece record and referenced PDF; no physical testing or current-supply verification",
+    "modelReferenceStatus": "Website product name available; no separate verified reference field"
+  }
+]

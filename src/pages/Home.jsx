@@ -53,7 +53,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
           <div className="editorial-origin-main" data-motion-group>
             <p className="editorial-kicker" data-motion-reveal>Manufacturing &amp; wholesale</p>
             <h2 id="origin-heading" data-motion-heading>Made in <em>Jamnagar.</em></h2>
-            <p data-motion-reveal>Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar, Gujarat. Our team handles supply and wholesale enquiries for showers, body jets, faucets and plumbing accessories.</p>
+            <p data-motion-reveal>Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar, Gujarat. Explore Aquahevan overhead showers, hand showers and health faucets. Our team welcomes retail, wholesale and project enquiries.</p>
             <a className="editorial-text-link" href={pages.about.path}>About Aquahevan Enterprise <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
           <div className="editorial-origin-brands">
@@ -66,7 +66,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
             </article>
             <article className="editorial-brand-row" data-motion-group>
               <img className="editorial-brand-mark" src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="clamp(100px, 9.6vw, 138px)" alt="" width="385" height="161" fetchPriority="low" />
-              <div><h3 data-motion-reveal>Masterpiece</h3><p data-motion-reveal>Architectural hardware and bathroom accessories from Masterpiece.</p>
+              <div><h3 data-motion-reveal>Masterpiece</h3><p data-motion-reveal>Masterpiece is a separate brand in our supply portfolio, with architectural hardware and bathroom accessories.</p>
                 <button type="button" className="editorial-text-link" aria-haspopup="dialog" onClick={(event) => onOpenMasterpiece(event.currentTarget)}>
                   <Eye size={17} aria-hidden="true" /> View Masterpiece Profile
                 </button>
@@ -86,7 +86,7 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
           </div>
           <div data-motion-group>
             <span className="editorial-motion-rule" data-motion-rule aria-hidden="true" />
-            <p data-motion-reveal>We welcome enquiries from international importers, distributors, architects and wholesale buyers. Share the products, quantities and delivery location you have in mind.</p>
+            <p data-motion-reveal>Planning a retail purchase, showroom range or project? Share your model references, quantities and delivery location. Dealers, distributors, architects and wholesale buyers can use the same enquiry pathway.</p>
             <div className="editorial-actions">
               <button type="button" className="editorial-button editorial-button-filled" data-motion-cta onClick={(event) => onInquire(tradeInquiry, event.currentTarget)}>Request a Quote <ArrowUpRight size={17} aria-hidden="true" /></button>
               <a className="editorial-button" data-motion-cta href={pages.catalogue.path}>Digital Catalogues <ArrowUpRight size={17} aria-hidden="true" /></a>

@@ -3,62 +3,71 @@ const name = 'Aquahevan Enterprise';
 export const pages = {
   home: {
     path: '/',
-    title: 'Bathroom Fittings & Brass Hardware in Jamnagar',
-    description: 'Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Explore showers, body jets, faucets and plumbing accessories, and enquire about Masterpiece brass hardware.',
+    title: 'Bathroom Fittings in Jamnagar',
+    description: 'Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.',
+    titleSuffix: 'Aquahevan Enterprise',
   },
   products: {
     path: '/products',
-    title: 'Bathroom Fittings & Brass Hardware Catalog',
-    description: 'Browse Aquahevan showers and health faucets alongside Masterpiece brass door hardware. Contact our Jamnagar team about fittings, body jets and plumbing accessories.',
+    title: 'Bathroom Fittings & Hardware Collections',
+    description: 'Compare Aquahevan showers and health faucets with supplied Masterpiece hardware. Filter by brand or category, open a model and prepare a product enquiry.',
+    titleSuffix: 'Aquahevan',
   },
   catalogue: {
     path: '/catalogue',
-    title: 'Product Catalogues',
-    titleSuffix: 'Aquahevan Enterprise & Masterpiece',
-    description: 'Explore and download Aquahevan Enterprise and Masterpiece product catalogues featuring premium bathroom fittings, architectural hardware and designer accessories in Jamnagar, Gujarat.',
+    title: 'Aquahevan & Masterpiece Product Catalogues',
+    description: 'Download the bathroom-fittings and Masterpiece hardware PDFs provided by Aquahevan Enterprise. Find product references and prepare a model-specific enquiry.',
+    titleSuffix: '',
   },
   about: {
     path: '/about',
-    title: 'About Our Jamnagar Manufacturing Business',
-    description: 'Meet Aquahevan Enterprise, a bathroom fittings manufacturer in Dared, Jamnagar. Contact us for retail and wholesale fittings and Masterpiece brass hardware enquiries.',
+    title: 'About Aquahevan Enterprise',
+    description: 'Meet Aquahevan Enterprise in Dared, Jamnagar. Learn about its bathroom-fittings manufacturing, separate Masterpiece supply portfolio and retail and trade enquiries.',
+    titleSuffix: 'Jamnagar',
   },
   manufacturing: {
     path: '/manufacturing',
-    title: 'Bathroom Fittings Manufacturing & Trade Supply in Jamnagar',
-    description: 'Explore Aquahevan’s bathroom fittings manufacturing in Jamnagar and enquire about showers, architectural hardware and supply for your showroom or project.',
+    title: 'Bathroom Fittings Manufacturer in Jamnagar',
+    description: 'Discuss bathroom-fittings manufacturing and trade requirements with Aquahevan in Dared, Jamnagar. Share model references, quantities and delivery requirements.',
+    titleSuffix: 'Aquahevan',
   },
   contact: {
     path: '/contact',
-    title: 'Contact & Directions in Jamnagar',
-    description: 'Call or WhatsApp Aquahevan Enterprise at +91 8511657132, send a product inquiry, or find our address opposite Apple Gate 2 in GIDC Phase 2, Dared, Jamnagar.',
+    title: 'Contact Aquahevan Enterprise',
+    description: 'Contact Aquahevan Enterprise in Dared, Jamnagar for bathroom fittings and Masterpiece hardware enquiries. Find phone, email, directions and the enquiry form.',
+    titleSuffix: 'Jamnagar',
   },
   overheadShowers: {
     path: '/products/overhead-showers',
     category: 'Overhead Shower',
     heading: 'Overhead Showers',
-    title: 'Overhead Rain Showers in Jamnagar',
-    description: 'Browse Aquahevan overhead showers, including square and round rain shower designs. Contact our Jamnagar team for details and wholesale or retail inquiries.',
+    title: 'Overhead Showers – Square & Round Designs',
+    description: 'Browse Aquahevan square and round overhead showers. Shortlist models and ask about dimensions, connections and installation requirements before ordering.',
+    titleSuffix: 'Aquahevan',
   },
   handShowers: {
     path: '/products/hand-showers',
     category: 'Hand Shower',
     heading: 'Hand Showers',
-    title: 'Hand Showers in Jamnagar',
-    description: 'Explore Aquahevan hand showers, including square and round handheld designs. Ask Aquahevan Enterprise in Jamnagar about options for your bathroom project.',
+    title: 'Hand Showers & Handheld Designs',
+    description: 'Explore Aquahevan hand shower models. Compare documented designs and confirm hoses, brackets, connections and supplied components with our team.',
+    titleSuffix: 'Aquahevan',
   },
   healthFaucets: {
     path: '/products/health-faucets',
     category: 'Health Faucet',
     heading: 'Health Faucets',
-    title: 'Bathroom Health Faucets in Jamnagar',
-    description: 'Compare Aquahevan health faucet designs in the catalog. Contact our Jamnagar team for product information, trade inquiries or retail purchases.',
+    title: 'Health Faucets & Bathroom Fittings',
+    description: 'Browse Aquahevan health faucets for retail and trade enquiries. Share model names and quantities, and confirm connections, finishes and included components.',
+    titleSuffix: 'Aquahevan',
   },
   doorHandles: {
     path: '/products/brass-door-handles',
     category: 'Door Handles',
     heading: 'Masterpiece Brass Door Handles',
-    title: 'Masterpiece Brass Door Handles in Jamnagar',
-    description: 'Explore the Royal Crest door handle in the Masterpiece Brass Hardware collection. Contact Aquahevan Enterprise in Jamnagar to confirm the model and availability.',
+    title: 'Masterpiece Brass Door Handles',
+    description: 'Explore supplied Masterpiece door handles, including models 9015 and 9031. Ask about door thickness, handing, lock compatibility and project quantities.',
+    titleSuffix: 'Aquahevan',
   },
 };
 
@@ -77,7 +86,7 @@ export function getPage(pathname) {
 }
 
 export function pageTitle(page) {
-  return `${page.title} | ${page.titleSuffix ?? name}`;
+  return [page.title, page.titleSuffix ?? name].filter(Boolean).join(' | ');
 }
 
 export function routeComponent(page) {

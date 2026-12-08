@@ -1,0 +1,1490 @@
+[
+  {
+    "id": "mp-door-01",
+    "name": "Royal Crest Door Handle",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-01",
+    "name": "AquaLux Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-02",
+    "name": "AquaCurv Curved Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-03",
+    "name": "AquaQuad Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-04",
+    "name": "AquaBox Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-05",
+    "name": "AquaDual Layric Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-06",
+    "name": "AquaVortex Square Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-07",
+    "name": "Aquaselect Round Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-shower-08",
+    "name": "AquaRound Round Overhead Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-hand-01",
+    "name": "AquaPaddle Hand Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-hand-02",
+    "name": "AquaSwitch Round Hand Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-hand-03",
+    "name": "AquaPanda Round Hand Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-hand-04",
+    "name": "AquaSlate Square Hand Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-hand-05",
+    "name": "AquaMassage Round Hand Shower",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-01",
+    "name": "AquaSquare Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-02",
+    "name": "AquaDelux Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-03",
+    "name": "AquaSlim Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-04",
+    "name": "AquaPrimium Two-Tone Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-05",
+    "name": "AquaMesh Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-06",
+    "name": "AquaQuad-Noir Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-07",
+    "name": "AquaCuba Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "aq-faucet-08",
+    "name": "AquaCreta Health Faucet",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": false,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": false
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-s-thetic-rose-gold-tumbler-holder",
+    "name": "Rose Gold Tumbler Holder",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-fantatik-black-brass-soap-dish",
+    "name": "Black Brass Soap Dish",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": true,
+        "after": true
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-ikonik-black-gold-robe-hook",
+    "name": "Black & Gold Robe Hook",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-royal-valentine-gold-brass-soap-dish",
+    "name": "Gold Brass Soap Dish",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": true,
+        "after": true
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-qubix-3943-rose-gold-soap-dish",
+    "name": "Rose Gold Soap Dish",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": true
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-sere-gold-napkin-ring",
+    "name": "Gold Napkin Ring",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-creast-3943-liquid-soap-dispenser",
+    "name": "Liquid Soap Dispenser",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-ellipse-3943-double-robe-hook",
+    "name": "Double Robe Hook",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-project-round-brass-soap-dish",
+    "name": "Brass Soap Dish",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": true,
+        "after": true
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-project-square-napkin-ring",
+    "name": "Napkin Ring",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-combo-brass-z-black-bathroom-organizer",
+    "name": "Z Black Bathroom Organizer",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": true,
+        "after": true
+      },
+      "finishes": {
+        "before": true,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  },
+  {
+    "id": "masterpiece-shelf-khutti-brass-glass-shelf",
+    "name": "Brass Glass Shelf (6 mm)",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": true
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-mortise-door-handle-9015",
+    "name": "Mortise Door Handle 9015",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-mortise-door-handle-9031",
+    "name": "Mortise Door Handle 9031",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-long-cabinet-handle-8002",
+    "name": "Long Cabinet Handle 8002",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-conceal-handle-7001",
+    "name": "Conceal Handle 7001",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-profile-handle-7003",
+    "name": "Profile Handle 7003",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-window-handle-4001",
+    "name": "Window Handle 4001",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-cabinet-handle-6001",
+    "name": "Cabinet Handle 6001",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-cabinet-handle-6015",
+    "name": "Cabinet Handle 6015",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-pull-handle-3007",
+    "name": "Pull Handle 3007",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-knob-1005",
+    "name": "Knob 1005",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-knob-1016",
+    "name": "Knob 1016",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": true,
+        "after": true
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-lock-body",
+    "name": "Lock Body",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-cylinder-key-knob",
+    "name": "Cylinder Key & Knob",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": true
+      },
+      "size": {
+        "before": false,
+        "after": true
+      }
+    }
+  },
+  {
+    "id": "masterpiece-family-combo-9008",
+    "name": "Family Combo with Mortise 9008",
+    "nameBefore": true,
+    "nameAfter": true,
+    "altPreserved": true,
+    "detailsBefore": false,
+    "detailsAfter": true,
+    "fields": {
+      "description": {
+        "before": false,
+        "after": true
+      },
+      "reference": {
+        "before": false,
+        "after": false
+      },
+      "material": {
+        "before": false,
+        "after": false
+      },
+      "finishes": {
+        "before": false,
+        "after": false
+      },
+      "size": {
+        "before": false,
+        "after": false
+      }
+    }
+  }
+]

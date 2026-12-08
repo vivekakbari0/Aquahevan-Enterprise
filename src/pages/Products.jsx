@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
+import { buyerGuides } from '../data/buyerGuides';
 import { productsData } from '../data/productsData';
 import { whatsappLink } from '../data/companyData';
 import { masterpieceProductsHref } from '../data/masterpieceBrand';
@@ -47,7 +48,7 @@ export default function Products({ page, onQuickView, onInquire }) {
   const filtered = productsData.filter((product) => {
     if (brand !== 'ALL' && product.brandId !== brand) return false;
     if (category !== 'ALL' && product.category !== category) return false;
-    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku].flat().join(' ').toLowerCase();
+    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku, product.description, product.material, product.finishes, product.size].flat().join(' ').toLowerCase();
     return terms.every((term) => searchable.includes(term));
   });
 
@@ -56,6 +57,8 @@ export default function Products({ page, onQuickView, onInquire }) {
     setBrand('ALL');
     setCategory(page.category || 'ALL');
   }
+
+  const guide = buyerGuides[Object.keys(pages).find((key) => pages[key] === page)] || buyerGuides.products;
 
   return (
     <div className="showroom" ref={showroomRef}>
@@ -110,6 +113,20 @@ export default function Products({ page, onQuickView, onInquire }) {
             <button type="button" className="showroom-link" onClick={reset}>Reset filters</button>
           </div>
         )}
+      </section>
+      <section className="showroom-wrap showroom-buyer-guide" aria-labelledby="buyer-guide-heading">
+        <div>
+          <h2 id="buyer-guide-heading">{guide.heading}</h2>
+          <p>{guide.introduction}</p>
+          <a className="showroom-link" href={pages.catalogue.path}>Find the appropriate catalogue</a>
+        </div>
+        <div>
+          {guide.sections.map((section) => <section key={section.heading}>
+            <h3>{section.heading}</h3>
+            <p>{section.text}</p>
+          </section>)}
+          <a className="showroom-link" href={pages.contact.path}>Discuss your shortlist</a>
+        </div>
       </section>
       {masterpieceView ? <MasterpieceShowroomStory onInquire={onInquire} /> : <section className="showroom-trade">
         <div className="showroom-wrap">
