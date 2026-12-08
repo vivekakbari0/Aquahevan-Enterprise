@@ -48,7 +48,7 @@ export default function Products({ page, onQuickView, onInquire }) {
   const filtered = productsData.filter((product) => {
     if (brand !== 'ALL' && product.brandId !== brand) return false;
     if (category !== 'ALL' && product.category !== category) return false;
-    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku].flat().join(' ').toLowerCase();
+    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku, product.description, product.material, product.finishes, product.size].flat().join(' ').toLowerCase();
     return terms.every((term) => searchable.includes(term));
   });
 
