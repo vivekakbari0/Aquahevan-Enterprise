@@ -6,7 +6,7 @@ Phase 4 baseline 56aae312de4fad250b88e11a078661bede59e2d7. Implementation dba1e5
 
 Retain the existing ten-route architecture. All 48 names were already in initial HTML. The useful implementation gap was access to existing catalogue detail without a JavaScript dialog. The cards now have 26 native Product information disclosures containing existing descriptions and available record fields. Twenty-three explicit reference fields are also displayed visibly. Native controls work with JavaScript disabled and keep optional detail compact during browsing. Product search now includes existing description, material, finish and size fields. No new specifications or product identities were authored.
 
-[Complete matrix](product-matrix.md), [48-row CSV](product-audit.csv), [full audit JSON](product-audit.json), [initial-HTML comparison](discoverability.json), [schema readiness](schema-readiness.json), [48 mocked enquiry results](enquiry-all.json), [performance medians](performance.md) and [individual performance runs](individual-runs.csv) provide the evidence.
+[Complete matrix](product-matrix.md), [full audit JSON](product-audit.json), [initial-HTML comparison](discoverability.json), [schema readiness](schema-readiness.json), [48 mocked enquiry results](enquiry-all.json), [performance medians](performance.md) and [individual performance runs](individual-runs.json) provide the evidence.
 
 ## Evidence classification
 
@@ -18,7 +18,7 @@ Twenty-six descriptions contain 25 unique strings. Cabinet Handle 6001 and Cabin
 
 ## Complete product and verification audit
 
-The JSON and CSV record every product's name, brand, category, collection, explicit reference, description and description status, original image, grid/dialog image, alt text, image-pixel dimensions, original checksum, responsive variants, material, finishes, size/configuration, source responsibility, catalogue reference, enquiry payload, discoverability and missing-information status. Image-pixel dimensions are not physical product measurements.
+The full audit JSON records every product's name, brand, category, collection, explicit reference, description and description status, original image, grid/dialog image, alt text, image-pixel dimensions, original checksum, responsive variants, material, finishes, size/configuration, source responsibility, catalogue reference, enquiry payload, discoverability and missing-information status. Image-pixel dimensions are not physical product measurements.
 
 All original and grid files existed. Every listed responsive variant existed and passed width/upscaling checks against its manifest source. Original images and URLs are unchanged. For 21 Aquahevan products, the existing grid and enlargement use lossless white-margin-trimmed showroom copies. The original photographic files remain stored. Masterpiece images keep their existing paths and framing. No image generation, renaming, new cropping or new image optimization was performed. Physical identity for the three photo-review entries remains an owner check.
 
