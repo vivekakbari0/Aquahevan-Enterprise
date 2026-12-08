@@ -6,6 +6,14 @@ import { productEnquiry } from '../data/masterpiece';
 export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
   const image = showroomImage(product);
   const inquiry = productEnquiry(product);
+  const model = [product.sku].flat().filter(Boolean).join(', ');
+  const catalogueDetails = [
+    ['Category', product.category],
+    ['Catalogue name', product.catalogueName],
+    ['Material', product.material],
+    ['Catalogue finishes', product.finishes?.join(', ')],
+    ['Size options', product.size],
+  ].filter(([, value]) => Boolean(value));
 
   return (
     <article className="showroom-card" data-brand={product.brandId}>
@@ -18,6 +26,16 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
       <div className="showroom-card-copy">
         <p className="showroom-kicker">{product.brand} <span> / </span> {product.collection || product.category}</p>
         <h3>{product.name}</h3>
+        {model && <p className="showroom-card-reference">Model reference: {model}</p>}
+        {product.page && !product.photoReview && <details className="showroom-card-details">
+          <summary>Product information</summary>
+          {product.description && <p>{product.description}</p>}
+          <dl>{catalogueDetails.map(([label, value]) => <div key={label}>
+            <dt>{label}</dt><dd>{value}</dd>
+          </div>)}</dl>
+          <p>Masterpiece PDF, document page {product.page}. Confirm the selected options and supplied components before ordering.</p>
+          <a className="showroom-link" href="/catalogue">View catalogue downloads</a>
+        </details>}
         {product.photoReview && <p className="showroom-review">Confirm model before ordering</p>}
         <button type="button" className="showroom-link" onClick={(event) => onInquire(inquiry, event.currentTarget)}
           aria-label={`Request a quote: ${inquiry.product}`}>

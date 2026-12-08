@@ -213,3 +213,47 @@ test('prerenders distinct buyer guidance after product browsing and preserves ca
   assert.match(manufacturing, /manufacturing source/);
   assert.match(manufacturing, /Delivery destination and requested dates for discussion/);
 });
+
+test('product cards expose existing catalogue records in server HTML without inventing missing details', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const html = await readFile('dist/products.html', 'utf8');
+  const cards = html.replace(/<!--.*?-->/g, '').match(/<article class="showroom-card"[^>]*>.*?<\/article>/g);
+  assert.equal(cards.length, 48);
+  const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
+  for (const product of productsData) {
+    const card = cards.find((markup) => markup.includes('<h3>' + escape(product.name) + '</h3>'));
+    assert.ok(card, product.name);
+    const model = [product.sku].flat().filter(Boolean).join(', ');
+    if (model) assert.ok(card.includes('Model reference: ' + escape(model)), product.name);
+    if (product.page && !product.photoReview) {
+      assert.match(card, /<details class="showroom-card-details"><summary>Product information<\/summary>/);
+      assert.ok(card.includes(escape(product.description)), product.name);
+      assert.ok(card.includes('document page ' + product.page), product.name);
+      for (const value of [product.material, product.finishes?.join(', '), product.size].filter(Boolean)) {
+        assert.ok(card.includes(escape(value)), product.name);
+      }
+    } else {
+      assert.doesNotMatch(card, /<details/);
+    }
+    if (product.photoReview) assert.match(card, /Confirm model before ordering/);
+  }
+});
+
+test('all product enquiry payloads retain identity and only existing model references', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const { productEnquiry } = await import('../src/data/masterpiece.js');
+  const { inquiryWhatsAppUrl } = await import('../src/utils/inquiryService.js');
+  for (const product of productsData) {
+    const inquiry = productEnquiry(product);
+    assert.equal(inquiry.productId, product.id);
+    assert.equal(inquiry.brand, product.brand);
+    assert.equal(inquiry.category, product.category);
+    assert.equal(inquiry.model, [product.sku].flat().filter(Boolean).join(', '));
+    assert.ok(inquiry.product.includes(product.name), product.name);
+    const message = new URL(inquiryWhatsAppUrl(inquiry)).searchParams.get('text');
+    assert.ok(message.includes(product.name), product.name);
+    assert.ok(message.includes('Brand: ' + product.brand), product.name);
+    assert.ok(message.includes('Category: ' + product.category), product.name);
+    if (inquiry.model) assert.ok(message.includes('Model: ' + inquiry.model), product.name);
+  }
+});

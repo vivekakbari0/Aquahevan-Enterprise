@@ -198,3 +198,31 @@ main:has(.showroom) ~ .site-quick-contact {
 @media (max-width: 767px) {
   .showroom-buyer-guide { grid-template-columns: 1fr; }
 }
+
+.showroom-card-reference {
+  color: var(--showroom-gold);
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin-block: .5rem;
+}
+.showroom-card-details {
+  margin-block: .6rem;
+  border-block: 1px solid var(--showroom-line);
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.showroom-card-details summary {
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  color: var(--showroom-gold);
+}
+.showroom-card-details summary:focus-visible { outline: 2px solid var(--showroom-gold); outline-offset: 3px; }
+.showroom-card-details p { margin-block: .6rem; }
+.showroom-card-details dl { margin-block: .8rem; }
+.showroom-card-details dl div { margin-block: .6rem; }
+.showroom-card-details dt { font-weight: 500; color: var(--showroom-gold); }
+.showroom-card-details dd { margin: 0; }
+.showroom-card-details .showroom-link { margin-bottom: .8rem; }
