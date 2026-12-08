@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
+import { buyerGuides } from '../data/buyerGuides';
 import { productsData } from '../data/productsData';
 import { whatsappLink } from '../data/companyData';
 import { masterpieceProductsHref } from '../data/masterpieceBrand';
@@ -57,6 +58,8 @@ export default function Products({ page, onQuickView, onInquire }) {
     setCategory(page.category || 'ALL');
   }
 
+  const guide = buyerGuides[Object.keys(pages).find((key) => pages[key] === page)] || buyerGuides.products;
+
   return (
     <div className="showroom" ref={showroomRef}>
       {masterpieceView ? <MasterpieceShowroomHero heading={page.heading} onInquire={onInquire} /> : <header className="showroom-intro showroom-wrap">
@@ -110,6 +113,20 @@ export default function Products({ page, onQuickView, onInquire }) {
             <button type="button" className="showroom-link" onClick={reset}>Reset filters</button>
           </div>
         )}
+      </section>
+      <section className="showroom-wrap showroom-buyer-guide" aria-labelledby="buyer-guide-heading">
+        <div>
+          <h2 id="buyer-guide-heading">{guide.heading}</h2>
+          <p>{guide.introduction}</p>
+          <a className="showroom-link" href={pages.catalogue.path}>Find the appropriate catalogue</a>
+        </div>
+        <div>
+          {guide.sections.map((section) => <section key={section.heading}>
+            <h3>{section.heading}</h3>
+            <p>{section.text}</p>
+          </section>)}
+          <a className="showroom-link" href={pages.contact.path}>Discuss your shortlist</a>
+        </div>
       </section>
       {masterpieceView ? <MasterpieceShowroomStory onInquire={onInquire} /> : <section className="showroom-trade">
         <div className="showroom-wrap">

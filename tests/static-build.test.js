@@ -83,8 +83,8 @@ test('serves ten prerendered public URLs with canonical metadata and consistent 
 
 test('publishes the catalogue page with original covers and direct Drive download links', async () => {
   const html = await readFile('dist/catalogue.html', 'utf8');
-  assert.match(html, /<title>Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece<\/title>/);
-  assert.match(html, /<meta property="og:title" content="Product Catalogues \| Aquahevan Enterprise &amp; Masterpiece">/);
+  assert.match(html, /<title>Aquahevan &amp; Masterpiece Product Catalogues<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Aquahevan &amp; Masterpiece Product Catalogues">/);
   assert.match(html, /<meta name="robots" content="index, follow/);
   assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
   assert.doesNotMatch(html, /aria-label="Breadcrumb"|Open in Google Drive/);
@@ -193,4 +193,23 @@ test('immutable policy covers fingerprinted build scripts and styles only', asyn
   for (const file of files.filter(f => /\.(js|css)$/.test(f))) assert.ok(match.test('/assets/' + file), file);
   for (const file of await readdir('public', {recursive: true})) assert.ok(!match.test('/' + file), file);
   for (const path of ['/products', '/assets/main.js', '/sitemap.xml', '/robots.txt']) assert.ok(!match.test(path));
+});
+
+test('prerenders distinct buyer guidance after product browsing and preserves catalogue provenance', async () => {
+  const headings = new Set();
+  for (const page of [pages.products, ...Object.values(pages).filter((entry) => entry.category)]) {
+    const html = await readFile('dist' + page.path + '.html', 'utf8');
+    const heading = html.match(/id="buyer-guide-heading">([^<]+)</)[1];
+    assert.ok(!headings.has(heading), page.path);
+    headings.add(heading);
+    assert.ok(html.indexOf('showroom-grid') < html.indexOf('id="buyer-guide-heading"'), page.path);
+    assert.ok(html.includes('href="/catalogue"'), page.path);
+    assert.ok(html.includes('href="/contact"'), page.path);
+  }
+  const catalogue = await readFile('dist/catalogue.html', 'utf8');
+  assert.match(catalogue, /carries Waterweg branding/);
+  assert.match(catalogue, /printed page, product name or design number/);
+  const manufacturing = await readFile('dist/manufacturing.html', 'utf8');
+  assert.match(manufacturing, /manufacturing source/);
+  assert.match(manufacturing, /Delivery destination and requested dates for discussion/);
 });

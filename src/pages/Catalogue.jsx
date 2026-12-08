@@ -32,6 +32,9 @@ export default function Catalogue() {
                 </div>
               </div>
 
+              <p className="catalogue-summary">{id === 'aquahevan'
+                ? 'The bathroom-fittings PDF provided here carries Waterweg branding. It includes faucet ranges, health faucets, hand showers, overhead showers and fitting accessories. Use the printed product reference when making an enquiry.'
+                : 'The Masterpiece PDF covers bathroom accessories, mortise door handles, cabinet and other handles, knobs and related hardware. Use its design numbers and finish references to identify your shortlist.'}</p>
               <p className="showroom-kicker catalogue-file-details"><span>{format}</span><span>{size}</span></p>
               <a
                 className="catalogue-download"
@@ -47,6 +50,20 @@ export default function Catalogue() {
         ))}
       </div>
 
+      <section className="showroom-wrap showroom-buyer-guide" aria-labelledby="catalogue-help">
+        <div>
+          <h2 id="catalogue-help">Choose a catalogue for your enquiry.</h2>
+          <p>Use the bathroom-fittings PDF for taps, showers and related fittings, or the Masterpiece PDF for hardware and bathroom accessories. The downloadable ranges extend beyond the models displayed on this website.</p>
+          <a className="showroom-link" href="/products">Browse the website product collections</a>
+        </div>
+        <div>
+          <h3>Keep the reference with your shortlist</h3>
+          <p>Send the PDF name, printed page, product name or design number, preferred finish and quantity. Catalogue references may differ from website model names, so include the relevant page when asking us to identify an item.</p>
+          <h3>Confirm the details before ordering</h3>
+          <p>Ask our team to confirm the product source, specification, supplied components, current options and commercial terms. Include the application and delivery destination in your enquiry.</p>
+          <a className="showroom-link" href="/contact">Prepare a catalogue enquiry</a>
+        </div>
+      </section>
       <p className="showroom-wrap catalogue-download-note">If Google Drive asks for confirmation, select <strong>Download anyway</strong>.</p>
     </div>
   );
