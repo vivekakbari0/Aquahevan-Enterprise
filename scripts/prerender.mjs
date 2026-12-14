@@ -1,3 +1,5 @@
+import { productsData } from '../src/data/productsData.js';
+import { showroomImage } from '../src/data/showroomImages.js';
 import { createPageSchema, serializeSchema } from './structured-data.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -93,10 +95,20 @@ for (const page of [...Object.values(pages), notFoundPage]) {
   await writeFile(file, markup);
 }
 
-const entries = Object.values(pages).map(({ path }) => `  <url><loc>${companyInfo.website}${path}</loc></url>`);
+// Every product is already present in the prerendered Products grid.
+const productImages = [...new Set(productsData.map((product) => new URL(showroomImage(product), homepage).href))];
+const entries = Object.values(pages).map(({ path }) => {
+  const loc = `<loc>${escapeHtml(companyInfo.website + path)}</loc>`;
+  if (path !== pages.products.path) return `  <url>${loc}</url>`;
+  return [
+    `  <url>${loc}`,
+    ...productImages.map((url) => `    <image:image><image:loc>${escapeHtml(url)}</image:loc></image:image>`),
+    '  </url>',
+  ].join('\n');
+});
 await writeFile('dist/sitemap.xml', [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...entries,
   '</urlset>',
   '',

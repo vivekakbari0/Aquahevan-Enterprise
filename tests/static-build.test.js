@@ -260,3 +260,30 @@ test('all product enquiry payloads retain identity and only existing model refer
     if (inquiry.model) assert.ok(message.includes('Model: ' + inquiry.model), product.name);
   }
 });
+
+test('publishes crawlable prerendered product images in the sitemap', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const html = await readFile('dist/products.html', 'utf8');
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  assert.match(html, /data-prerendered="true"/);
+  assert.match(sitemap, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)];
+  assert.deepEqual(entries.map((entry) => entry[1]), Object.values(pages).map(({ path }) => companyInfo.website + path));
+  const productEntry = entries.find((entry) => entry[1] === companyInfo.website + pages.products.path);
+  const images = [...html.matchAll(/class="showroom-card-image"[^>]*><img\b([^>]+)>/g)];
+  assert.equal(images.length, 48);
+  const expected = [];
+  for (const [index, [, attributes]] of images.entries()) {
+    const src = attributes.match(/\bsrc="([^"]+)"/)[1].replaceAll('&amp;', '&');
+    const alt = attributes.match(/\balt="([^"]+)"/)[1];
+    assert.equal(alt, productsData[index].imageAlt.replaceAll('&', '&amp;'));
+    const url = new URL(src, companyInfo.website);
+    assert.equal(url.origin, companyInfo.website);
+    assert.ok((await readFile('dist' + decodeURIComponent(url.pathname))).length > 0, src);
+    expected.push(url.href.replaceAll('&', '&amp;'));
+  }
+  const listed = [...productEntry[2].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((entry) => entry[1]);
+  assert.deepEqual(listed, [...new Set(expected)]);
+  assert.equal(listed.length, 48);
+  assert.equal((sitemap.match(/<image:loc>/g) || []).length, listed.length);
+});
