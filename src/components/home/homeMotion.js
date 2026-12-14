@@ -6,10 +6,10 @@ export function createHomeMotion(root, desktop) {
   gsap.registerPlugin(ScrollTrigger);
 
   const viewport = 'IntersectionObserver' in window && 'animate' in Element.prototype
-    ? createHomeViewportMotion(root, { desktop })
+    ? createHomeViewportMotion(root)
     : null;
   const hero = root.querySelector('.cinematic-hero');
-  const stage = hero.querySelector('.cinematic-stage');
+  const frame = hero.querySelector('.cinematic-frame');
   const [precision, craftsmanship, design] = hero.querySelectorAll('[data-chapter]');
   const product = hero.querySelector('.cinematic-product img');
   const progress = hero.querySelector('.cinematic-progress span');
@@ -25,8 +25,8 @@ export function createHomeMotion(root, desktop) {
     const timeline = gsap.timeline({ defaults: { ease: 'none' } });
     timeline
       .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
-      .fromTo(product, { rotation: -18, yPercent: 0, xPercent: -.27, scale: 1 }, {
-        rotation: 17, yPercent: -9.7, xPercent: .13, scale: 1.07, duration: 1,
+      .fromTo(product, { rotation: -18, rotationY: -8, transformPerspective: 1100, yPercent: 0, xPercent: -.27, scale: 1 }, {
+        rotation: 17, rotationY: 8, yPercent: -5, xPercent: .13, scale: 1.07, duration: 1,
       }, 0)
       // In the reference, label and headline switch together at each third of the track.
       .set([craftsmanship, design], { visibility: 'hidden' }, 0)
@@ -35,28 +35,26 @@ export function createHomeMotion(root, desktop) {
       .set(craftsmanship, { visibility: 'hidden' }, 2 / 3)
       .set(design, { visibility: 'visible' }, 2 / 3);
     triggers.push(ScrollTrigger.create({
-      trigger: hero,
+      trigger: frame,
       start: 'top top',
-      // Run the chapters while the hero scrolls in place in the document flow.
-      end: () => `+=${Math.min(180, stage.offsetHeight * .3)}`,
+      end: () => `+=${Math.round(frame.offsetHeight * 1.2)}`,
+      pin: frame,
+      pinSpacing: true,
       animation: timeline,
       scrub: true,
     }));
 
-    if (!desktop) return;
     const story = root.querySelector('.editorial-showcase');
     const image = story.querySelector('.editorial-showcase-image img');
-    triggers.push(gsap.fromTo(image, { xPercent: 4, yPercent: 9, rotation: 2.5 }, {
-      xPercent: -2,
-      yPercent: -7,
+    triggers.push(gsap.fromTo(image, { rotation: 2.5 }, {
       rotation: 0,
       ease: 'none',
-      scrollTrigger: { trigger: story, start: 'top 93%', end: 'bottom 22%', scrub: 0.42 },
-    }).scrollTrigger);
-    triggers.push(gsap.fromTo(image, { clipPath: 'inset(0 0 58% 0)' }, {
-      clipPath: 'inset(0 0 0% 0)',
-      ease: 'none',
-      scrollTrigger: { trigger: story, start: 'top 95%', end: 'top 40%', scrub: 0.32 },
+      scrollTrigger: {
+        trigger: story,
+        start: 'top 93%',
+        end: desktop ? 'bottom 22%' : 'top 40%',
+        scrub: 0.42,
+      },
     }).scrollTrigger);
   }, root);
 
@@ -64,11 +62,11 @@ export function createHomeMotion(root, desktop) {
     cancelAnimationFrame(refreshFrame);
     refreshFrame = requestAnimationFrame(() => {
       // On a cold Back navigation the browser can restore before the track has its full height.
+      ScrollTrigger.refresh();
       if (!restoredScroll && Number.isFinite(savedScroll)) {
         restoredScroll = true;
         window.scrollTo({ top: savedScroll, behavior: 'instant' });
       }
-      ScrollTrigger.refresh();
     });
   }
 
@@ -77,9 +75,9 @@ export function createHomeMotion(root, desktop) {
   }
 
   const sizes = new ResizeObserver(refresh);
-  sizes.observe(stage);
-  sizes.observe(hero.querySelector('.cinematic-frame'));
+  sizes.observe(frame);
   document.fonts.addEventListener('loadingdone', refresh);
+  window.addEventListener('resize', refresh);
   window.addEventListener('pagehide', saveScroll);
   window.addEventListener('pageshow', refresh);
 
@@ -95,6 +93,7 @@ export function createHomeMotion(root, desktop) {
     destroy() {
       cancelAnimationFrame(refreshFrame);
       document.fonts.removeEventListener('loadingdone', refresh);
+      window.removeEventListener('resize', refresh);
       window.removeEventListener('pagehide', saveScroll);
       window.removeEventListener('pageshow', refresh);
       sizes.disconnect();

@@ -1,4 +1,9 @@
 {
+  "/assets/products/ss-soft-nozzle-shower.jpg": {
+    "width": 3072,
+    "height": 4096,
+    "widths": [160, 320, 480, 768, 960]
+  },
   "/assets/editorial/aquahevan-hand-shower-640.webp": {
     "width": 640,
     "height": 640,

@@ -11,6 +11,8 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
     ['Category', product.category],
     ['Catalogue name', product.catalogueName],
     ['Material', product.material],
+    ['Nozzle material', product.nozzleMaterial],
+    ['Shape', product.shape],
     ['Catalogue finishes', product.finishes?.join(', ')],
     ['Size options', product.size],
   ].filter(([, value]) => Boolean(value));
@@ -27,14 +29,16 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
         <p className="showroom-kicker">{product.brand} <span> / </span> {product.collection || product.category}</p>
         <h3>{product.name}</h3>
         {model && <p className="showroom-card-reference">Model reference: {model}</p>}
-        {product.page && !product.photoReview && <details className="showroom-card-details">
+        {(product.page || product.description) && !product.photoReview && <details className="showroom-card-details">
           <summary>Product information</summary>
           {product.description && <p>{product.description}</p>}
           <dl>{catalogueDetails.map(([label, value]) => <div key={label}>
             <dt>{label}</dt><dd>{value}</dd>
           </div>)}</dl>
-          <p>Masterpiece PDF, document page {product.page}. Confirm the selected options and supplied components before ordering.</p>
-          <a className="showroom-link" href="/catalogue">View catalogue downloads</a>
+          {product.page && <>
+            <p>Masterpiece PDF, document page {product.page}. Confirm the selected options and supplied components before ordering.</p>
+            <a className="showroom-link" href="/catalogue">View catalogue downloads</a>
+          </>}
         </details>}
         {product.photoReview && <p className="showroom-review">Confirm model before ordering</p>}
         <button type="button" className="showroom-link" onClick={(event) => onInquire(inquiry, event.currentTarget)}

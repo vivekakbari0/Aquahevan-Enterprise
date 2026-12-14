@@ -114,7 +114,7 @@ test('publishes both homepage brand marks outside reveal targets and without laz
   }
 });
 
-test('prerenders one original shower across three cinematic chapters with a static heading and collection link', async () => {
+test('prerenders both homepage shower photographs and preserves the three cinematic chapters', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
   assert.ok(hero);
@@ -125,8 +125,10 @@ test('prerenders one original shower across three cinematic chapters with a stat
   assert.match(hero, /Refined craftsmanship\./);
   assert.match(hero, /Explore our collections\./);
   assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
-  assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
+  assert.match(hero, /src="\/assets\/editorial\/hero-round-shower-768\.webp"/);
   assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
+  assert.match(hero, /fetchPriority="high"/i);
+  assert.match(html, /src="\/assets\/editorial\/showcase-square-shower-720\.webp"[^>]*loading="lazy"/);
 });
 
 test('excludes records, secrets and retired backend code from the static artifact', async () => {
@@ -147,7 +149,9 @@ test('prerenders Masterpiece catalogue items only in the existing product archit
   const homeHtml = await readFile('dist/index.html', 'utf8');
   const files = await readdir('dist', { recursive: true });
 
-  assert.equal(productsData.length, 48);
+  assert.equal(productsData.length, 49);
+  assert.equal(productsData.filter(({ brandId }) => brandId === 'aquahevan').length, 22);
+  assert.equal(productsData.filter(({ category }) => category === 'Overhead Shower').length, 9);
   assert.equal(masterpieceProducts.length, 26);
   assert.equal(new Set(productsData.map(({ id }) => id)).size, productsData.length);
   assert.equal(new Set(masterpieceProducts.flatMap(({ sku }) => [sku].flat().filter(Boolean))).size,
@@ -221,18 +225,18 @@ test('product cards expose existing catalogue records in server HTML without inv
   const { productsData } = await import('../src/data/productsData.js');
   const html = await readFile('dist/products.html', 'utf8');
   const cards = html.replace(/<!--.*?-->/g, '').match(/<article class="showroom-card"[^>]*>.*?<\/article>/g);
-  assert.equal(cards.length, 48);
+  assert.equal(cards.length, 49);
   const escape = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
   for (const product of productsData) {
     const card = cards.find((markup) => markup.includes('<h3>' + escape(product.name) + '</h3>'));
     assert.ok(card, product.name);
     const model = [product.sku].flat().filter(Boolean).join(', ');
     if (model) assert.ok(card.includes('Model reference: ' + escape(model)), product.name);
-    if (product.page && !product.photoReview) {
+    if ((product.page || product.description) && !product.photoReview) {
       assert.match(card, /<details class="showroom-card-details"><summary>Product information<\/summary>/);
       assert.ok(card.includes(escape(product.description)), product.name);
-      assert.ok(card.includes('document page ' + product.page), product.name);
-      for (const value of [product.material, product.finishes?.join(', '), product.size].filter(Boolean)) {
+      if (product.page) assert.ok(card.includes('document page ' + product.page), product.name);
+      for (const value of [product.material, product.nozzleMaterial, product.shape, product.finishes?.join(', '), product.size].filter(Boolean)) {
         assert.ok(card.includes(escape(value)), product.name);
       }
     } else {
@@ -271,7 +275,7 @@ test('publishes crawlable prerendered product images in the sitemap', async () =
   assert.deepEqual(entries.map((entry) => entry[1]), Object.values(pages).map(({ path }) => companyInfo.website + path));
   const productEntry = entries.find((entry) => entry[1] === companyInfo.website + pages.products.path);
   const images = [...html.matchAll(/class="showroom-card-image"[^>]*><img\b([^>]+)>/g)];
-  assert.equal(images.length, 48);
+  assert.equal(images.length, 49);
   const expected = [];
   for (const [index, [, attributes]] of images.entries()) {
     const src = attributes.match(/\bsrc="([^"]+)"/)[1].replaceAll('&amp;', '&');
@@ -284,6 +288,6 @@ test('publishes crawlable prerendered product images in the sitemap', async () =
   }
   const listed = [...productEntry[2].matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((entry) => entry[1]);
   assert.deepEqual(listed, [...new Set(expected)]);
-  assert.equal(listed.length, 48);
+  assert.equal(listed.length, 49);
   assert.equal((sitemap.match(/<image:loc>/g) || []).length, listed.length);
 });

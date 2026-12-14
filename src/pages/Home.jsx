@@ -1,5 +1,4 @@
 import '../styles/editorial-home.css';
-import { responsiveImage } from '../data/responsiveImages';
 import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
 import CinematicHero from '../components/home/CinematicHero';
@@ -11,7 +10,7 @@ import { pages } from '../data/pages';
 import { productsData } from '../data/productsData';
 
 const editorial = '/assets/editorial/';
-const featuredShower = productsData.find(({ id }) => id === 'aq-shower-08');
+const featuredShower = productsData.find(({ id }) => id === 'aq-shower-ss-soft-nozzle');
 const tradeInquiry = { brand: 'General Inquiry', product: 'Trade & Project Quotation', inquiryType: 'Project Inquiry' };
 
 export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motionPaused }) {
@@ -28,16 +27,23 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
         <div className="editorial-shell editorial-showcase-grid">
           <figure className="editorial-showcase-figure">
             <div className="editorial-showcase-image">
-              <img {...responsiveImage(editorial + 'aquaround-isolated-720.webp', 'auto, 50vw')} alt={featuredShower.imageAlt} width="720" height="720" loading="lazy" decoding="async" />
+              <img
+                src={editorial + 'showcase-square-shower-720.webp'}
+                srcSet={`${editorial}showcase-square-shower-480.webp 480w, ${editorial}showcase-square-shower-720.webp 720w, ${editorial}showcase-square-shower-960.webp 960w`}
+                sizes="(max-width: 899px) 44vw, min(23vw, 300px)"
+                alt={featuredShower.imageAlt}
+                width="720" height="1022"
+                loading="lazy" decoding="async"
+              />
             </div>
-            <figcaption><span>{featuredShower.name}</span><span>Aquahevan</span></figcaption>
+            <figcaption><span>{featuredShower.name.toUpperCase()}</span><span>{featuredShower.brand}</span></figcaption>
           </figure>
           <div className="editorial-showcase-story">
             <div data-motion-group>
               <p className="editorial-kicker" data-motion-reveal>Product focus</p>
-              <h2 id="showcase-heading" data-motion-heading>The round <em>overhead shower.</em></h2>
-              <p data-motion-reveal>AquaRound pairs a circular profile with concentric spray rings. Explore it alongside the square and rounded designs in the overhead shower collection.</p>
-              <button className="editorial-text-link" type="button" onClick={(event) => onQuickView(featuredShower, event.currentTarget)}>View AquaRound details <ArrowUpRight size={17} aria-hidden="true" /></button>
+              <h2 id="showcase-heading" data-motion-heading>The S.S. <em>Soft Nozzle Shower.</em></h2>
+              <p data-motion-reveal>A slim square stainless steel design with soft silicone nozzles. Available in various sizes to complement different bathroom spaces.</p>
+              <button className="editorial-text-link" type="button" onClick={(event) => onQuickView(featuredShower, event.currentTarget)}>View Product Details <ArrowUpRight size={17} aria-hidden="true" /></button>
             </div>
             <div className="editorial-story-note" data-motion-group>
               <h3 data-motion-heading>Specify for your project</h3>
