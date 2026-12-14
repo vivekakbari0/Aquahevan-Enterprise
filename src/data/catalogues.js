@@ -5,7 +5,8 @@ const drive = 'https://drive.google.com';
 export const catalogues = [
   {
     id: 'aquahevan',
-    name: 'Aquahevan Enterprise',
+    name: 'Waterweg',
+    downloadLabel: 'Waterweg Bathroom Fittings Catalogue',
     subtitle: 'Premium Bathroom Fittings & Plumbing Solutions',
     logo: '/assets/brand/aquahevan-logo-240.webp',
     cover: {

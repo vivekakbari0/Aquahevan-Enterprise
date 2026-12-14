@@ -75,7 +75,7 @@ export default function Footer() {
           </div>
         </div>
         <nav className="buyer-footer-catalogues" aria-label="Catalogue downloads">
-          {catalogues.map(({ id, name, downloadUrl }) => <a key={id} href={downloadUrl} target="_blank" rel="noopener noreferrer">Download {name} catalogue <span aria-hidden="true">↗</span></a>)}
+          {catalogues.map(({ id, name, downloadLabel, downloadUrl }) => <a key={id} href={downloadUrl} target="_blank" rel="noopener noreferrer">{downloadLabel || `Download ${name} catalogue`} <span aria-hidden="true">↗</span></a>)}
           <a href={companyInfo.mapUrl} target="_blank" rel="noopener noreferrer">Google Maps directions <span aria-hidden="true">↗</span></a>
         </nav>
         <div className="editorial-footer-bottom">

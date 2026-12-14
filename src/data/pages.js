@@ -15,8 +15,8 @@ export const pages = {
   },
   catalogue: {
     path: '/catalogue',
-    title: 'Aquahevan & Masterpiece Product Catalogues',
-    description: 'Download the bathroom-fittings and Masterpiece hardware PDFs provided by Aquahevan Enterprise. Find product references and prepare a model-specific enquiry.',
+    title: 'Waterweg & Masterpiece Product Catalogues',
+    description: 'Download Aquahevan Enterprise’s Waterweg bathroom fittings catalogue and the Masterpiece hardware catalogue. Find product references and prepare a model-specific enquiry.',
     titleSuffix: '',
   },
   about: {

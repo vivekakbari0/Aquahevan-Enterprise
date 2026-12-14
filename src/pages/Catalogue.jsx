@@ -14,7 +14,7 @@ export default function Catalogue() {
       </header>
 
       <div className="showroom-wrap catalogue-grid">
-        {catalogues.map(({ id, name, subtitle, logo, cover, format, size, downloadUrl }, index) => (
+        {catalogues.map(({ id, name, subtitle, logo, cover, format, size, downloadLabel, downloadUrl }, index) => (
           <article className="catalogue-card" data-brand={id} key={id} aria-labelledby={`catalogue-${id}`}>
             <div className="catalogue-cover-stage">
               <img className="catalogue-cover" {...responsiveImage(cover.src, coverSizes(cover))} alt={cover.alt}
@@ -33,7 +33,7 @@ export default function Catalogue() {
               </div>
 
               <p className="catalogue-summary">{id === 'aquahevan'
-                ? 'The bathroom-fittings PDF provided here carries Waterweg branding. It includes faucet ranges, health faucets, hand showers, overhead showers and fitting accessories. Use the printed product reference when making an enquiry.'
+                ? 'Waterweg is a brand of Aquahevan Enterprise. It includes faucet ranges, health faucets, hand showers, overhead showers and fitting accessories. Use the printed product reference when making an enquiry.'
                 : 'The Masterpiece PDF covers bathroom accessories, mortise door handles, cabinet and other handles, knobs and related hardware. Use its design numbers and finish references to identify your shortlist.'}</p>
               <p className="showroom-kicker catalogue-file-details"><span>{format}</span><span>{size}</span></p>
               <a
@@ -41,9 +41,9 @@ export default function Catalogue() {
                 href={downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Download Catalogue — ${name}, ${format}, ${size}`}
+                aria-label={`Download Catalogue — ${downloadLabel || name}, ${format}, ${size}`}
               >
-                <Download size={17} aria-hidden="true" /> Download Catalogue
+                <Download size={17} aria-hidden="true" /> {downloadLabel || 'Download Catalogue'}
               </a>
             </div>
           </article>

@@ -83,11 +83,14 @@ test('serves ten prerendered public URLs with canonical metadata and consistent 
 
 test('publishes the catalogue page with original covers and direct Drive download links', async () => {
   const html = await readFile('dist/catalogue.html', 'utf8');
-  assert.match(html, /<title>Aquahevan &amp; Masterpiece Product Catalogues<\/title>/);
-  assert.match(html, /<meta property="og:title" content="Aquahevan &amp; Masterpiece Product Catalogues">/);
+  assert.match(html, /<title>Waterweg &amp; Masterpiece Product Catalogues<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Waterweg &amp; Masterpiece Product Catalogues">/);
   assert.match(html, /<meta name="robots" content="index, follow/);
   assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
   assert.doesNotMatch(html, /aria-label="Breadcrumb"|Open in Google Drive/);
+
+  assert.match(html, /Waterweg is a brand of Aquahevan Enterprise/);
+  assert.equal((html.match(/>Waterweg Bathroom Fittings Catalogue/g) || []).length, 2);
 
   for (const { cover, downloadUrl, size } of catalogues) {
     const image = await readFile(`dist${cover.src}`);
@@ -207,7 +210,7 @@ test('prerenders distinct buyer guidance after product browsing and preserves ca
     assert.ok(html.includes('href="/contact"'), page.path);
   }
   const catalogue = await readFile('dist/catalogue.html', 'utf8');
-  assert.match(catalogue, /carries Waterweg branding/);
+  assert.match(catalogue, /Waterweg is a brand of Aquahevan Enterprise/);
   assert.match(catalogue, /printed page, product name or design number/);
   const manufacturing = await readFile('dist/manufacturing.html', 'utf8');
   assert.match(manufacturing, /manufacturing source/);

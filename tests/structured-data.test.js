@@ -43,8 +43,10 @@ test('all ten prerendered schemas share business identity and production entity 
     assert.equal(business.telephone, companyInfo.phone);
     assert.equal(business.email, companyInfo.email);
     assert.deepEqual(business.address, { '@type': 'PostalAddress', '@id': homepage + '#address', ...companyInfo.address });
-    if (baselineBusiness) assert.deepEqual(business, baselineBusiness);
-    baselineBusiness = business;
+    const { brand, ...businessIdentity } = business;
+    if (page.path !== pages.catalogue.path) assert.equal(brand, undefined);
+    if (baselineBusiness) assert.deepEqual(businessIdentity, baselineBusiness);
+    baselineBusiness = businessIdentity;
     const webpage = schema['@graph'].find((node) => node['@id'] === companyInfo.website + page.path + '#webpage');
     assert.equal(webpage.url, companyInfo.website + page.path);
     assert.equal(webpage.isPartOf['@id'], homepage + '#website');
@@ -74,7 +76,7 @@ test('listing schemas mirror visible names without unsupported product or commer
   assert.deepEqual(productsData.filter((product) => product.photoReview).map((product) => product.id), ['mp-door-01', 'aq-hand-01', 'aq-hand-03']);
 });
 
-test('catalogue documents reference original PDFs without attributing ownership', () => {
+test('catalogue documents reference original PDFs and identify the Waterweg brand', () => {
   const schema = createPageSchema(pages.catalogue);
   const documents = schema['@graph'].filter((node) => node['@type'] === 'DigitalDocument');
   assert.equal(documents.length, 2);
@@ -83,7 +85,12 @@ test('catalogue documents reference original PDFs without attributing ownership'
     assert.equal(document.encodingFormat, 'application/pdf');
     for (const key of ['brand', 'author', 'publisher', 'manufacturer', 'copyrightHolder']) assert.equal(document[key], undefined);
   });
-  assert.match(documents[0].name, /Waterweg/);
+  const waterweg = schema['@graph'].find((node) => node['@type'] === 'Brand' && node.name === 'Waterweg');
+  const business = schema['@graph'].find((node) => node['@type'] === 'Store');
+  assert.equal(documents[0].name, 'Waterweg Bathroom Fittings Catalogue');
+  assert.deepEqual(business.brand, { '@id': waterweg['@id'] });
+  assert.deepEqual(documents[0].about, business.brand);
+  assert.equal(documents[1].about, undefined);
 });
 
 test('JSON-LD serialization preserves values while protecting script boundaries', () => {

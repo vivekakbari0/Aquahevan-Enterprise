@@ -98,14 +98,18 @@ export function createPageSchema(page) {
     graph.push(list);
   } else if (page.path === pages.catalogue.path) {
     const names = {
-      aquahevan: 'Waterweg-branded bathroom fittings catalogue',
       masterpiece: 'Masterpiece Rare & Unique catalogue',
     };
+    const waterweg = { '@type': 'Brand', '@id': homepage + '#brand-waterweg', name: 'Waterweg' };
+    business.brand = { '@id': waterweg['@id'] };
+    webpage.mentions = [business.brand];
+    graph.push(waterweg);
     const documentIds = { aquahevan: 'bathroom-fittings-document', masterpiece: 'masterpiece-document' };
     const documents = catalogues.map((catalogue) => ({
       '@type': 'DigitalDocument',
       '@id': url + '#' + documentIds[catalogue.id],
-      name: names[catalogue.id],
+      name: catalogue.downloadLabel || names[catalogue.id],
+      ...(catalogue.id === 'aquahevan' && { about: business.brand }),
       url: catalogue.downloadUrl,
       encodingFormat: 'application/pdf',
     }));
