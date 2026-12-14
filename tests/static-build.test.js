@@ -114,7 +114,7 @@ test('publishes both homepage brand marks outside reveal targets and without laz
   }
 });
 
-test('prerenders one original shower across three cinematic chapters with a static heading and collection link', async () => {
+test('prerenders both homepage shower photographs and preserves the three cinematic chapters', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
   assert.ok(hero);
@@ -125,8 +125,10 @@ test('prerenders one original shower across three cinematic chapters with a stat
   assert.match(hero, /Refined craftsmanship\./);
   assert.match(hero, /Explore our collections\./);
   assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
-  assert.match(hero, /src="\/assets\/editorial\/aquavortex-isolated-768\.webp"/);
+  assert.match(hero, /src="\/assets\/editorial\/hero-round-shower-768\.webp"/);
   assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
+  assert.match(hero, /fetchPriority="high"/i);
+  assert.match(html, /src="\/assets\/editorial\/showcase-square-shower-720\.webp"[^>]*loading="lazy"/);
 });
 
 test('excludes records, secrets and retired backend code from the static artifact', async () => {

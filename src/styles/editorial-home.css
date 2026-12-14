@@ -290,7 +290,7 @@
 }
 
 .editorial-showcase-image img {
-  width: 75%;
+  width: 43%;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 22px 16px rgba(0, 0, 0, .35));
@@ -544,25 +544,27 @@
 }
 
 .cinematic-stage {
+  --hero-width: min(100%, 76rem);
+  --hero-gutter: max(clamp(1rem, 4vw, 3.25rem), calc((100% - 76rem) / 2));
   display: grid;
-  align-content: center;
   justify-items: center;
-  padding: calc(var(--nav-height) + .55rem) clamp(.4rem, 2vw, 1.5rem) .55rem;
   background: var(--editorial-obsidian);
 }
 
 .cinematic-frame {
-  container-type: inline-size;
   position: relative;
-  inline-size: min(100%, 1080px, max(258px, calc((100svh - var(--nav-height) - 7rem) * 1.125)));
-  aspect-ratio: 9 / 8;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100svh;
+  background: var(--editorial-obsidian);
 }
 
 .cinematic-composition {
   position: absolute;
-  inset: 0 0 0 4.444%;
+  inset: calc(var(--nav-height) + .75rem) var(--hero-gutter) 3.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 45.556fr) minmax(0, 50fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  column-gap: clamp(1rem, 3vw, 3rem);
 }
 
 .cinematic-text {
@@ -570,27 +572,25 @@
   min-inline-size: 0;
 }
 
+.cinematic-chapter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: clamp(.35rem, 2svh, 1.2rem);
+}
+
 .cinematic-chapter:not(:first-child) {
   visibility: hidden;
 }
 
 .cinematic-composition .cinematic-chapter-label {
-  position: absolute;
-  inset-block-start: 5.45cqw;
-  inset-inline-start: 0;
   margin: 0;
   color: var(--editorial-champagne);
-  font-size: clamp(.59rem, 2.55cqw, 1.65rem);
+  font-size: clamp(.65rem, min(1.7vw, 3svh), 1.25rem);
   letter-spacing: .095em;
   line-height: 1.3;
   text-transform: uppercase;
-}
-
-.cinematic-copy {
-  position: absolute;
-  inset: 30.5cqw 0 auto;
-  padding: .16em .18em .2em 0;
-  overflow-wrap: anywhere;
 }
 
 .cinematic-copy .cinematic-title,
@@ -603,43 +603,42 @@
 }
 
 .cinematic-title {
-  font-size: clamp(1rem, 6.05cqw, 4.1rem);
+  font-size: clamp(1.25rem, min(5.8vw, 10svh), 4.1rem);
 }
 
 .cinematic-copy .cinematic-subtitle {
-  margin-block-start: .7em;
+  margin-block-start: .55em;
   color: var(--editorial-champagne);
-  font-size: clamp(.72rem, 3.55cqw, 2.4rem);
+  font-size: clamp(.8rem, min(3vw, 5svh), 2.2rem);
   font-style: italic;
   font-weight: 400;
 }
 
 .cinematic-product {
-  grid-column: 2;
   display: grid;
   place-items: center;
   position: relative;
   isolation: isolate;
+  container-type: size;
   min-inline-size: 0;
+  min-block-size: 0;
+  background: radial-gradient(ellipse 57% 45% at 50% 49%, rgb(69 112 119 / .20), transparent 100%);
 }
 
 .cinematic-product img {
-  position: relative;
-  top: -1.3cqw;
-  width: 36.2cqw;
+  display: block;
+  width: min(78cqw, 61cqh, 33.75rem);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
 }
 
 .cinematic-bottom {
   position: absolute;
-  inset: auto 4.444% 5.1% 4.444%;
+  inset: auto var(--hero-gutter) .35rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .35rem;
-  font-size: clamp(.58rem, 2.035cqw, 1.4rem);
+  font-size: clamp(.63rem, 1.45vw, 1rem);
   letter-spacing: .045em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -673,7 +672,7 @@
 .cinematic-progress {
   position: absolute;
   inset: auto 0 0;
-  block-size: clamp(2px, 1.02cqw, 11px);
+  block-size: 3px;
 }
 
 .cinematic-progress > span {
@@ -690,11 +689,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .15rem 1rem;
-  inline-size: min(100%, 1080px, max(258px, calc((100svh - var(--nav-height) - 7rem) * 1.125)));
-  padding-inline: clamp(.45rem, 3vw, 3rem);
+  inline-size: var(--hero-width);
+  padding-inline: clamp(1rem, 4vw, 3.25rem);
   margin-block-start: .75rem;
   color: var(--editorial-chrome);
-  font-size: clamp(.72rem, 1.12vw, .95rem);
+  font-size: clamp(.8rem, 1.12vw, .95rem);
 }
 
 .cinematic-details p {
@@ -706,96 +705,22 @@
   font-size: inherit;
 }
 
-@media (min-width: 900px) and (min-height: 461px) {
-  .cinematic-stage {
-    --hero-width: min(100%, 76rem, max(48rem, calc((100svh - var(--nav-height) - 5rem) * 1.65)));
-    --hero-gutter: clamp(1.5rem, 3.4vw, 3.25rem);
-    padding-block-end: 1rem;
-  }
-
-  .cinematic-frame,
-  .cinematic-details {
-    inline-size: var(--hero-width);
-  }
-
-  .cinematic-frame {
-    aspect-ratio: auto;
-    block-size: clamp(18rem, 53svh, 34rem);
-  }
-
+@media (max-width: 899px) and (orientation: portrait) {
   .cinematic-composition {
-    inset-inline: var(--hero-gutter);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  }
-
-  .cinematic-composition .cinematic-chapter-label {
-    inset-block-start: 8%;
-  }
-
-  .cinematic-copy {
-    inset-block-start: 50%;
-    translate: 0 -50%;
-  }
-
-  .cinematic-product img {
-    top: 0;
-    width: min(43cqw, 46svh, 29rem);
-  }
-
-  .cinematic-bottom {
-    inset-inline: var(--hero-gutter);
-  }
-
-  .cinematic-details {
-    padding-inline: var(--hero-gutter);
-  }
-}
-
-@media (max-height: 460px) {
-  .cinematic-frame {
-    inline-size: min(100%, max(236px, calc((100svh - var(--nav-height) - 5.5rem) * 1.125)));
-  }
-
-  .cinematic-details {
-    inline-size: min(100%, 42rem);
-    padding-inline: .75rem;
-  }
-}
-
-@media (max-width: 699px) and (orientation: portrait) {
-  .cinematic-stage {
-    padding-block: calc(var(--nav-height) + .85rem) 1.25rem;
-  }
-
-  .cinematic-frame {
-    aspect-ratio: 1.22;
-  }
-
-  .cinematic-details {
-    padding-inline: max(.75rem, 4vw);
-    font-size: .8rem;
-  }
-
-  .cinematic-composition .cinematic-chapter-label {
-    inset-block-start: 6cqw;
-  }
-
-  .cinematic-copy {
-    inset-block-start: 20cqw;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 2fr) minmax(0, 3fr);
   }
 
   .cinematic-title {
-    font-size: clamp(1.08rem, 6.65cqw, 2.85rem);
+    font-size: clamp(1.45rem, min(10vw, 6.5svh), 3.8rem);
   }
 
-  .cinematic-product {
-    overflow: clip;
-    background: radial-gradient(ellipse 52% 35% at 49% 46%, rgb(69 112 119 / .21), transparent 100%);
+  .cinematic-copy .cinematic-subtitle {
+    font-size: clamp(.95rem, min(5vw, 3.5svh), 1.7rem);
   }
 
   .cinematic-product img {
-    /* The source has transparent margins. Keep extra room at narrow phone widths. */
-    width: clamp(42cqw, calc(43.5cqw + (100vw - 380px) * .18), 44cqw);
+    width: min(77cqw, 63cqh, 30rem);
   }
 }
 

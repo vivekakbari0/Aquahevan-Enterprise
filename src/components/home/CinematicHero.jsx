@@ -28,11 +28,11 @@ export default function CinematicHero({ onQuote }) {
             </div>
             <div className="cinematic-product">
               <img
-                src={editorial + 'aquavortex-isolated-768.webp'}
-                srcSet={`${editorial}aquavortex-isolated-480.webp 480w, ${editorial}aquavortex-isolated-768.webp 768w, ${editorial}aquavortex-isolated-1080.webp 1080w`}
-                sizes="(min-width: 900px) and (min-height: 461px) min(40vw, 55svh, 512px), (min-width: 1100px) 395px, 44vw"
-                width="768" height="768"
-                alt="AquaVortex overhead shower head with a rounded square chrome face"
+                src={editorial + 'hero-round-shower-768.webp'}
+                srcSet={`${editorial}hero-round-shower-480.webp 480w, ${editorial}hero-round-shower-768.webp 768w, ${editorial}hero-round-shower-1080.webp 1080w`}
+                sizes="(max-width: 899px) and (orientation: portrait) min(80vw, 43svh, 500px), min(40vw, 61svh, 540px)"
+                width="768" height="879"
+                alt="Round dark grey three-function shower head with a chrome rim and selector switch"
                 fetchPriority="high"
                 decoding="async"
               />

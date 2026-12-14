@@ -1,5 +1,4 @@
 import '../styles/editorial-home.css';
-import { responsiveImage } from '../data/responsiveImages';
 import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
 import CinematicHero from '../components/home/CinematicHero';
@@ -28,9 +27,16 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
         <div className="editorial-shell editorial-showcase-grid">
           <figure className="editorial-showcase-figure">
             <div className="editorial-showcase-image">
-              <img {...responsiveImage(editorial + 'aquaround-isolated-720.webp', 'auto, 50vw')} alt={featuredShower.imageAlt} width="720" height="720" loading="lazy" decoding="async" />
+              <img
+                src={editorial + 'showcase-square-shower-720.webp'}
+                srcSet={`${editorial}showcase-square-shower-480.webp 480w, ${editorial}showcase-square-shower-720.webp 720w, ${editorial}showcase-square-shower-960.webp 960w`}
+                sizes="(max-width: 899px) 44vw, min(23vw, 300px)"
+                alt="Slim square shower head with a polished face and evenly spaced nozzles"
+                width="720" height="1022"
+                loading="lazy" decoding="async"
+              />
             </div>
-            <figcaption><span>{featuredShower.name}</span><span>Aquahevan</span></figcaption>
+            <figcaption><span>Slim square shower</span><span>Aquahevan</span></figcaption>
           </figure>
           <div className="editorial-showcase-story">
             <div data-motion-group>
