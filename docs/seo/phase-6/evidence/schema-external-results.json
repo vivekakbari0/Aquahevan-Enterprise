@@ -1,0 +1,141 @@
+[
+  {
+    "file": "index.html",
+    "error": "Page.goto: net::ERR_CERT_VERIFIER_CHANGED at https://validator.schema.org/\nCall log:\n  - navigating to \"https://validator.schema.org/\", waiting until \"load\"\n"
+  },
+  {
+    "file": "products.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "catalogue.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "about.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "manufacturing.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "contact.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "products/overhead-showers.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "products/hand-showers.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "products/health-faucets.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  },
+  {
+    "file": "products/brass-door-handles.html",
+    "input": "generated HTML code",
+    "counts": [
+      [
+        "0",
+        "ERRORS"
+      ],
+      [
+        "0",
+        "WARNINGS"
+      ]
+    ],
+    "nonzero": false
+  }
+]

@@ -1,0 +1,9 @@
+src/data/buyerGuides.js
+src/data/pages.js
+src/pages/About.jsx
+src/pages/Catalogue.jsx
+src/pages/Contact.jsx
+src/pages/Home.jsx
+src/pages/Products.jsx
+src/styles/showroom.css
+tests/static-build.test.js

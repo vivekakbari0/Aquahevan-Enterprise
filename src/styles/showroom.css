@@ -164,3 +164,65 @@ main:has(.showroom) ~ .site-quick-contact {
   .showroom-search { grid-column: 1 / -1; }
   .showroom-tools > .showroom-field:not(.showroom-search) { grid-column: 1 / -1; }
 }
+
+.showroom-buyer-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--showroom-line);
+}
+.showroom-buyer-guide h2 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+.showroom-buyer-guide h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 .6rem;
+}
+.showroom-buyer-guide p, .catalogue-summary {
+  font-size: .95rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.showroom-buyer-guide section + section { margin-top: 1.5rem; }
+.showroom-buyer-guide .showroom-link { display: inline-flex; margin-top: .7rem; }
+@media (max-width: 767px) {
+  .showroom-buyer-guide { grid-template-columns: 1fr; }
+}
+
+.showroom-card-reference {
+  color: var(--showroom-gold);
+  font-size: .8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  margin-block: .5rem;
+}
+.showroom-card-details {
+  margin-block: .6rem;
+  border-block: 1px solid var(--showroom-line);
+  font-size: .85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.showroom-card-details summary {
+  min-height: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  color: var(--showroom-gold);
+}
+.showroom-card-details summary:focus-visible { outline: 2px solid var(--showroom-gold); outline-offset: 3px; }
+.showroom-card-details p { margin-block: .6rem; }
+.showroom-card-details dl { margin-block: .8rem; }
+.showroom-card-details dl div { margin-block: .6rem; }
+.showroom-card-details dt { font-weight: 500; color: var(--showroom-gold); }
+.showroom-card-details dd { margin: 0; }
+.showroom-card-details .showroom-link { margin-bottom: .8rem; }

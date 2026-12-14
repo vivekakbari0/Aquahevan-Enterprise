@@ -1,0 +1,121 @@
+{
+  "source": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "sha256": "0a4b8c4c910fc831ec8695196510973390906a5ee34dc6b862dfec4d21a12f74",
+  "results": [
+    {
+      "route": "index.html",
+      "nodes": 7,
+      "errors": []
+    },
+    {
+      "route": "products.html",
+      "nodes": 56,
+      "errors": []
+    },
+    {
+      "route": "catalogue.html",
+      "nodes": 7,
+      "errors": []
+    },
+    {
+      "route": "about.html",
+      "nodes": 7,
+      "errors": []
+    },
+    {
+      "route": "manufacturing.html",
+      "nodes": 7,
+      "errors": []
+    },
+    {
+      "route": "contact.html",
+      "nodes": 5,
+      "errors": []
+    },
+    {
+      "route": "products/overhead-showers.html",
+      "nodes": 15,
+      "errors": []
+    },
+    {
+      "route": "products/hand-showers.html",
+      "nodes": 12,
+      "errors": []
+    },
+    {
+      "route": "products/health-faucets.html",
+      "nodes": 15,
+      "errors": []
+    },
+    {
+      "route": "products/brass-door-handles.html",
+      "nodes": 10,
+      "errors": []
+    }
+  ],
+  "inventory": {
+    "Store.name": 10,
+    "Store.url": 10,
+    "Store.image": 10,
+    "Store.logo": 10,
+    "Store.telephone": 10,
+    "Store.email": 10,
+    "Store.description": 10,
+    "Store.address": 10,
+    "Store.hasMap": 10,
+    "Store.contactPoint": 10,
+    "PostalAddress.streetAddress": 10,
+    "PostalAddress.addressLocality": 10,
+    "PostalAddress.addressRegion": 10,
+    "PostalAddress.postalCode": 10,
+    "PostalAddress.addressCountry": 10,
+    "ContactPoint.telephone": 10,
+    "ContactPoint.email": 10,
+    "ContactPoint.contactType": 10,
+    "WebSite.name": 10,
+    "WebSite.url": 10,
+    "WebSite.inLanguage": 10,
+    "WebSite.publisher": 10,
+    "WebPage.url": 2,
+    "WebPage.name": 2,
+    "WebPage.description": 2,
+    "WebPage.inLanguage": 2,
+    "WebPage.isPartOf": 2,
+    "WebPage.about": 2,
+    "WebPage.mentions": 2,
+    "WebPage.mainEntity": 2,
+    "Brand.name": 12,
+    "CollectionPage.url": 6,
+    "CollectionPage.name": 6,
+    "CollectionPage.description": 6,
+    "CollectionPage.inLanguage": 6,
+    "CollectionPage.isPartOf": 6,
+    "CollectionPage.about": 6,
+    "CollectionPage.mentions": 5,
+    "CollectionPage.mainEntity": 5,
+    "ItemList.name": 5,
+    "ItemList.numberOfItems": 5,
+    "ItemList.itemListElement": 5,
+    "ListItem.position": 72,
+    "ListItem.name": 72,
+    "CollectionPage.hasPart": 1,
+    "DigitalDocument.name": 2,
+    "DigitalDocument.url": 2,
+    "DigitalDocument.encodingFormat": 2,
+    "AboutPage.url": 1,
+    "AboutPage.name": 1,
+    "AboutPage.description": 1,
+    "AboutPage.inLanguage": 1,
+    "AboutPage.isPartOf": 1,
+    "AboutPage.about": 1,
+    "AboutPage.mentions": 1,
+    "AboutPage.mainEntity": 1,
+    "ContactPage.url": 1,
+    "ContactPage.name": 1,
+    "ContactPage.description": 1,
+    "ContactPage.inLanguage": 1,
+    "ContactPage.isPartOf": 1,
+    "ContactPage.about": 1,
+    "ContactPage.mainEntity": 1
+  }
+}

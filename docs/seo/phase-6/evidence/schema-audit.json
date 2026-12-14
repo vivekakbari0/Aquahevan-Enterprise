@@ -1,0 +1,1298 @@
+[
+  {
+    "route": "/",
+    "beforeTypes": [
+      "Store",
+      "WebSite"
+    ],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "WebPage",
+      "Brand",
+      "Brand"
+    ],
+    "beforePayloadBytes": 1143,
+    "afterPayloadBytes": 2364,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "name": "Bathroom Fittings in Jamnagar | Aquahevan Enterprise",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            },
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece",
+          "name": "Masterpiece"
+        }
+      ]
+    }
+  },
+  {
+    "route": "/products",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "Brand",
+      "Brand",
+      "ItemList"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 5816,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/products#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/products",
+          "name": "Bathroom Fittings & Hardware Collections | Aquahevan",
+          "description": "Compare Aquahevan showers and health faucets with supplied Masterpiece hardware. Filter by brand or category, open a model and prepare a product enquiry.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            },
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/products#catalogue-list"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece",
+          "name": "Masterpiece"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aquahevan-enterprise.vercel.app/products#catalogue-list",
+          "name": "The product collections",
+          "numberOfItems": 48,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Royal Crest Door Handle"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AquaLux Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AquaCurv Curved Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "AquaQuad Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "AquaBox Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "AquaDual Layric Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "AquaVortex Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Aquaselect Round Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "AquaRound Round Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "AquaPaddle Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "AquaSwitch Round Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "AquaPanda Round Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "AquaSlate Square Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "AquaMassage Round Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "AquaSquare Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "AquaDelux Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "AquaSlim Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "AquaPrimium Two-Tone Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "AquaMesh Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "AquaQuad-Noir Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "AquaCuba Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "AquaCreta Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "Rose Gold Tumbler Holder"
+            },
+            {
+              "@type": "ListItem",
+              "position": 24,
+              "name": "Black Brass Soap Dish"
+            },
+            {
+              "@type": "ListItem",
+              "position": 25,
+              "name": "Black & Gold Robe Hook"
+            },
+            {
+              "@type": "ListItem",
+              "position": 26,
+              "name": "Gold Brass Soap Dish"
+            },
+            {
+              "@type": "ListItem",
+              "position": 27,
+              "name": "Rose Gold Soap Dish"
+            },
+            {
+              "@type": "ListItem",
+              "position": 28,
+              "name": "Gold Napkin Ring"
+            },
+            {
+              "@type": "ListItem",
+              "position": 29,
+              "name": "Liquid Soap Dispenser"
+            },
+            {
+              "@type": "ListItem",
+              "position": 30,
+              "name": "Double Robe Hook"
+            },
+            {
+              "@type": "ListItem",
+              "position": 31,
+              "name": "Brass Soap Dish"
+            },
+            {
+              "@type": "ListItem",
+              "position": 32,
+              "name": "Napkin Ring"
+            },
+            {
+              "@type": "ListItem",
+              "position": 33,
+              "name": "Z Black Bathroom Organizer"
+            },
+            {
+              "@type": "ListItem",
+              "position": 34,
+              "name": "Brass Glass Shelf (6 mm)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 35,
+              "name": "Mortise Door Handle 9015"
+            },
+            {
+              "@type": "ListItem",
+              "position": 36,
+              "name": "Mortise Door Handle 9031"
+            },
+            {
+              "@type": "ListItem",
+              "position": 37,
+              "name": "Long Cabinet Handle 8002"
+            },
+            {
+              "@type": "ListItem",
+              "position": 38,
+              "name": "Conceal Handle 7001"
+            },
+            {
+              "@type": "ListItem",
+              "position": 39,
+              "name": "Profile Handle 7003"
+            },
+            {
+              "@type": "ListItem",
+              "position": 40,
+              "name": "Window Handle 4001"
+            },
+            {
+              "@type": "ListItem",
+              "position": 41,
+              "name": "Cabinet Handle 6001"
+            },
+            {
+              "@type": "ListItem",
+              "position": 42,
+              "name": "Cabinet Handle 6015"
+            },
+            {
+              "@type": "ListItem",
+              "position": 43,
+              "name": "Pull Handle 3007"
+            },
+            {
+              "@type": "ListItem",
+              "position": 44,
+              "name": "Knob 1005"
+            },
+            {
+              "@type": "ListItem",
+              "position": 45,
+              "name": "Knob 1016"
+            },
+            {
+              "@type": "ListItem",
+              "position": 46,
+              "name": "Lock Body"
+            },
+            {
+              "@type": "ListItem",
+              "position": 47,
+              "name": "Cylinder Key & Knob"
+            },
+            {
+              "@type": "ListItem",
+              "position": 48,
+              "name": "Family Combo with Mortise 9008"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/catalogue",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "DigitalDocument",
+      "DigitalDocument"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2688,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/catalogue#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/catalogue",
+          "name": "Aquahevan & Masterpiece Product Catalogues",
+          "description": "Download the bathroom-fittings and Masterpiece hardware PDFs provided by Aquahevan Enterprise. Find product references and prepare a model-specific enquiry.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "hasPart": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/catalogue#bathroom-fittings-document"
+            },
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/catalogue#masterpiece-document"
+            }
+          ]
+        },
+        {
+          "@type": "DigitalDocument",
+          "@id": "https://aquahevan-enterprise.vercel.app/catalogue#bathroom-fittings-document",
+          "name": "Waterweg-branded bathroom fittings catalogue",
+          "url": "https://drive.google.com/uc?export=download&id=16GlMUMxWo10zOZ8swLu0ov1Pgi9hUqYr",
+          "encodingFormat": "application/pdf"
+        },
+        {
+          "@type": "DigitalDocument",
+          "@id": "https://aquahevan-enterprise.vercel.app/catalogue#masterpiece-document",
+          "name": "Masterpiece Rare & Unique catalogue",
+          "url": "https://drive.google.com/uc?export=download&id=16F40GzKoznJuW6w2uMjzXrfW6M5zjZEw",
+          "encodingFormat": "application/pdf"
+        }
+      ]
+    }
+  },
+  {
+    "route": "/about",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "AboutPage",
+      "Brand",
+      "Brand"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2361,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "AboutPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/about#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/about",
+          "name": "About Aquahevan Enterprise | Jamnagar",
+          "description": "Meet Aquahevan Enterprise in Dared, Jamnagar. Learn about its bathroom-fittings manufacturing, separate Masterpiece supply portfolio and retail and trade enquiries.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            },
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece",
+          "name": "Masterpiece"
+        }
+      ]
+    }
+  },
+  {
+    "route": "/manufacturing",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "WebPage",
+      "Brand",
+      "Brand"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2387,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/manufacturing#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/manufacturing",
+          "name": "Bathroom Fittings Manufacturer in Jamnagar | Aquahevan",
+          "description": "Discuss bathroom-fittings manufacturing and trade requirements with Aquahevan in Dared, Jamnagar. Share model references, quantities and delivery requirements.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            },
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece",
+          "name": "Masterpiece"
+        }
+      ]
+    }
+  },
+  {
+    "route": "/contact",
+    "beforeTypes": [
+      "Store",
+      "WebSite"
+    ],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "ContactPage"
+    ],
+    "beforePayloadBytes": 1143,
+    "afterPayloadBytes": 2005,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "ContactPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/contact#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/contact",
+          "name": "Contact Aquahevan Enterprise | Jamnagar",
+          "description": "Contact Aquahevan Enterprise in Dared, Jamnagar for bathroom fittings and Masterpiece hardware enquiries. Find phone, email, directions and the enquiry form.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "route": "/products/overhead-showers",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "Brand",
+      "ItemList"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 3058,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/overhead-showers#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/products/overhead-showers",
+          "name": "Overhead Showers \u2013 Square & Round Designs | Aquahevan",
+          "description": "Browse Aquahevan square and round overhead showers. Shortlist models and ask about dimensions, connections and installation requirements before ordering.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/products/overhead-showers#catalogue-list"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/overhead-showers#catalogue-list",
+          "name": "Overhead Showers",
+          "numberOfItems": 8,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "AquaLux Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AquaCurv Curved Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AquaQuad Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "AquaBox Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "AquaDual Layric Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "AquaVortex Square Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Aquaselect Round Overhead Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "AquaRound Round Overhead Shower"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/products/hand-showers",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "Brand",
+      "ItemList"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2756,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/hand-showers#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/products/hand-showers",
+          "name": "Hand Showers & Handheld Designs | Aquahevan",
+          "description": "Explore Aquahevan hand shower models. Compare documented designs and confirm hoses, brackets, connections and supplied components with our team.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/products/hand-showers#catalogue-list"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/hand-showers#catalogue-list",
+          "name": "Hand Showers",
+          "numberOfItems": 5,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "AquaPaddle Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AquaSwitch Round Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AquaPanda Round Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "AquaSlate Square Hand Shower"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "AquaMassage Round Hand Shower"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/products/health-faucets",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "Brand",
+      "ItemList"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2976,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/health-faucets#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/products/health-faucets",
+          "name": "Health Faucets & Bathroom Fittings | Aquahevan",
+          "description": "Browse Aquahevan health faucets for retail and trade enquiries. Share model names and quantities, and confirm connections, finishes and included components.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/products/health-faucets#catalogue-list"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-aquahevan",
+          "name": "Aquahevan"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/health-faucets#catalogue-list",
+          "name": "Health Faucets",
+          "numberOfItems": 8,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "AquaSquare Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AquaDelux Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AquaSlim Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "AquaPrimium Two-Tone Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "AquaMesh Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "AquaQuad-Noir Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "AquaCuba Health Faucet"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "AquaCreta Health Faucet"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "route": "/products/brass-door-handles",
+    "beforeTypes": [],
+    "afterTypes": [
+      "Store",
+      "WebSite",
+      "CollectionPage",
+      "Brand",
+      "ItemList"
+    ],
+    "beforePayloadBytes": 0,
+    "afterPayloadBytes": 2660,
+    "bodyIdentical": true,
+    "status": 200,
+    "hydratedGraphIdentical": true,
+    "graph": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Store",
+          "@id": "https://aquahevan-enterprise.vercel.app/#business",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "image": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "logo": "https://aquahevan-enterprise.vercel.app/assets/brand/aquahevan-logo.png",
+          "telephone": "+918511657132",
+          "email": "aquahevanenterprise@gmail.com",
+          "description": "Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Browse Aquahevan showers and health faucets, or enquire about supplied Masterpiece hardware.",
+          "address": {
+            "@type": "PostalAddress",
+            "@id": "https://aquahevan-enterprise.vercel.app/#address",
+            "streetAddress": "Opposite Apple Gate 2, Plot No. 265, Road No. 2, GIDC Phase 2, Dared",
+            "addressLocality": "Jamnagar",
+            "addressRegion": "Gujarat",
+            "postalCode": "361004",
+            "addressCountry": "IN"
+          },
+          "hasMap": "https://maps.app.goo.gl/s1pJr5CamN8iwi4E8?g_st=ac",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "@id": "https://aquahevan-enterprise.vercel.app/#contact-point",
+            "telephone": "+918511657132",
+            "email": "aquahevanenterprise@gmail.com",
+            "contactType": "Customer enquiries"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://aquahevan-enterprise.vercel.app/#website",
+          "name": "Aquahevan Enterprise",
+          "url": "https://aquahevan-enterprise.vercel.app/",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles#webpage",
+          "url": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles",
+          "name": "Masterpiece Brass Door Handles | Aquahevan",
+          "description": "Explore supplied Masterpiece door handles, including models 9015 and 9031. Ask about door thickness, handing, lock compatibility and project quantities.",
+          "inLanguage": "en-IN",
+          "isPartOf": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#website"
+          },
+          "about": {
+            "@id": "https://aquahevan-enterprise.vercel.app/#business"
+          },
+          "mentions": [
+            {
+              "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece"
+            }
+          ],
+          "mainEntity": {
+            "@id": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles#catalogue-list"
+          }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://aquahevan-enterprise.vercel.app/#brand-masterpiece",
+          "name": "Masterpiece"
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://aquahevan-enterprise.vercel.app/products/brass-door-handles#catalogue-list",
+          "name": "Masterpiece Brass Door Handles",
+          "numberOfItems": 3,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Royal Crest Door Handle"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Mortise Door Handle 9015"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mortise Door Handle 9031"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

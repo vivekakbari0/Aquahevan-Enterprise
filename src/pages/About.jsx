@@ -38,7 +38,7 @@ export default function About({ onInquire, manufacturing = false }) {
             <h1>{manufacturing ? <>Bathroom fittings.<br /><em>Made in Jamnagar.</em></> : <>About Aquahevan <em>Enterprise.</em></>}</h1>
             <p>{manufacturing
               ? 'Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Discuss showers, plumbing accessories and hardware for your range or project with our team.'
-              : 'Based in Dared, Jamnagar, Aquahevan Enterprise manufactures bathroom fittings and serves wholesale and retail buyers. We also handle enquiries for Masterpiece architectural hardware.'}</p>
+              : 'Based in Dared, Jamnagar, Aquahevan Enterprise manufactures bathroom fittings and serves wholesale and retail buyers. Masterpiece is a separate supplied brand. Our team helps retail and trade buyers prepare model-specific enquiries.'}</p>
             <div className="corporate-actions">
               <TradeButton onInquire={onInquire} product={topic} label={manufacturing ? 'Start a trade enquiry' : 'Talk to our team'} />
               <a className="corporate-link" href={manufacturing ? '#capabilities' : pages.manufacturing.path}>
@@ -91,6 +91,24 @@ export default function About({ onInquire, manufacturing = false }) {
           <h2>Look closely at the details.</h2>
           <p>From the shape of a shower face to the position of its outlets, the details inform how a fitting looks and fits. Send us the model reference so we can discuss the material, finish and dimensions that apply to it.</p>
           <a className="corporate-link" href={pages.overheadShowers.path}>Explore overhead showers <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </div>
+      </section>}
+
+      {manufacturing && <section className="corporate-shell corporate-section" aria-labelledby="quotation-preparation">
+        <p className="corporate-kicker">Prepare your enquiry</p>
+        <h2 id="quotation-preparation">A clear brief starts with the model.</h2>
+        <p>Share the information below so we can discuss sourcing and the details that apply to your order.</p>
+        <ul>
+          <li>Brand, model name and catalogue reference or page.</li>
+          <li>Required quantities and the intended application.</li>
+          <li>Dimensions, connections, finish preferences and installation questions to confirm.</li>
+          <li>Delivery destination and requested dates for discussion.</li>
+        </ul>
+        <p>Ask us to confirm the manufacturing source, available options and commercial terms for each model.</p>
+        <div className="corporate-actions">
+          <a className="corporate-link" href={pages.catalogue.path}>Find catalogue references</a>
+          <a className="corporate-link" href={pages.overheadShowers.path}>Compare overhead showers</a>
+          <a className="corporate-link" href={pages.contact.path}>Send your requirements</a>
         </div>
       </section>}
 

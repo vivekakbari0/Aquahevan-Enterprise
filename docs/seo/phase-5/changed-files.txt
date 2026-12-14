@@ -1,0 +1,4 @@
+src/components/ProductCard.jsx
+src/pages/Products.jsx
+src/styles/showroom.css
+tests/static-build.test.js

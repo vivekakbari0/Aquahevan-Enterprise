@@ -1,0 +1,34 @@
+
+> aquahevan-enterprise@1.0.0 test
+> node --test tests/*.test.js
+
+✔ mobile showcase scroll work follows proximity and cannot resume after cleanup (4.629516ms)
+✔ sends the Web3Forms JSON contract and normalizes both Indian mobile formats (54.783489ms)
+✔ supports international numbers and omits blank optional fields (0.982977ms)
+✔ rejects invalid details, a checked honeypot, and missing configuration without a request (0.551052ms)
+✔ prevents overlapping requests and unlocks after failure (0.928105ms)
+✔ requires a positive API response and distinguishes provider and network errors (2.301173ms)
+✔ prefills a WhatsApp inquiry with the entered details on the official number (0.999551ms)
+✔ carries optional B2B fields and product identifiers through email and WhatsApp (0.667076ms)
+✔ repository guard blocks staged records and finds records removed before a branch tip (198.528558ms)
+✔ Vercel uses the full build and maps each non-homepage URL to its prerendered HTML (5.780554ms)
+✔ serves ten prerendered public URLs with canonical metadata and consistent contacts (83.849131ms)
+✔ publishes the catalogue page with original covers and direct Drive download links (2.961047ms)
+✔ publishes both homepage brand marks outside reveal targets and without lazy loading (1.014403ms)
+✔ prerenders one original shower across three cinematic chapters with a static heading and collection link (0.855226ms)
+✔ excludes records, secrets and retired backend code from the static artifact (7.367211ms)
+✔ prerenders Masterpiece catalogue items only in the existing product architecture (4.733482ms)
+✔ prerenders the Contact map on demand with independent directions (0.558804ms)
+✔ direct URLs load their own page family and critical CSS from the document head (3.801962ms)
+✔ immutable policy covers fingerprinted build scripts and styles only (3.517397ms)
+✔ prerenders distinct buyer guidance after product browsing and preserves catalogue provenance (1.074142ms)
+✔ product cards expose existing catalogue records in server HTML without inventing missing details (1.758494ms)
+✔ all product enquiry payloads retain identity and only existing model references (1.522742ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 652.01189

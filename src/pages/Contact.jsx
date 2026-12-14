@@ -39,7 +39,7 @@ export default function Contact() {
           <h1>Contact Aquahevan <em>Enterprise.</em></h1>
         </div>
         <div className="buyer-hero-copy">
-          <p>Talk to our team about bathroom fittings, Masterpiece hardware or a trade order. Share the models, quantities and requirements you have in mind.</p>
+          <p>Talk to our team about bathroom fittings, Masterpiece hardware or a trade order. Include the brand, model name or catalogue reference, quantity and delivery destination so we can discuss your requirements.</p>
           <div className="buyer-actions">
             <a className="buyer-button" href="#trade-enquiry">Start an enquiry <ArrowDown size={16} aria-hidden="true" /></a>
             <a className="buyer-link" href={pages.catalogue.path}>Browse catalogues</a>
