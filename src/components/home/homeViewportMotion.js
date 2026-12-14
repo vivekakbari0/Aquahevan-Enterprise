@@ -1,4 +1,3 @@
-const clamp = (value) => Math.min(1, Math.max(0, value));
 const editorialEase = 'cubic-bezier(.22, .75, .22, 1)';
 const headingFrames = [
   { transform: 'translateY(26px)', opacity: 0.62 },
@@ -17,44 +16,11 @@ const catalogueFrames = [
   { clipPath: 'inset(0 0 0 0)', transform: 'translateX(0)' },
 ];
 
-export function createHomeViewportMotion(root, { desktop = false } = {}) {
-  const product = root.querySelector('.editorial-showcase-image');
+export function createHomeViewportMotion(root) {
   const pending = new Set(root.querySelectorAll('[data-motion-group], [data-motion-collection]'));
   const running = new Map();
-  let frame = 0;
   let paused = false;
   let suspended = false;
-  let lastProduct;
-  if (!desktop) root.dataset.nativeMotion = '';
-
-  function update() {
-    frame = 0;
-    if (paused || suspended) return;
-
-    if (desktop) return;
-    const height = window.innerHeight;
-    const productTop = product.getBoundingClientRect().top;
-    const productProgress = clamp((height * 0.96 - productTop) / (height * 0.54));
-    if (productProgress !== lastProduct) {
-      product.style.setProperty('--showcase-shift', `${(44 - productProgress * 69).toFixed(2)}px`);
-      product.style.setProperty('--showcase-drift', `${(15 - productProgress * 23).toFixed(2)}px`);
-      product.style.setProperty('--showcase-mask', `${((1 - productProgress) * 56).toFixed(2)}%`);
-      lastProduct = productProgress;
-    }
-  }
-
-  function schedule() {
-    if (!frame && !paused && !suspended) frame = requestAnimationFrame(update);
-  }
-
-  // Start tracking the mobile showcase before it enters the viewport.
-  const proximity = desktop ? null : new IntersectionObserver((entries) => {
-    const entry = entries[entries.length - 1];
-    window.removeEventListener('scroll', schedule);
-    if (paused || suspended) return;
-    if (entry.isIntersecting) window.addEventListener('scroll', schedule, { passive: true });
-    schedule();
-  }, { rootMargin: '150px 0px' });
 
   function play(element, frames, duration, delay = 0) {
     if (element.matches(':focus-visible, :focus-within')) return;
@@ -93,15 +59,10 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
 
   function syncActivity() {
     if (paused || suspended) {
-      cancelAnimationFrame(frame);
-      frame = 0;
       observer.disconnect();
-      proximity?.disconnect();
-      window.removeEventListener('scroll', schedule);
       for (const animation of running.values()) animation.finish();
     } else {
       for (const target of pending) observer.observe(target);
-      proximity?.observe(product);
     }
   }
 
@@ -116,7 +77,6 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
   }
 
   root.addEventListener('focusin', onFocus);
-  if (!desktop) window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pagehide', onPageHide);
   window.addEventListener('pageshow', onPageShow);
   syncActivity();
@@ -129,15 +89,9 @@ export function createHomeViewportMotion(root, { desktop = false } = {}) {
     },
     destroy() {
       suspended = true;
-      cancelAnimationFrame(frame);
       observer.disconnect();
-      proximity?.disconnect();
       for (const animation of running.values()) animation.cancel();
-      for (const property of ['--showcase-shift', '--showcase-drift', '--showcase-mask']) product.style.removeProperty(property);
-      delete root.dataset.nativeMotion;
       root.removeEventListener('focusin', onFocus);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
       window.removeEventListener('pagehide', onPageHide);
       window.removeEventListener('pageshow', onPageShow);
     },

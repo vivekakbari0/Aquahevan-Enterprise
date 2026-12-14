@@ -6,7 +6,7 @@ export function createHomeMotion(root, desktop) {
   gsap.registerPlugin(ScrollTrigger);
 
   const viewport = 'IntersectionObserver' in window && 'animate' in Element.prototype
-    ? createHomeViewportMotion(root, { desktop })
+    ? createHomeViewportMotion(root)
     : null;
   const hero = root.querySelector('.cinematic-hero');
   const frame = hero.querySelector('.cinematic-frame');
@@ -44,20 +44,17 @@ export function createHomeMotion(root, desktop) {
       scrub: true,
     }));
 
-    if (!desktop) return;
     const story = root.querySelector('.editorial-showcase');
     const image = story.querySelector('.editorial-showcase-image img');
-    triggers.push(gsap.fromTo(image, { xPercent: 4, yPercent: 9, rotation: 2.5 }, {
-      xPercent: -2,
-      yPercent: -7,
+    triggers.push(gsap.fromTo(image, { rotation: 2.5 }, {
       rotation: 0,
       ease: 'none',
-      scrollTrigger: { trigger: story, start: 'top 93%', end: 'bottom 22%', scrub: 0.42 },
-    }).scrollTrigger);
-    triggers.push(gsap.fromTo(image, { clipPath: 'inset(0 0 58% 0)' }, {
-      clipPath: 'inset(0 0 0% 0)',
-      ease: 'none',
-      scrollTrigger: { trigger: story, start: 'top 95%', end: 'top 40%', scrub: 0.32 },
+      scrollTrigger: {
+        trigger: story,
+        start: 'top 93%',
+        end: desktop ? 'bottom 22%' : 'top 40%',
+        scrub: 0.42,
+      },
     }).scrollTrigger);
   }, root);
 
