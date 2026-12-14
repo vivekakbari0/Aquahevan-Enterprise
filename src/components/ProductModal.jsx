@@ -53,7 +53,8 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
   const details = [
     ['Collection', product.collection], ['Catalogue name', product.catalogueName],
     ['Model / SKU', [product.sku].flat().filter(Boolean).join(', ')],
-    ['Material', product.material], ['Catalogue finishes', product.finishes?.join(', ')], ['Size options', product.size],
+    ['Material', product.material], ['Nozzle material', product.nozzleMaterial], ['Shape', product.shape],
+    ['Catalogue finishes', product.finishes?.join(', ')], ['Size options', product.size],
   ].filter(([, value]) => Boolean(value));
   const related = productsData.filter((item) => item.id !== product.id && item.brandId === product.brandId && item.category === product.category)
     .sort((a, b) => Number(Boolean(product.collection && b.collection === product.collection)) - Number(Boolean(product.collection && a.collection === product.collection)))
