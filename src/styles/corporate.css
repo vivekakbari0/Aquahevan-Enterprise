@@ -45,6 +45,7 @@
 .corporate-ivory { background: var(--corp-ivory); color: var(--corp-ink); --corp-line: #826e514f; }
 .corporate-ivory p { color: #334548; }
 .corporate-ivory .corporate-kicker { color: var(--corp-aqua); }
+.corporate-profile-copy p + p { margin-block-start: .85rem; }
 .corporate-lines section { border-top: 1px solid var(--corp-line); padding-block: 1.1rem; }
 .corporate-mark { display: block; margin-bottom: .8rem; object-fit: contain; background: #fff; }
 .corporate-audiences { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem clamp(1rem,4vw,4rem); list-style: none; padding: 0; margin: 1.5rem 0 0; }

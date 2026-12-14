@@ -38,7 +38,7 @@ export default function About({ onInquire, manufacturing = false }) {
             <h1>{manufacturing ? <>Bathroom fittings.<br /><em>Made in Jamnagar.</em></> : <>About Aquahevan <em>Enterprise.</em></>}</h1>
             <p>{manufacturing
               ? 'Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar. Discuss showers, plumbing accessories and hardware for your range or project with our team.'
-              : 'Based in Dared, Jamnagar, Aquahevan Enterprise manufactures bathroom fittings and serves wholesale and retail buyers. Masterpiece is a separate supplied brand. Our team helps retail and trade buyers prepare model-specific enquiries.'}</p>
+              : 'Aquahevan Enterprise is a bathroom fittings manufacturer based in Dared, Jamnagar.'}</p>
             <div className="corporate-actions">
               <TradeButton onInquire={onInquire} product={topic} label={manufacturing ? 'Start a trade enquiry' : 'Talk to our team'} />
               <a className="corporate-link" href={manufacturing ? '#capabilities' : pages.manufacturing.path}>
@@ -55,19 +55,17 @@ export default function About({ onInquire, manufacturing = false }) {
         </header>
       </div>
 
-      <section className="corporate-ivory" id="capabilities">
+      {manufacturing ? <section className="corporate-ivory" id="capabilities">
         <div className="corporate-shell corporate-section corporate-columns">
           <header>
-            <p className="corporate-kicker">{manufacturing ? 'Manufacturing and supply' : 'Our business'}</p>
-            <h2>{manufacturing ? 'One enquiry. Two distinct product ranges.' : 'From Jamnagar to your project.'}</h2>
-            <p>{manufacturing
-              ? 'We confirm the source, specification and available options for the model you are considering.'
-              : 'We work with buyers to identify the right models, clarify the available finishes and confirm quantities and ordering terms before they place an order.'}</p>
+            <p className="corporate-kicker">Manufacturing and supply</p>
+            <h2>One enquiry. Two distinct product ranges.</h2>
+            <p>We confirm the source, specification and available options for the model you are considering.</p>
           </header>
           <div className="corporate-lines">
             <section>
               <img className="corporate-mark" src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan" width="96" height="48" loading="lazy" />
-              <h3>{manufacturing ? 'In-house manufacturing' : 'Bathroom fittings and plumbing'}</h3>
+              <h3>In-house manufacturing</h3>
               <p>Aquahevan manufactures bathroom fittings in Jamnagar. Its catalogue includes overhead showers, hand showers, health faucets and plumbing accessories. Ask us about the manufacturing source and details for individual models.</p>
               <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
             </section>
@@ -79,7 +77,22 @@ export default function About({ onInquire, manufacturing = false }) {
             </section>
           </div>
         </div>
-      </section>
+      </section> : <section className="corporate-ivory" id="capabilities" aria-labelledby="company-profile">
+        <div className="corporate-shell corporate-section corporate-columns">
+          <header>
+            <h2 id="company-profile">Manufacturing and supply.</h2>
+            <p>We welcome domestic and international enquiries from wholesalers, distributors, dealers, retailers, architects, interior designers and project buyers.</p>
+          </header>
+          <div className="corporate-profile-copy">
+            <p>Our bathroom fittings range includes overhead showers, hand showers, health faucets and plumbing accessories. Waterweg is our own brand.</p>
+            <p>We separately supply Masterpiece architectural hardware, brass door fittings and bathroom accessories. Ask our team to confirm the manufacturing source and specifications for individual models.</p>
+            <div className="corporate-actions">
+              <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="corporate-link" href={masterpieceProductsHref}>Browse Masterpiece products <ArrowUpRight size={15} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </div>
+      </section>}
 
       {manufacturing && <section className="corporate-shell corporate-section corporate-quality">
         <figure className="corporate-photo corporate-detail-photo">
@@ -112,7 +125,7 @@ export default function About({ onInquire, manufacturing = false }) {
         </div>
       </section>}
 
-      <section className={manufacturing ? 'corporate-ivory' : 'corporate-trade'}>
+      {manufacturing && <section className="corporate-ivory">
         <div className="corporate-shell corporate-section">
           <p className="corporate-kicker">Business supply</p>
           <h2>Let’s plan your order.</h2>
@@ -120,13 +133,14 @@ export default function About({ onInquire, manufacturing = false }) {
             {audiences.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}
           </ul>
         </div>
-      </section>
+      </section>}
       <section className="corporate-contact corporate-shell corporate-section corporate-columns">
         <div>
           <p className="corporate-kicker">Contact our Jamnagar team</p>
           <h2>Discuss your next order.</h2>
+          {!manufacturing && <p>Send your shortlist or model references, quantities and delivery destination. We can discuss finishes, installation details, ordering terms and any documentation you need.</p>}
           <div className="corporate-actions">
-            <TradeButton onInquire={onInquire} product={topic} label="Discuss your requirements" />
+            {manufacturing && <TradeButton onInquire={onInquire} product={topic} label="Discuss your requirements" />}
             <a className="corporate-link" href={whatsappLink(`Hello Aquahevan Enterprise, I would like to discuss ${topic.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
