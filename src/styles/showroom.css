@@ -47,6 +47,7 @@
   flex: none;
   width: 100%;
   aspect-ratio: 1;
+  contain: paint;
   box-sizing: border-box;
   background: #e6e2db;
   padding: 0;
@@ -60,6 +61,16 @@
   height: 86%;
   display: block;
   object-fit: contain;
+}
+.showroom-image-placeholder { display: none; }
+.showroom-card-image[data-image-pending] .showroom-image-placeholder {
+  position: absolute;
+  inset: 15%;
+  display: grid;
+  place-items: center;
+  color: #475352;
+  font-size: .78rem;
+  overflow-wrap: anywhere;
 }
 .showroom-card-arrow { display: grid; place-items: center; position: absolute; right: .55rem; bottom: .55rem; width: 33px; height: 33px; background: var(--showroom-dark); color: var(--showroom-paper); }
 .showroom-card-copy { flex: 1; display: flex; flex-direction: column; align-items: start; padding-block: .65rem .25rem; }

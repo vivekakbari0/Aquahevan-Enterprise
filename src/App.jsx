@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { pages } from './data/pages';
@@ -8,7 +8,7 @@ const MasterpieceProfile = lazy(() => import('./components/MasterpieceProfile'))
 const ProductModal = lazy(() => import('./components/ProductModal'));
 const InquiryModal = lazy(() => import('./components/InquiryModal'));
 
-export default function App({ page, Page }) {
+export default function App({ page, Page, ProductDetails = ProductModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickView, setQuickView] = useState(null);
   const [brandProfile, setBrandProfile] = useState(null);
@@ -18,14 +18,11 @@ export default function App({ page, Page }) {
 
   const activePage = page.category ? 'products' : Object.keys(pages).find((key) => pages[key] === page);
 
-  const openInquiry = (data = { brand: 'General Inquiry', product: 'General Inquiry' }, opener = document.activeElement) => {
+  const openInquiry = useCallback((data = { brand: 'General Inquiry', product: 'General Inquiry' }, opener = document.activeElement) => {
     setInquiryData({ data, opener });
-  };
+  }, []);
 
-  const productActions = {
-    onQuickView: (product, opener) => setQuickView({ product, opener }),
-    onInquire: openInquiry,
-  };
+  const openQuickView = useCallback((product, opener) => setQuickView({ product, opener }), []);
 
   return (
     <div className="app-root">
@@ -47,7 +44,7 @@ export default function App({ page, Page }) {
             </div>
           </section>
         ) : (
-          <Page page={page} {...productActions} onOpenMasterpiece={setBrandProfile}
+          <Page page={page} onQuickView={openQuickView} onInquire={openInquiry} onOpenMasterpiece={setBrandProfile}
             motionPaused={overlayOpen} manufacturing={activePage === 'manufacturing'} />
         )}
       </main>
@@ -57,7 +54,8 @@ export default function App({ page, Page }) {
       <Suspense fallback={null}>
         {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
         {quickView && (
-          <ProductModal
+          <ProductDetails
+            responsivePreview={ProductDetails !== ProductModal}
             product={quickView.product}
             opener={quickView.opener}
             onClose={() => setQuickView(null)}

@@ -185,7 +185,10 @@ test('direct URLs load their own page family and critical CSS from the document 
     const styles = [...head.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)"/g)];
     assert.ok(styles.length > 0, route);
     for (const [, asset] of [...entries, ...styles]) await readFile(`dist${asset}`);
-    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:ProductModal|InquiryModal|homeMotion|MasterpieceProfile)-/);
+    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:InquiryModal|homeMotion|MasterpieceProfile)-/);
+    const productDetails = /rel="modulepreload"[^>]+ProductModal-/;
+    if (family === 'Products') assert.match(head, productDetails, route);
+    else assert.doesNotMatch(head, productDetails, route);
   }
 });
 

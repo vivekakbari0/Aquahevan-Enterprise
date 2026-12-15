@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { gridSizes, responsiveImage } from '../data/responsiveImages';
 import { ArrowUpRight } from 'lucide-react';
 import { showroomImage } from '../data/showroomImages';
 import { productEnquiry } from '../data/masterpiece';
 
-export default function ProductCard({ product, onQuickView, onInquire, eager = false }) {
+export default memo(function ProductCard({ product, onQuickView, onInquire, eager = false }) {
   const image = showroomImage(product);
   const inquiry = productEnquiry(product);
   const model = [product.sku].flat().filter(Boolean).join(', ');
@@ -22,7 +23,9 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
       <button type="button" className="showroom-card-image" aria-haspopup="dialog"
         onClick={(event) => onQuickView(product, event.currentTarget)} aria-label={`Quick view: ${product.name}`}>
         <img {...responsiveImage(image, gridSizes(image))} alt={product.imageAlt}
-          loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          loading={eager ? 'eager' : 'lazy'} decoding="async"
+          onLoad={(event) => event.currentTarget.parentElement.removeAttribute('data-image-pending')} />
+        <span className="showroom-image-placeholder" aria-hidden="true">{product.name}</span>
         <span className="showroom-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
       </button>
       <div className="showroom-card-copy">
@@ -48,4 +51,4 @@ export default function ProductCard({ product, onQuickView, onInquire, eager = f
       </div>
     </article>
   );
-}
+});

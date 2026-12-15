@@ -8,9 +8,10 @@ import { productsData } from '../data/productsData';
 import '../styles/showroom.css';
 import { inquiryWhatsAppUrl } from '../utils/inquiryService';
 
-export default function ProductModal({ product: initialProduct, opener, onClose, onInquire }) {
+export default function ProductModal({ product: initialProduct, opener, onClose, onInquire, responsivePreview = false }) {
   const [product, setProduct] = useState(initialProduct);
   const [enlarged, setEnlarged] = useState(false);
+  const [gridPreview] = useState(() => responsivePreview ? opener?.querySelector('img')?.currentSrc : null);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleRef = useRef(null);
@@ -49,6 +50,13 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
     }
   }
 
+  const image = showroomImage(product);
+  let detailImage = { src: image };
+  if (responsivePreview && !enlarged) {
+    detailImage = product === initialProduct && gridPreview
+      ? { src: gridPreview }
+      : responsiveImage(image, '(max-width: 650px) 76vw, min(46vw, 32rem)');
+  }
   const inquiry = productEnquiry(product);
   const details = [
     ['Collection', product.collection], ['Catalogue name', product.catalogueName],
@@ -83,7 +91,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
       </div>
       <div className="showroom-detail">
         <figure className="showroom-detail-figure">
-          <img src={showroomImage(product)} alt={product.imageAlt} />
+          <img {...detailImage} alt={product.imageAlt} decoding="async" />
           <button ref={imageToggle} className="showroom-link" type="button" aria-pressed={enlarged}
             aria-label={enlarged ? 'Return to product details' : 'Enlarge image'} onClick={() => setEnlarged(!enlarged)}>
             {enlarged ? <ZoomOut size={17} aria-hidden="true" /> : <ZoomIn size={17} aria-hidden="true" />}

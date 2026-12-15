@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { buyerGuides } from '../data/buyerGuides';
 import { productsData } from '../data/productsData';
@@ -17,6 +17,14 @@ const catalogueCategories = {
   aquahevan: bathCategories,
 };
 const brands = [['ALL', 'All brands'], ['aquahevan', 'Aquahevan'], ['masterpiece', 'Masterpiece']];
+const searchableProducts = productsData.map((product) => ({
+  product,
+  keywords: [
+    product.name, product.catalogueName, product.brand, product.category, product.collection,
+    product.sku, product.description, product.material, product.nozzleMaterial, product.shape,
+    product.finishes, product.size,
+  ].flat().join(' ').toLowerCase(),
+}));
 
 export default function Products({ page, onQuickView, onInquire }) {
   const [brand, setBrand] = useState('ALL');
@@ -44,13 +52,46 @@ export default function Products({ page, onQuickView, onInquire }) {
   }, []);
 
   const masterpieceView = brand === 'masterpiece' || (brand === 'ALL' && page === pages.doorHandles);
-  const terms = search.toLowerCase().trim().split(/\s+/);
-  const filtered = productsData.filter((product) => {
-    if (brand !== 'ALL' && product.brandId !== brand) return false;
-    if (category !== 'ALL' && product.category !== category) return false;
-    const searchable = [product.name, product.catalogueName, product.brand, product.category, product.collection, product.sku, product.description, product.material, product.nozzleMaterial, product.shape, product.finishes, product.size].flat().join(' ').toLowerCase();
-    return terms.every((term) => searchable.includes(term));
-  });
+  const filtered = useMemo(() => {
+    const terms = search.toLowerCase().trim().split(/\s+/);
+    return searchableProducts.filter(({ product, keywords }) => (
+      (brand === 'ALL' || product.brandId === brand) &&
+      (category === 'ALL' || product.category === category) &&
+      terms.every((term) => keywords.includes(term))
+    )).map(({ product }) => product);
+  }, [brand, category, search]);
+
+  const gridRef = useRef(null);
+  useEffect(() => {
+    if (!gridRef.current) return;
+    const images = gridRef.current.querySelectorAll('.showroom-card-image img');
+    for (const image of images) {
+      image.parentElement.toggleAttribute('data-image-pending', !image.complete || !image.naturalWidth);
+    }
+    if (!('IntersectionObserver' in window)) return;
+    // Keep native lazy loading, but give nearby images a head start and
+    // prioritize the visible row when a visitor jumps past earlier rows.
+    const near = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.loading = 'eager';
+        near.unobserve(target);
+      }
+    }, { rootMargin: '500px 0px' });
+    const visible = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        target.fetchPriority = isIntersecting ? 'high' : 'auto';
+      }
+    });
+    for (const image of images) {
+      if (image.loading === 'lazy') near.observe(image);
+      visible.observe(image);
+    }
+    return () => {
+      near.disconnect();
+      visible.disconnect();
+    };
+  }, [filtered]);
 
   function reset() {
     setSearch('');
@@ -102,7 +143,7 @@ export default function Products({ page, onQuickView, onInquire }) {
         <h2 id="showroom-results" className="visually-hidden">Catalogue results</h2>
         <p className="showroom-count" role="status">{filtered.length} {filtered.length === 1 ? 'product' : 'products'}</p>
         {filtered.length ? (
-          <div className="showroom-grid">
+          <div className="showroom-grid" ref={gridRef}>
             {filtered.map((product, index) => (
               <ProductCard key={product.id} product={product} eager={!masterpieceView && index < 2} onQuickView={onQuickView} onInquire={onInquire} />
             ))}
