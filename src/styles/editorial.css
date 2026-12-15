@@ -292,9 +292,7 @@
   }
 
   .editorial-header .brand-name {
-    font-size: clamp(.73rem, 2.65vw, .89rem);
     white-space: normal;
-    max-width: 11ch;
   }
 
   .editorial-header-chat {
