@@ -52,6 +52,7 @@
 }
 
 .editorial-header .brand-logo {
+  min-height: 44px;
   gap: .85rem;
 }
 
@@ -275,22 +276,22 @@
 }
 
 @media (max-width: 649px) {
-  .editorial-header-home .nav-actions {
+  .editorial-header .nav-actions {
     gap: .2rem;
   }
 
-  .editorial-header-home .brand-logo {
+  .editorial-header .brand-logo {
     gap: .45rem;
     min-width: 0;
     flex-shrink: 1;
   }
 
-  .editorial-header-home .brand-landscape-badge {
+  .editorial-header .brand-landscape-badge {
     width: 80px;
     height: 37px;
   }
 
-  .editorial-header-home .brand-name {
+  .editorial-header .brand-name {
     font-size: clamp(.73rem, 2.65vw, .89rem);
     white-space: normal;
     max-width: 11ch;
@@ -299,7 +300,7 @@
   .editorial-header-chat {
     display: grid;
     place-items: center;
-    min-width: 42px;
+    min-width: 44px;
     min-height: 44px;
     color: var(--editorial-champagne);
   }
