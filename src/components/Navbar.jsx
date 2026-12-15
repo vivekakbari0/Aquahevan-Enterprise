@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Menu, X, Phone, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { pages } from '../data/pages';
 import { companyInfo } from '../data/companyData';
@@ -47,6 +48,14 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
     setMobileMenuOpen(false);
   }
 
+  function handleNavigation(event) {
+    if (!mobileMenuOpen || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    // Release the drawer's scroll lock before native navigation can save this document for Back.
+    flushSync(() => setMobileMenuOpen(false));
+  }
+
   function handleMenuKeys(event) {
     if (!mobileMenuOpen) return;
     if (event.key === 'Escape') {
@@ -71,10 +80,10 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
 
   return (
     <>
-      <header className={`navbar-wrapper editorial-header${isHome ? ' editorial-header-home' : ''}${isHome && !scrolled && !mobileMenuOpen ? ' editorial-header-clear' : ''}`}>
+      <header className={`navbar-wrapper editorial-header${isHome && !scrolled && !mobileMenuOpen ? ' editorial-header-clear' : ''}`}>
         <div className="container navbar-container">
           {/* Official Registered Brand Logo (Landscape Badge) */}
-          <a className="brand-logo" href={pages.home.path} title="Aquahevan Enterprise Jamnagar">
+          <a className="brand-logo" href={pages.home.path} aria-label="Aquahevan Enterprise home" onClick={handleNavigation}>
             <div className="brand-landscape-badge">
               <img
                 src="/assets/brand/aquahevan-logo-240.webp"
@@ -82,9 +91,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                 className="brand-official-logo"
               />
             </div>
-            <div>
-              <div className="brand-name">Aquahevan Enterprise</div>
-            </div>
+            <span className="brand-name">Aquahevan Enterprise</span>
           </a>
 
           {/* Right Navigation & Actions Cluster */}
@@ -116,11 +123,9 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                 <span>Request a Quote</span>
                 <ArrowUpRight size={14} />
               </button>
-              {isHome && (
-                <a className="editorial-header-chat" href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-                  <MessageSquare size={19} aria-hidden="true" />
-                </a>
-              )}
+              <a className="editorial-header-chat" href={companyInfo.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                <MessageSquare size={19} aria-hidden="true" />
+              </a>
               {/* Mobile Hamburger Toggle */}
               <button
                 type="button"
@@ -132,7 +137,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                 aria-expanded={mobileMenuOpen}
                 aria-controls={mobileMenuOpen ? "mobile-navigation" : undefined}
               >
-                {mobileMenuOpen ? <X size={26} color="var(--accent-champagne)" /> : <Menu size={26} color="var(--accent-champagne)" />}
+                {mobileMenuOpen ? <X size={26} color="var(--accent-champagne)" aria-hidden="true" /> : <Menu size={26} color="var(--accent-champagne)" aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -155,6 +160,7 @@ export default function Navbar({ activePage, mobileMenuOpen, setMobileMenuOpen, 
                   <a
                     href={pages[item.id].path}
                     className={`mobile-nav-link ${activePage === item.id ? 'active' : ''}`}
+                    onClick={handleNavigation}
                     aria-current={activePage === item.id ? "page" : undefined}
                   >
                     <span>{item.label}</span>
