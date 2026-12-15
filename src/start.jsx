@@ -9,7 +9,7 @@ import './styles/luxury-theme.css';
 import './styles/responsive.css';
 import './styles/editorial.css';
 
-export function start(Page) {
+export function start(Page, { ProductDetails } = {}) {
   if (document.readyState === "complete") enableNavigationIntent();
   else window.addEventListener("load", enableNavigationIntent, { once: true });
   const root = document.getElementById('root');
@@ -26,7 +26,7 @@ export function start(Page) {
     const app = (
       <React.StrictMode>
         <ErrorBoundary>
-          <App Page={Page} page={getPage(window.location.pathname)} />
+          <App Page={Page} page={getPage(window.location.pathname)} ProductDetails={ProductDetails} />
         </ErrorBoundary>
       </React.StrictMode>
     );

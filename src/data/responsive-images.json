@@ -171,12 +171,12 @@
   "/images/masterpiece/knob-1005.webp": {
     "width": 124,
     "height": 124,
-    "widths": []
+    "widths": [112]
   },
   "/images/masterpiece/knob-1016.webp": {
     "width": 131,
     "height": 124,
-    "widths": []
+    "widths": [112]
   },
   "/images/masterpiece/lock-body.webp": {
     "width": 453,

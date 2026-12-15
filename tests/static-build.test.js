@@ -185,7 +185,10 @@ test('direct URLs load their own page family and critical CSS from the document 
     const styles = [...head.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)"/g)];
     assert.ok(styles.length > 0, route);
     for (const [, asset] of [...entries, ...styles]) await readFile(`dist${asset}`);
-    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:ProductModal|InquiryModal|homeMotion|MasterpieceProfile)-/);
+    assert.doesNotMatch(head, /rel="modulepreload"[^>]+(?:InquiryModal|homeMotion|MasterpieceProfile)-/);
+    const productDetails = /rel="modulepreload"[^>]+ProductModal-/;
+    if (family === 'Products') assert.match(head, productDetails, route);
+    else assert.doesNotMatch(head, productDetails, route);
   }
 });
 
@@ -290,4 +293,17 @@ test('publishes crawlable prerendered product images in the sitemap', async () =
   assert.deepEqual(listed, [...new Set(expected)]);
   assert.equal(listed.length, 49);
   assert.equal((sitemap.match(/<image:loc>/g) || []).length, listed.length);
+});
+
+test('preloads a real thumbnail for every catalogue product without preloading on Home', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const atlas = JSON.parse(await readFile('src/data/catalogue-thumbnails.json', 'utf8'));
+  assert.deepEqual(Object.keys(atlas.positions).sort(), productsData.map(({ id }) => id).sort());
+  const photo = await readFile('dist' + atlas.src);
+  assert.equal(photo.subarray(8, 12).toString(), 'WEBP');
+  assert.ok(photo.length < 60 * 1024);
+  const catalogue = await readFile('dist/products.html', 'utf8');
+  assert.ok(catalogue.includes(`rel="preload" as="image" href="${atlas.src}"`));
+  assert.equal((catalogue.match(/class="catalogue-thumbnail"/g) || []).length, productsData.length);
+  assert.ok(!(await readFile('dist/index.html', 'utf8')).includes(atlas.src));
 });

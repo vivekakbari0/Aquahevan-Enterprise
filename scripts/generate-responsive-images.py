@@ -38,6 +38,8 @@ for url in sorted(paths):
             targets = [240, 320, 480, 640, 768, 960]
         hero = source.stem == "mortise-door-handle-9015"
         candidates = sorted({w for w in targets if w < width * .88} | {width})
+        if source.stem in {"knob-1005", "knob-1016"}:
+            candidates = sorted({*candidates, 112})
         widths = []
         for w in candidates:
             pixels = original.resize((w, round(height * w / width)), Image.Resampling.LANCZOS)
