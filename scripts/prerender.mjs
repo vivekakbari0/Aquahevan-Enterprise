@@ -7,6 +7,7 @@ import { companyInfo, notFoundPage, pages, pageTitle, render, routeComponent } f
 
 const template = await readFile('dist/index.html', 'utf8');
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+const thumbnails = JSON.parse(await readFile('src/data/catalogue-thumbnails.json', 'utf8'));
 
 async function entryHead(page) {
   const name = routeComponent(page);
@@ -33,6 +34,7 @@ async function entryHead(page) {
     return `<link rel="stylesheet" crossorigin href="/${file}">`;
   }));
   return [
+    ...(name === 'Products' ? [`<link rel="preload" as="image" href="${thumbnails.src}" fetchpriority="high">`] : []),
     ...styles,
     ...imports.map(chunk => `<link rel="modulepreload" crossorigin href="/${chunk.file}"${priority}>`),
     `<script type="module" crossorigin src="/${entry.file}"${priority}></script>`,

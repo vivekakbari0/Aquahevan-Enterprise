@@ -1,3 +1,4 @@
+import CatalogueThumbnail, { revealCachedCataloguePhoto, revealCataloguePhoto } from './CatalogueThumbnail';
 import { responsiveImage } from '../data/responsiveImages';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, ZoomIn, ZoomOut } from 'lucide-react';
@@ -11,7 +12,6 @@ import { inquiryWhatsAppUrl } from '../utils/inquiryService';
 export default function ProductModal({ product: initialProduct, opener, onClose, onInquire, responsivePreview = false }) {
   const [product, setProduct] = useState(initialProduct);
   const [enlarged, setEnlarged] = useState(false);
-  const [gridPreview] = useState(() => responsivePreview ? opener?.querySelector('img')?.currentSrc : null);
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleRef = useRef(null);
@@ -51,12 +51,12 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
   }
 
   const image = showroomImage(product);
-  let detailImage = { src: image };
-  if (responsivePreview && !enlarged) {
-    detailImage = product === initialProduct && gridPreview
-      ? { src: gridPreview }
-      : responsiveImage(image, '(max-width: 650px) 76vw, min(46vw, 32rem)');
-  }
+  const detailImage = responsivePreview && !enlarged
+    ? responsiveImage(image, '(max-width: 650px) 76vw, min(46vw, 32rem)', {
+      includeOriginal: false,
+      keepOriginalSrc: false,
+    })
+    : { src: image };
   const inquiry = productEnquiry(product);
   const details = [
     ['Collection', product.collection], ['Catalogue name', product.catalogueName],
@@ -91,7 +91,13 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
       </div>
       <div className="showroom-detail">
         <figure className="showroom-detail-figure">
-          <img {...detailImage} alt={product.imageAlt} decoding="async" />
+          {responsivePreview ? (
+            <div className="catalogue-detail-photo" key={`${product.id}-${enlarged}`}>
+              <img {...detailImage} alt={product.imageAlt} decoding="async" fetchPriority="high"
+                ref={revealCachedCataloguePhoto} onLoad={revealCataloguePhoto} />
+              <CatalogueThumbnail productId={product.id} />
+            </div>
+          ) : <img {...detailImage} alt={product.imageAlt} decoding="async" />}
           <button ref={imageToggle} className="showroom-link" type="button" aria-pressed={enlarged}
             aria-label={enlarged ? 'Return to product details' : 'Enlarge image'} onClick={() => setEnlarged(!enlarged)}>
             {enlarged ? <ZoomOut size={17} aria-hidden="true" /> : <ZoomIn size={17} aria-hidden="true" />}
@@ -123,7 +129,7 @@ export default function ProductModal({ product: initialProduct, opener, onClose,
         <h3 id="related-product-title">Related products</h3>
         <ul>{related.map((item) => <li key={item.id}>
           <button type="button" onClick={() => setProduct(item)}>
-            <img {...responsiveImage(showroomImage(item), '3.5rem')} alt="" loading="lazy" />
+            <img {...responsiveImage(showroomImage(item), '3.5rem', { includeOriginal: !responsivePreview, keepOriginalSrc: !responsivePreview })} alt="" loading="lazy" />
             <span>{item.name}</span><ArrowUpRight size={15} aria-hidden="true" />
           </button>
         </li>)}</ul>

@@ -62,16 +62,23 @@
   display: block;
   object-fit: contain;
 }
-.showroom-image-placeholder { display: none; }
-.showroom-card-image[data-image-pending] .showroom-image-placeholder {
+.catalogue-thumbnail {
+  display: block;
   position: absolute;
-  inset: 15%;
-  display: grid;
-  place-items: center;
-  color: #475352;
-  font-size: .78rem;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  pointer-events: none;
 }
+.showroom-card-image .catalogue-thumbnail {
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+}
+.catalogue-detail-photo { position: relative; width: 100%; }
+.catalogue-detail-photo img { display: block; }
+.catalogue-detail-photo .catalogue-thumbnail { inset: 0; width: 100%; height: 100%; }
+.showroom-card-image:not([data-photo-ready]) img,
+.catalogue-detail-photo:not([data-photo-ready]) img { opacity: 0; }
+[data-photo-ready] > .catalogue-thumbnail { visibility: hidden; }
 .showroom-card-arrow { display: grid; place-items: center; position: absolute; right: .55rem; bottom: .55rem; width: 33px; height: 33px; background: var(--showroom-dark); color: var(--showroom-paper); }
 .showroom-card-copy { flex: 1; display: flex; flex-direction: column; align-items: start; padding-block: .65rem .25rem; }
 .showroom-card .showroom-kicker { font-size: .63rem; min-height: 3em; }

@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import CatalogueThumbnail, { revealCachedCataloguePhoto, revealCataloguePhoto } from './CatalogueThumbnail';
 import { gridSizes, responsiveImage } from '../data/responsiveImages';
 import { ArrowUpRight } from 'lucide-react';
 import { showroomImage } from '../data/showroomImages';
@@ -22,10 +23,10 @@ export default memo(function ProductCard({ product, onQuickView, onInquire, eage
     <article className="showroom-card" data-brand={product.brandId}>
       <button type="button" className="showroom-card-image" aria-haspopup="dialog"
         onClick={(event) => onQuickView(product, event.currentTarget)} aria-label={`Quick view: ${product.name}`}>
-        <img {...responsiveImage(image, gridSizes(image))} alt={product.imageAlt}
-          loading={eager ? 'eager' : 'lazy'} decoding="async"
-          onLoad={(event) => event.currentTarget.parentElement.removeAttribute('data-image-pending')} />
-        <span className="showroom-image-placeholder" aria-hidden="true">{product.name}</span>
+        <img {...responsiveImage(image, gridSizes(image), { includeOriginal: false })} alt={product.imageAlt}
+          loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'low'} decoding="async"
+          ref={revealCachedCataloguePhoto} onLoad={revealCataloguePhoto} />
+        <CatalogueThumbnail productId={product.id} />
         <span className="showroom-card-arrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
       </button>
       <div className="showroom-card-copy">

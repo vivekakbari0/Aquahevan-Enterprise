@@ -63,34 +63,18 @@ export default function Products({ page, onQuickView, onInquire }) {
 
   const gridRef = useRef(null);
   useEffect(() => {
-    if (!gridRef.current) return;
-    const images = gridRef.current.querySelectorAll('.showroom-card-image img');
-    for (const image of images) {
-      image.parentElement.toggleAttribute('data-image-pending', !image.complete || !image.naturalWidth);
-    }
-    if (!('IntersectionObserver' in window)) return;
-    // Keep native lazy loading, but give nearby images a head start and
-    // prioritize the visible row when a visitor jumps past earlier rows.
-    const near = new IntersectionObserver((entries) => {
+    if (!gridRef.current || !('IntersectionObserver' in window)) return;
+    // The shared thumbnails are already available. Keep the sharper versions
+    // native-lazy and prioritize the viewport and immediately adjacent rows.
+    const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.loading = 'eager';
-        near.unobserve(target);
+        if (target.loading === 'lazy') target.fetchPriority = isIntersecting ? 'high' : 'low';
       }
-    }, { rootMargin: '500px 0px' });
-    const visible = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        target.fetchPriority = isIntersecting ? 'high' : 'auto';
-      }
-    });
-    for (const image of images) {
-      if (image.loading === 'lazy') near.observe(image);
-      visible.observe(image);
+    }, { rootMargin: '160px 0px' });
+    for (const image of gridRef.current.querySelectorAll('.showroom-card-image img')) {
+      if (image.loading === 'lazy') observer.observe(image);
     }
-    return () => {
-      near.disconnect();
-      visible.disconnect();
-    };
+    return () => observer.disconnect();
   }, [filtered]);
 
   function reset() {

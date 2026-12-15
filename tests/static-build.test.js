@@ -294,3 +294,16 @@ test('publishes crawlable prerendered product images in the sitemap', async () =
   assert.equal(listed.length, 49);
   assert.equal((sitemap.match(/<image:loc>/g) || []).length, listed.length);
 });
+
+test('preloads a real thumbnail for every catalogue product without preloading on Home', async () => {
+  const { productsData } = await import('../src/data/productsData.js');
+  const atlas = JSON.parse(await readFile('src/data/catalogue-thumbnails.json', 'utf8'));
+  assert.deepEqual(Object.keys(atlas.positions).sort(), productsData.map(({ id }) => id).sort());
+  const photo = await readFile('dist' + atlas.src);
+  assert.equal(photo.subarray(8, 12).toString(), 'WEBP');
+  assert.ok(photo.length < 60 * 1024);
+  const catalogue = await readFile('dist/products.html', 'utf8');
+  assert.ok(catalogue.includes(`rel="preload" as="image" href="${atlas.src}"`));
+  assert.equal((catalogue.match(/class="catalogue-thumbnail"/g) || []).length, productsData.length);
+  assert.ok(!(await readFile('dist/index.html', 'utf8')).includes(atlas.src));
+});

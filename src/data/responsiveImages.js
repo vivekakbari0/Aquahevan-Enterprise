@@ -29,10 +29,11 @@ export function avifSources(src) {
   return candidates(src, images[src].avif, 'avif').join(', ');
 }
 
-export function responsiveImage(src, sizes) {
+export function responsiveImage(src, sizes, { includeOriginal = true, keepOriginalSrc = true } = {}) {
   if (!images[src]) return { src };
   const { width, height, widths } = images[src];
   const sources = candidates(src, widths, 'webp');
-  if (!widths.includes(width)) sources.push(`${encodeURI(src)} ${width}w`);
-  return { src, width, height, srcSet: sources.join(', '), sizes };
+  if (includeOriginal && !widths.includes(width)) sources.push(`${encodeURI(src)} ${width}w`);
+  const fallback = keepOriginalSrc || !sources.length ? src : sources[0].split(' ')[0];
+  return { src: fallback, width, height, srcSet: sources.join(', '), sizes };
 }

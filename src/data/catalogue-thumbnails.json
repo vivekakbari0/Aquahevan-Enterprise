@@ -1,0 +1,204 @@
+{
+  "src": "/images/responsive/product-contact-sheet-505bb0d832ea.webp",
+  "width": 768,
+  "height": 672,
+  "cell": 96,
+  "positions": {
+    "mp-door-01": [
+      0,
+      0
+    ],
+    "aq-shower-01": [
+      96,
+      0
+    ],
+    "aq-shower-02": [
+      192,
+      0
+    ],
+    "aq-shower-03": [
+      288,
+      0
+    ],
+    "aq-shower-04": [
+      384,
+      0
+    ],
+    "aq-shower-05": [
+      480,
+      0
+    ],
+    "aq-shower-06": [
+      576,
+      0
+    ],
+    "aq-shower-07": [
+      672,
+      0
+    ],
+    "aq-shower-08": [
+      0,
+      96
+    ],
+    "aq-hand-01": [
+      96,
+      96
+    ],
+    "aq-hand-02": [
+      192,
+      96
+    ],
+    "aq-hand-03": [
+      288,
+      96
+    ],
+    "aq-hand-04": [
+      384,
+      96
+    ],
+    "aq-hand-05": [
+      480,
+      96
+    ],
+    "aq-faucet-01": [
+      576,
+      96
+    ],
+    "aq-faucet-02": [
+      672,
+      96
+    ],
+    "aq-faucet-03": [
+      0,
+      192
+    ],
+    "aq-faucet-04": [
+      96,
+      192
+    ],
+    "aq-faucet-05": [
+      192,
+      192
+    ],
+    "aq-faucet-06": [
+      288,
+      192
+    ],
+    "aq-faucet-07": [
+      384,
+      192
+    ],
+    "aq-faucet-08": [
+      480,
+      192
+    ],
+    "aq-shower-ss-soft-nozzle": [
+      576,
+      192
+    ],
+    "masterpiece-s-thetic-rose-gold-tumbler-holder": [
+      672,
+      192
+    ],
+    "masterpiece-fantatik-black-brass-soap-dish": [
+      0,
+      288
+    ],
+    "masterpiece-ikonik-black-gold-robe-hook": [
+      96,
+      288
+    ],
+    "masterpiece-royal-valentine-gold-brass-soap-dish": [
+      192,
+      288
+    ],
+    "masterpiece-qubix-3943-rose-gold-soap-dish": [
+      288,
+      288
+    ],
+    "masterpiece-sere-gold-napkin-ring": [
+      384,
+      288
+    ],
+    "masterpiece-creast-3943-liquid-soap-dispenser": [
+      480,
+      288
+    ],
+    "masterpiece-ellipse-3943-double-robe-hook": [
+      576,
+      288
+    ],
+    "masterpiece-project-round-brass-soap-dish": [
+      672,
+      288
+    ],
+    "masterpiece-project-square-napkin-ring": [
+      0,
+      384
+    ],
+    "masterpiece-combo-brass-z-black-bathroom-organizer": [
+      96,
+      384
+    ],
+    "masterpiece-shelf-khutti-brass-glass-shelf": [
+      192,
+      384
+    ],
+    "masterpiece-mortise-door-handle-9015": [
+      288,
+      384
+    ],
+    "masterpiece-mortise-door-handle-9031": [
+      384,
+      384
+    ],
+    "masterpiece-long-cabinet-handle-8002": [
+      480,
+      384
+    ],
+    "masterpiece-conceal-handle-7001": [
+      576,
+      384
+    ],
+    "masterpiece-profile-handle-7003": [
+      672,
+      384
+    ],
+    "masterpiece-window-handle-4001": [
+      0,
+      480
+    ],
+    "masterpiece-cabinet-handle-6001": [
+      96,
+      480
+    ],
+    "masterpiece-cabinet-handle-6015": [
+      192,
+      480
+    ],
+    "masterpiece-pull-handle-3007": [
+      288,
+      480
+    ],
+    "masterpiece-knob-1005": [
+      384,
+      480
+    ],
+    "masterpiece-knob-1016": [
+      480,
+      480
+    ],
+    "masterpiece-lock-body": [
+      576,
+      480
+    ],
+    "masterpiece-cylinder-key-knob": [
+      672,
+      480
+    ],
+    "masterpiece-family-combo-9008": [
+      0,
+      576
+    ]
+  }
+}
