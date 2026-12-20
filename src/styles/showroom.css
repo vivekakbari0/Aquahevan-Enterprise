@@ -100,7 +100,7 @@
 .showroom-dialog::backdrop { background: #050809cf; }
 .showroom-dialog-head { display: flex; align-items: center; justify-content: space-between; padding: .3rem .8rem .3rem 1rem; border-bottom: 1px solid var(--showroom-line); background: var(--showroom-dark); position: sticky; z-index: 1; top: 0; }
 .showroom-dialog-head button { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; }
-.showroom-dialog-head [data-brand="aquahevan"] { color: #abd2da; }
+.showroom-dialog-head [data-brand="oresa"] { color: #abd2da; }
 .showroom-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
 .showroom-detail-figure { background: #e6e2db; display: grid; justify-items: center; padding: clamp(.6rem,2vw,1.5rem); }
 .showroom-detail-figure img { width: 100%; height: clamp(14rem, 38vw, 34rem); object-fit: contain; }
@@ -149,8 +149,8 @@
 }
 
 /* Keep the studio photos on white so the original finishes read without blending. */
-.showroom-card[data-brand="aquahevan"] .showroom-card-image,
-.showroom-dialog:has([data-brand="aquahevan"]) .showroom-detail-figure {
+.showroom-card[data-brand="oresa"] .showroom-card-image,
+.showroom-dialog:has([data-brand="oresa"]) .showroom-detail-figure {
   background: #fff;
 }
 

@@ -51,7 +51,7 @@ export default function Footer() {
             </a>
             <a className="buyer-footer-masterpiece" href={masterpieceProductsHref}><img src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="91px" width="385" height="161" alt="Masterpiece collections" loading="lazy" decoding="async" /></a>
             <p>Aquahevan Enterprise</p>
-            <p>Bathroom fittings manufacturing and wholesale in Jamnagar, Gujarat.</p>
+            <p>ORESA bathroom fittings manufacturing and wholesale in Jamnagar, Gujarat.</p>
           </div>
           <nav aria-label="Footer navigation">
             <h2>Explore</h2>

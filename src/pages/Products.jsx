@@ -14,9 +14,9 @@ const hardwareCategories = productsData.filter(({ brandId }) => brandId === 'mas
 const catalogueCategories = {
   ALL: [...new Set(['Door Handles', 'Cabinet Handles', 'Locks', ...bathCategories, ...hardwareCategories])],
   masterpiece: [...new Set(hardwareCategories)],
-  aquahevan: bathCategories,
+  oresa: bathCategories,
 };
-const brands = [['ALL', 'All brands'], ['aquahevan', 'Aquahevan'], ['masterpiece', 'Masterpiece']];
+const brands = [['ALL', 'All brands'], ['oresa', 'ORESA'], ['masterpiece', 'Masterpiece']];
 const searchableProducts = productsData.map((product) => ({
   product,
   keywords: [

@@ -59,13 +59,13 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
           <div className="editorial-origin-main" data-motion-group>
             <p className="editorial-kicker" data-motion-reveal>Manufacturing &amp; wholesale</p>
             <h2 id="origin-heading" data-motion-heading>Made in <em>Jamnagar.</em></h2>
-            <p data-motion-reveal>Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar, Gujarat. Explore Aquahevan overhead showers, hand showers and health faucets. Our team welcomes retail, wholesale and project enquiries.</p>
+            <p data-motion-reveal>Aquahevan Enterprise manufactures bathroom fittings in Dared, Jamnagar, Gujarat. Explore ORESA overhead showers, hand showers and health faucets. Our team welcomes retail, wholesale and project enquiries.</p>
             <a className="editorial-text-link" href={pages.about.path}>About Aquahevan Enterprise <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
           <div className="editorial-origin-brands">
             <article className="editorial-brand-row" data-motion-group>
-              <img className="editorial-brand-mark" src="/assets/brand/aquahevan-logo-240.webp" alt="" width="240" height="240" fetchPriority="low" />
-              <div><h3 data-motion-reveal>Aquahevan</h3><p data-motion-reveal>Bathroom fittings and plumbing solutions from Aquahevan Enterprise.</p>
+              <img className="editorial-brand-mark" src="/assets/brand/oresa-logo.webp" alt="" width="3000" height="2456" loading="lazy" decoding="async" fetchPriority="low" />
+              <div><h3 data-motion-reveal>ORESA</h3><p data-motion-reveal>The official bathroom fittings brand of Aquahevan Enterprise.</p>
                 <a className="editorial-text-link" href={pages.products.path}>Browse bathroom fittings <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
               <span className="editorial-motion-rule" data-motion-rule aria-hidden="true" />

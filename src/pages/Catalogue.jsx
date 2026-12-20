@@ -33,7 +33,7 @@ export default function Catalogue() {
               </div>
 
               <p className="catalogue-summary">{id === 'aquahevan'
-                ? 'Waterweg is a brand of Aquahevan Enterprise. It includes faucet ranges, health faucets, hand showers, overhead showers and fitting accessories. Use the printed product reference when making an enquiry.'
+                ? 'This is Aquahevan Enterprise’s existing Waterweg catalogue. It includes faucet ranges, health faucets, hand showers, overhead showers and fitting accessories. Use the printed product reference when making an enquiry.'
                 : 'The Masterpiece PDF covers bathroom accessories, mortise door handles, cabinet and other handles, knobs and related hardware. Use its design numbers and finish references to identify your shortlist.'}</p>
               <p className="showroom-kicker catalogue-file-details"><span>{format}</span><span>{size}</span></p>
               <a
@@ -53,7 +53,7 @@ export default function Catalogue() {
       <section className="showroom-wrap showroom-buyer-guide" aria-labelledby="catalogue-help">
         <div>
           <h2 id="catalogue-help">Choose a catalogue for your enquiry.</h2>
-          <p>Use the bathroom-fittings PDF for taps, showers and related fittings, or the Masterpiece PDF for hardware and bathroom accessories. The downloadable ranges extend beyond the models displayed on this website.</p>
+          <p>Browse the ORESA range in Products. Use the original Waterweg PDF for taps, showers and related fittings, or the Masterpiece PDF for hardware and bathroom accessories. The downloadable ranges extend beyond the models displayed on this website.</p>
           <a className="showroom-link" href="/products">Browse the website product collections</a>
         </div>
         <div>
