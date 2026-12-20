@@ -32,14 +32,14 @@ export default function CinematicHero({ onQuote }) {
                 srcSet={`${editorial}hero-round-shower-480.webp 480w, ${editorial}hero-round-shower-768.webp 768w, ${editorial}hero-round-shower-1080.webp 1080w`}
                 sizes="(max-width: 899px) and (orientation: portrait) min(80vw, 43svh, 500px), min(40vw, 61svh, 540px)"
                 width="768" height="879"
-                alt="Round dark grey three-function shower head with a chrome rim and selector switch"
+                alt="ORESA round dark grey three-function shower head with a chrome rim and selector switch"
                 fetchPriority="high"
                 decoding="async"
               />
             </div>
           </div>
           <div className="cinematic-bottom">
-            <p>Aquahevan Enterprise</p>
+            <p>ORESA</p>
             <a className="cinematic-skip" href="#collections" data-cinematic-cta>
               <span className="cinematic-scroll-label">Scroll<span className="visually-hidden"> to collections</span></span>
               <span className="cinematic-static-label">Explore collections</span>
@@ -49,7 +49,7 @@ export default function CinematicHero({ onQuote }) {
           <div className="cinematic-progress" aria-hidden="true"><span /></div>
         </div>
         <div className="cinematic-details">
-          <p>Aquahevan Enterprise manufactures and supplies bathroom fittings from Jamnagar, India. Explore our bath and plumbing range alongside Masterpiece architectural hardware.</p>
+          <p>Aquahevan Enterprise manufactures and supplies bathroom fittings from Jamnagar, India. Explore ORESA bathroom fittings alongside Masterpiece architectural hardware.</p>
           <button className="editorial-text-link" type="button" onClick={onQuote}>Request a Quote <ArrowUpRight size={16} aria-hidden="true" /></button>
         </div>
         <BrandHighlights />

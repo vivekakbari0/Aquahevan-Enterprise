@@ -41,7 +41,7 @@ export const companyInfo = {
 export const strengths = [
   { id: "factory-direct", title: "Jamnagar Manufacturing", desc: "Contact our team in Dared for product information and manufacturing inquiries.", icon: "Factory" },
   { id: "brass-hardware", title: "Masterpiece Brass Hardware", desc: "Browse the brass door hardware collection and ask about options for your project.", icon: "ShieldCheck" },
-  { id: "bathroom", title: "Bathroom Fittings", desc: "Explore overhead showers, hand showers and health faucets in the Aquahevan catalog.", icon: "Layers" },
+  { id: "bathroom", title: "Bathroom Fittings", desc: "Explore overhead showers, hand showers and health faucets in the ORESA range.", icon: "Layers" },
   { id: "plumbing", title: "Plumbing Accessories", desc: "Ask our team about plumbing accessories, faucets and body jets.", icon: "Sparkles" },
   { id: "product-help", title: "Product Inquiries", desc: "Check finishes, dimensions and availability before ordering.", icon: "BadgeCheck" },
   { id: "trade", title: "Wholesale Inquiries", desc: "Use our inquiry form to share catalog or bulk order requirements.", icon: "TrendingUp" },

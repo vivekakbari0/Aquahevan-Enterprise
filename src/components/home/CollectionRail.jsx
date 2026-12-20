@@ -5,9 +5,9 @@ import { pages } from '../../data/pages';
 
 const editorial = '/assets/editorial/';
 const collections = [
-  { title: 'Overhead showers', brand: 'Aquahevan', path: pages.overheadShowers.path, image: editorial + 'aqualux-overhead-shower-640.webp' },
-  { title: 'Hand showers', brand: 'Aquahevan', path: pages.handShowers.path, image: editorial + 'aquahevan-hand-shower-640.webp' },
-  { title: 'Health faucets', brand: 'Aquahevan', path: pages.healthFaucets.path, image: editorial + 'aquahevan-health-faucet-640.webp' },
+  { title: 'Overhead showers', brand: 'ORESA', path: pages.overheadShowers.path, image: editorial + 'aqualux-overhead-shower-640.webp' },
+  { title: 'Hand showers', brand: 'ORESA', path: pages.handShowers.path, image: editorial + 'aquahevan-hand-shower-640.webp' },
+  { title: 'Health faucets', brand: 'ORESA', path: pages.healthFaucets.path, image: editorial + 'aquahevan-health-faucet-640.webp' },
   { title: 'Brass door hardware', brand: 'Masterpiece', path: pages.doorHandles.path, image: '/images/masterpiece/mortise-door-handle-9015.webp' },
 ];
 
@@ -62,7 +62,7 @@ export default function CollectionRail() {
             <p className="editorial-kicker">Product collections</p>
             <h2 id="collections-title" data-motion-heading>Fittings for the <em>built environment.</em></h2>
           </div>
-          <p className="editorial-section-copy" data-motion-reveal>Explore bathroom fittings by Aquahevan and architectural hardware by Masterpiece.</p>
+          <p className="editorial-section-copy" data-motion-reveal>Explore bathroom fittings by ORESA and architectural hardware by Masterpiece.</p>
         </div>
 
         <ul className="editorial-rail" id="collection-rail" ref={track} tabIndex={0} aria-label="Product collection rail" onKeyDown={handleTrackKey} data-native-scroll>

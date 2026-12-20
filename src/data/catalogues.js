@@ -8,7 +8,7 @@ export const catalogues = [
     name: 'Waterweg',
     downloadLabel: 'Waterweg Bathroom Fittings Catalogue',
     subtitle: 'Premium Bathroom Fittings & Plumbing Solutions',
-    logo: '/assets/brand/aquahevan-logo-240.webp',
+    logo: '/assets/brand/oresa-logo.webp',
     cover: {
       src: '/images/catalogues/aquahevan-bathroom-fittings-catalogue-cover.webp',
       alt: 'Original Waterweg faucet catalogue cover with a chrome basin tap',

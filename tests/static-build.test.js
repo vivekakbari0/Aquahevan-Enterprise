@@ -89,7 +89,7 @@ test('publishes the catalogue page with original covers and direct Drive downloa
   assert.match(html, /href="\/catalogue"[^>]*aria-current="page"/);
   assert.doesNotMatch(html, /aria-label="Breadcrumb"|Open in Google Drive/);
 
-  assert.match(html, /Waterweg is a brand of Aquahevan Enterprise/);
+  assert.match(html, /Aquahevan Enterprise’s existing Waterweg catalogue/);
   assert.equal((html.match(/>Waterweg Bathroom Fittings Catalogue/g) || []).length, 2);
 
   for (const { cover, downloadUrl, size } of catalogues) {
@@ -100,16 +100,17 @@ test('publishes the catalogue page with original covers and direct Drive downloa
   }
 });
 
-test('publishes both homepage brand marks outside reveal targets and without lazy loading', async () => {
+test('publishes the homepage brand marks outside reveal targets and defers the ORESA logo', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   const marks = [...html.matchAll(/<article class="editorial-brand-row" data-motion-group="true">(<img[^>]*>)/g)]
     .map(([, tag]) => tag);
-  const logos = ['/assets/brand/aquahevan-logo-240.webp', masterpieceLogo];
+  const logos = ['/assets/brand/oresa-logo.webp', masterpieceLogo];
   assert.equal(marks.length, logos.length);
   for (const [index, path] of logos.entries()) {
     assert.ok(marks[index].includes('class="editorial-brand-mark"'));
     assert.ok(marks[index].includes(`src="${path}"`));
-    assert.doesNotMatch(marks[index], /loading="lazy"|data-motion-/);
+    assert.doesNotMatch(marks[index], /data-motion-/);
+    if (index === 0) assert.match(marks[index], /loading="lazy"/);
     assert.deepEqual(await readFile(`dist${path}`), await readFile(`public${path}`));
   }
 });
@@ -150,7 +151,7 @@ test('prerenders Masterpiece catalogue items only in the existing product archit
   const files = await readdir('dist', { recursive: true });
 
   assert.equal(productsData.length, 49);
-  assert.equal(productsData.filter(({ brandId }) => brandId === 'aquahevan').length, 22);
+  assert.equal(productsData.filter(({ brandId }) => brandId === 'oresa').length, 22);
   assert.equal(productsData.filter(({ category }) => category === 'Overhead Shower').length, 9);
   assert.equal(masterpieceProducts.length, 26);
   assert.equal(new Set(productsData.map(({ id }) => id)).size, productsData.length);
@@ -217,7 +218,7 @@ test('prerenders distinct buyer guidance after product browsing and preserves ca
     assert.ok(html.includes('href="/contact"'), page.path);
   }
   const catalogue = await readFile('dist/catalogue.html', 'utf8');
-  assert.match(catalogue, /Waterweg is a brand of Aquahevan Enterprise/);
+  assert.match(catalogue, /Aquahevan Enterprise’s existing Waterweg catalogue/);
   assert.match(catalogue, /printed page, product name or design number/);
   const manufacturing = await readFile('dist/manufacturing.html', 'utf8');
   assert.match(manufacturing, /manufacturing source/);

@@ -6,7 +6,8 @@ import { catalogues } from '../src/data/catalogues.js';
 const homepage = companyInfo.website + '/';
 const businessId = homepage + '#business';
 const websiteId = homepage + '#website';
-const brandNames = { aquahevan: 'Aquahevan', masterpiece: 'Masterpiece' };
+const oresaId = homepage + '#brand-oresa';
+const brandNames = { oresa: 'ORESA', masterpiece: 'Masterpiece' };
 const pageTypes = {
   '/': 'WebPage',
   '/products': 'CollectionPage',
@@ -20,13 +21,14 @@ const pageTypes = {
   '/products/brass-door-handles': 'CollectionPage',
 };
 const mentionedBrands = {
-  '/': ['aquahevan', 'masterpiece'],
-  '/products': ['aquahevan', 'masterpiece'],
-  '/about': ['aquahevan', 'masterpiece'],
-  '/manufacturing': ['aquahevan', 'masterpiece'],
-  '/products/overhead-showers': ['aquahevan'],
-  '/products/hand-showers': ['aquahevan'],
-  '/products/health-faucets': ['aquahevan'],
+  '/': ['oresa', 'masterpiece'],
+  '/products': ['oresa', 'masterpiece'],
+  '/about': ['oresa', 'masterpiece'],
+  '/contact': ['oresa', 'masterpiece'],
+  '/manufacturing': ['oresa', 'masterpiece'],
+  '/products/overhead-showers': ['oresa'],
+  '/products/hand-showers': ['oresa'],
+  '/products/health-faucets': ['oresa'],
   '/products/brass-door-handles': ['masterpiece'],
 };
 
@@ -37,6 +39,7 @@ export function createPageSchema(page) {
     '@id': businessId,
     name: companyInfo.name,
     url: homepage,
+    brand: { '@id': oresaId },
     image: new URL('/assets/brand/aquahevan-logo.png', homepage).href,
     logo: new URL('/assets/brand/aquahevan-logo.png', homepage).href,
     telephone: companyInfo.phone,
@@ -70,12 +73,14 @@ export function createPageSchema(page) {
     isPartOf: { '@id': websiteId },
     about: { '@id': businessId },
   };
-  const brands = (mentionedBrands[page.path] || []).map((brand) => ({
+  const mentioned = mentionedBrands[page.path] || [];
+  const brands = [...new Set(['oresa', ...mentioned])].map((brand) => ({
     '@type': 'Brand',
     '@id': homepage + '#brand-' + brand,
     name: brandNames[brand],
+    ...(brand === 'oresa' && { logo: new URL('/assets/brand/oresa-logo.webp', homepage).href }),
   }));
-  if (brands.length) webpage.mentions = brands.map((brand) => ({ '@id': brand['@id'] }));
+  if (mentioned.length) webpage.mentions = mentioned.map((brand) => ({ '@id': homepage + '#brand-' + brand }));
   const graph = [business, website, webpage, ...brands];
 
   if (page.path === pages.products.path || page.category) {
@@ -101,15 +106,15 @@ export function createPageSchema(page) {
       masterpiece: 'Masterpiece Rare & Unique catalogue',
     };
     const waterweg = { '@type': 'Brand', '@id': homepage + '#brand-waterweg', name: 'Waterweg' };
-    business.brand = { '@id': waterweg['@id'] };
-    webpage.mentions = [business.brand];
+    const waterwegRef = { '@id': waterweg['@id'] };
+    webpage.mentions = [waterwegRef, { '@id': oresaId }];
     graph.push(waterweg);
     const documentIds = { aquahevan: 'bathroom-fittings-document', masterpiece: 'masterpiece-document' };
     const documents = catalogues.map((catalogue) => ({
       '@type': 'DigitalDocument',
       '@id': url + '#' + documentIds[catalogue.id],
       name: catalogue.downloadLabel || names[catalogue.id],
-      ...(catalogue.id === 'aquahevan' && { about: business.brand }),
+      ...(catalogue.id === 'aquahevan' && { about: waterwegRef }),
       url: catalogue.downloadUrl,
       encodingFormat: 'application/pdf',
     }));

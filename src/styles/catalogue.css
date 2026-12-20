@@ -79,10 +79,6 @@
   object-fit: contain;
 }
 
-.catalogue-brand-mark-aquahevan img {
-  transform: scale(1.75);
-}
-
 .catalogue-file-details {
   display: flex;
   align-items: center;

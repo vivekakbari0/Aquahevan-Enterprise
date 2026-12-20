@@ -48,9 +48,9 @@ export default function About({ onInquire, manufacturing = false }) {
           </div>
           <figure className="corporate-photo corporate-hero-photo">
             <img src={manufacturing ? '/assets/editorial/aquavortex-isolated-768.webp' : '/assets/editorial/aquaround-isolated-720.webp'}
-              alt={manufacturing ? 'AquaVortex square overhead shower in chrome finish' : 'AquaRound overhead shower with concentric spray outlets'}
+              alt={manufacturing ? 'ORESA Vortex square overhead shower in chrome finish' : 'ORESA Round overhead shower with concentric spray outlets'}
               width="768" height="768" fetchPriority="high" />
-            <figcaption>{manufacturing ? 'AquaVortex' : 'AquaRound'} · Aquahevan overhead shower</figcaption>
+            <figcaption>{manufacturing ? 'Vortex' : 'Round'} · ORESA overhead shower</figcaption>
           </figure>
         </header>
       </div>
@@ -64,10 +64,10 @@ export default function About({ onInquire, manufacturing = false }) {
           </header>
           <div className="corporate-lines">
             <section>
-              <img className="corporate-mark" src="/assets/brand/aquahevan-logo-240.webp" alt="Aquahevan" width="96" height="48" loading="lazy" />
+              <img className="corporate-mark" src="/assets/brand/oresa-logo.webp" alt="ORESA" width="96" height="48" loading="lazy" />
               <h3>In-house manufacturing</h3>
-              <p>Aquahevan manufactures bathroom fittings in Jamnagar. Its catalogue includes overhead showers, hand showers, health faucets and plumbing accessories. Ask us about the manufacturing source and details for individual models.</p>
-              <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <p>Aquahevan Enterprise manufactures bathroom fittings in Jamnagar. Its ORESA range includes overhead showers, hand showers, health faucets and plumbing accessories. Ask us about the manufacturing source and details for individual models.</p>
+              <a className="corporate-link" href={pages.products.path}>Browse ORESA products <ArrowUpRight size={15} aria-hidden="true" /></a>
             </section>
             <section>
               <img className="corporate-mark" src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="96px" alt="Masterpiece" width="96" height="48" loading="lazy" />
@@ -84,10 +84,10 @@ export default function About({ onInquire, manufacturing = false }) {
             <p>We welcome domestic and international enquiries from wholesalers, distributors, dealers, retailers, architects, interior designers and project buyers.</p>
           </header>
           <div className="corporate-profile-copy">
-            <p>Our bathroom fittings range includes overhead showers, hand showers, health faucets and plumbing accessories. Waterweg is our own brand.</p>
+            <p>ORESA is the official bathroom fittings brand of Aquahevan Enterprise. The range includes overhead showers, hand showers, health faucets and plumbing accessories. Our existing Waterweg catalogue remains available.</p>
             <p>We separately supply Masterpiece architectural hardware, brass door fittings and bathroom accessories. Ask our team to confirm the manufacturing source and specifications for individual models.</p>
             <div className="corporate-actions">
-              <a className="corporate-link" href={pages.products.path}>Browse Aquahevan products <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="corporate-link" href={pages.products.path}>Browse ORESA products <ArrowUpRight size={15} aria-hidden="true" /></a>
               <a className="corporate-link" href={masterpieceProductsHref}>Browse Masterpiece products <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -96,8 +96,8 @@ export default function About({ onInquire, manufacturing = false }) {
 
       {manufacturing && <section className="corporate-shell corporate-section corporate-quality">
         <figure className="corporate-photo corporate-detail-photo">
-          <img src="/assets/editorial/aquaround-isolated-720.webp" alt="Close view of the AquaRound shower face and spray outlets" width="720" height="720" loading="lazy" />
-          <figcaption>AquaRound · Shower face and spray outlet detail</figcaption>
+          <img src="/assets/editorial/aquaround-isolated-720.webp" alt="Close view of the Round shower face and spray outlets" width="720" height="720" loading="lazy" />
+          <figcaption>Round · Shower face and spray outlet detail</figcaption>
         </figure>
         <div>
           <p className="corporate-kicker">Quality and craftsmanship</p>
