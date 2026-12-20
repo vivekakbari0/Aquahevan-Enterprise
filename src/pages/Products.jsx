@@ -20,7 +20,7 @@ const brands = [['ALL', 'All brands'], ['oresa', 'ORESA'], ['masterpiece', 'Mast
 const searchableProducts = productsData.map((product) => ({
   product,
   keywords: [
-    product.name, product.catalogueName, product.brand, product.category, product.collection,
+    product.name, product.searchAlias, product.catalogueName, product.brand, product.category, product.collection,
     product.sku, product.description, product.material, product.nozzleMaterial, product.shape,
     product.finishes, product.size,
   ].flat().join(' ').toLowerCase(),

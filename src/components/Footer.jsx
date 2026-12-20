@@ -47,7 +47,7 @@ export default function Footer() {
         <div className="editorial-footer-grid">
           <div className="editorial-footer-brand">
             <a href={pages.home.path} className="editorial-footer-logo" aria-label="Aquahevan Enterprise home">
-              <img src="/assets/brand/aquahevan-logo-240.webp" width="240" height="240" alt="" loading="lazy" decoding="async" />
+              <img src="/assets/brand/oresa-logo.webp" width="3000" height="2456" alt="ORESA" loading="lazy" decoding="async" fetchPriority="low" />
             </a>
             <a className="buyer-footer-masterpiece" href={masterpieceProductsHref}><img src={masterpieceLogo} srcSet={masterpieceLogoSrcSet} sizes="91px" width="385" height="161" alt="Masterpiece collections" loading="lazy" decoding="async" /></a>
             <p>Aquahevan Enterprise</p>

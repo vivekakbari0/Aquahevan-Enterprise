@@ -28,7 +28,7 @@ export default function Catalogue() {
                   <p>{subtitle}</p>
                 </div>
                 <div className={`catalogue-brand-mark catalogue-brand-mark-${id}`}>
-                  <img src={logo} srcSet={id === 'masterpiece' ? masterpieceLogoSrcSet : undefined} sizes={id === 'masterpiece' ? '96px' : undefined} alt="" width="96" height="40" decoding="async" />
+                  <img src={logo} srcSet={id === 'masterpiece' ? masterpieceLogoSrcSet : undefined} sizes={id === 'masterpiece' ? '96px' : undefined} alt={id === 'aquahevan' ? 'ORESA, the current bathroom fittings brand of Aquahevan Enterprise' : ''} width="96" height="40" loading={id === 'aquahevan' ? 'lazy' : undefined} decoding="async" />
                 </div>
               </div>
 

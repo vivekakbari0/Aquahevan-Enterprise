@@ -48,9 +48,9 @@ export default function About({ onInquire, manufacturing = false }) {
           </div>
           <figure className="corporate-photo corporate-hero-photo">
             <img src={manufacturing ? '/assets/editorial/aquavortex-isolated-768.webp' : '/assets/editorial/aquaround-isolated-720.webp'}
-              alt={manufacturing ? 'ORESA AquaVortex square overhead shower in chrome finish' : 'ORESA AquaRound overhead shower with concentric spray outlets'}
+              alt={manufacturing ? 'ORESA Vortex square overhead shower in chrome finish' : 'ORESA Round overhead shower with concentric spray outlets'}
               width="768" height="768" fetchPriority="high" />
-            <figcaption>{manufacturing ? 'AquaVortex' : 'AquaRound'} · ORESA overhead shower</figcaption>
+            <figcaption>{manufacturing ? 'Vortex' : 'Round'} · ORESA overhead shower</figcaption>
           </figure>
         </header>
       </div>
@@ -96,8 +96,8 @@ export default function About({ onInquire, manufacturing = false }) {
 
       {manufacturing && <section className="corporate-shell corporate-section corporate-quality">
         <figure className="corporate-photo corporate-detail-photo">
-          <img src="/assets/editorial/aquaround-isolated-720.webp" alt="Close view of the AquaRound shower face and spray outlets" width="720" height="720" loading="lazy" />
-          <figcaption>AquaRound · Shower face and spray outlet detail</figcaption>
+          <img src="/assets/editorial/aquaround-isolated-720.webp" alt="Close view of the Round shower face and spray outlets" width="720" height="720" loading="lazy" />
+          <figcaption>Round · Shower face and spray outlet detail</figcaption>
         </figure>
         <div>
           <p className="corporate-kicker">Quality and craftsmanship</p>
