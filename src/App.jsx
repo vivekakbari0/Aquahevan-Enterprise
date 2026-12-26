@@ -55,7 +55,7 @@ export default function App({ page, Page, ProductDetails = ProductModal }) {
         {brandProfile && <MasterpieceProfile opener={brandProfile} onClose={() => setBrandProfile(null)} />}
         {quickView && (
           <ProductDetails
-            responsivePreview={ProductDetails !== ProductModal}
+            responsivePreview={activePage === 'home' || ProductDetails !== ProductModal}
             product={quickView.product}
             opener={quickView.opener}
             onClose={() => setQuickView(null)}
