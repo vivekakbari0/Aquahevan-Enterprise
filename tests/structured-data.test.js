@@ -43,10 +43,10 @@ test('all ten prerendered schemas share business identity and production entity 
     assert.equal(business.telephone, companyInfo.phone);
     assert.equal(business.email, companyInfo.email);
     assert.deepEqual(business.address, { '@type': 'PostalAddress', '@id': homepage + '#address', ...companyInfo.address });
-    const { brand, ...businessIdentity } = business;
-    if (page.path !== pages.catalogue.path) assert.equal(brand, undefined);
-    if (baselineBusiness) assert.deepEqual(businessIdentity, baselineBusiness);
-    baselineBusiness = businessIdentity;
+    assert.deepEqual(business.brand, { '@id': homepage + '#brand-oresa' });
+    assert.equal(schema['@graph'].find((node) => node['@id'] === business.brand['@id']).name, 'ORESA');
+    if (baselineBusiness) assert.deepEqual(business, baselineBusiness);
+    baselineBusiness = business;
     const webpage = schema['@graph'].find((node) => node['@id'] === companyInfo.website + page.path + '#webpage');
     assert.equal(webpage.url, companyInfo.website + page.path);
     assert.equal(webpage.isPartOf['@id'], homepage + '#website');
@@ -86,10 +86,8 @@ test('catalogue documents reference original PDFs and identify the Waterweg bran
     for (const key of ['brand', 'author', 'publisher', 'manufacturer', 'copyrightHolder']) assert.equal(document[key], undefined);
   });
   const waterweg = schema['@graph'].find((node) => node['@type'] === 'Brand' && node.name === 'Waterweg');
-  const business = schema['@graph'].find((node) => node['@type'] === 'Store');
   assert.equal(documents[0].name, 'Waterweg Bathroom Fittings Catalogue');
-  assert.deepEqual(business.brand, { '@id': waterweg['@id'] });
-  assert.deepEqual(documents[0].about, business.brand);
+  assert.deepEqual(documents[0].about, { '@id': waterweg['@id'] });
   assert.equal(documents[1].about, undefined);
 });
 

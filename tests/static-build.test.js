@@ -119,7 +119,7 @@ test('prerenders both homepage shower photographs and preserves the three cinema
   const html = await readFile('dist/index.html', 'utf8');
   const hero = html.match(/<section class="cinematic-hero"[^>]*>(.*?)<\/section>/)?.[1];
   assert.ok(hero);
-  assert.match(hero, /<h1 id="home-heading"[^>]*>Precision engineered\. Designed to inspire\.<\/h1>/);
+  assert.match(hero, /<h1 id="home-heading"[^>]*>ORESA — Water, perfected\.<\/h1>/);
   assert.deepEqual([...hero.matchAll(/data-chapter="(\d+)"/g)].map(([, chapter]) => chapter), ['01', '02', '03']);
   assert.match(hero, /Every detail\.<br\s*\/?\s*>Considered\./);
   assert.match(hero, /Crafted for<br\s*\/?\s*>modern spaces\./);
@@ -128,6 +128,9 @@ test('prerenders both homepage shower photographs and preserves the three cinema
   assert.equal([...hero.matchAll(/<img\b[^>]*>/g)].length, 1);
   assert.match(hero, /src="\/assets\/editorial\/hero-round-shower-768\.webp"/);
   assert.match(hero, /href="#collections" data-cinematic-cta="true"/);
+  assert.match(hero, /Crafted in Jamnagar\./);
+  assert.match(hero, /href="\/products">Explore Products/);
+  assert.match(hero, /WhatsApp Enquiry/);
   assert.match(hero, /fetchPriority="high"/i);
   assert.match(html, /src="\/assets\/editorial\/showcase-square-shower-720\.webp"[^>]*loading="lazy"/);
 });

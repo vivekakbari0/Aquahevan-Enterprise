@@ -1,0 +1,99 @@
+@import './showroom.css';
+
+.cinematic-brand-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1.8vw, 1rem);
+  font-size: clamp(.7rem, 1.5vw, .93rem);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cinematic-brand-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 44px;
+  padding-inline: clamp(.35rem, 1.3vw, .85rem);
+  white-space: nowrap;
+}
+
+.cinematic-brand-actions .cinematic-action-primary {
+  background: var(--editorial-champagne);
+  color: var(--editorial-obsidian);
+  font-weight: 600;
+}
+
+.cinematic-brand-actions a:not(.cinematic-action-primary):hover { color: var(--editorial-champagne); }
+.cinematic-brand-actions svg { width: 1em; }
+
+.oresa-section { padding-block: clamp(3.4rem, 8vw, 7rem); }
+.oresa-section h2 { max-width: 20ch; }
+.oresa-intro { max-width: 47ch; margin-block: 1rem 1.5rem; }
+.oresa-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: clamp(1.3rem, 4vw, 3rem); }
+.oresa-featured, .oresa-supply { background: #15181a; color: var(--editorial-ivory); }
+.oresa-materials, .oresa-social, .oresa-questions { background: var(--editorial-ivory); color: var(--editorial-obsidian); }
+.oresa-featured-grid { --showroom-gold: var(--editorial-champagne); --showroom-line: var(--editorial-line); --showroom-paper: var(--editorial-ivory); }
+.oresa-featured-grid .showroom-card .showroom-kicker { min-height: auto; }
+.oresa-featured-grid .showroom-card .showroom-link { color: var(--editorial-ivory); }
+
+.oresa-material-grid, .oresa-supply-grid, .oresa-social-grid, .oresa-questions-grid {
+  display: grid;
+  gap: clamp(1.35rem, 5vw, 4rem);
+}
+
+.oresa-material-grid { margin-top: clamp(1.5rem, 4vw, 3.2rem); }
+.oresa-material-grid article, .oresa-social-grid > div {
+  border-top: 1px solid var(--editorial-ink-line);
+  padding-top: 1rem;
+}
+.oresa-material-grid h3 { margin-bottom: .6rem; font-size: clamp(1.7rem, 3vw, 2.6rem); }
+.oresa-material-grid p, .oresa-social-grid p { max-width: 43ch; }
+.oresa-social-grid p { margin-block: .8rem; }
+
+.oresa-origin-actions { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.oresa-demo { margin: 0; width: min(100%, 29rem); justify-self: center; }
+.oresa-demo-media { aspect-ratio: 4 / 5; background: #15181a; overflow: hidden; }
+.oresa-demo-media :is(button, img, video) { display: block; width: 100%; height: 100%; }
+.oresa-demo-media button { position: relative; padding: 0; color: var(--editorial-ivory); }
+.oresa-demo-media button:focus-visible { outline-offset: -4px; }
+.oresa-demo-media img { object-fit: cover; }
+.oresa-demo-media video { object-fit: contain; }
+.oresa-demo-media button span {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  bottom: .75rem;
+  left: .75rem;
+  padding: .75rem;
+  background: var(--editorial-obsidian);
+  font-size: .85rem;
+}
+.oresa-demo figcaption { margin-top: .65rem; font-size: .8rem; }
+
+.oresa-supply-grid { align-items: center; }
+.oresa-map { width: min(100%, 25rem); margin: 0; justify-self: center; }
+.oresa-map img { width: 100%; height: auto; display: block; }
+.oresa-map figcaption { display: grid; gap: .65rem; padding-top: .5rem; font-size: .8rem; }
+.oresa-map figcaption a { text-decoration: underline; text-underline-offset: .2em; }
+.oresa-map-legend { display: flex; flex-wrap: wrap; gap: 1rem; }
+.oresa-map-legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.oresa-map-legend span::before { content: ''; width: .68rem; height: .68rem; background: var(--editorial-champagne); }
+.oresa-map-legend span + span::before { border: 1px solid var(--editorial-champagne); background: transparent; border-radius: 50%; }
+
+.oresa-questions details { border-top: 1px solid var(--editorial-ink-line); }
+.oresa-questions details:last-child { border-bottom: 1px solid var(--editorial-ink-line); }
+.oresa-questions summary { cursor: pointer; padding-block: .9rem; font-weight: 500; }
+.oresa-questions details p { max-width: 55ch; padding-bottom: 1rem; }
+.editorial-trade.oresa-dealer { background: #1d2022; }
+
+@media (min-width: 700px) {
+  .oresa-material-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oresa-supply-grid, .oresa-social-grid, .oresa-questions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 699px) {
+  .cinematic-static-label { max-width: 10ch; }
+  .oresa-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

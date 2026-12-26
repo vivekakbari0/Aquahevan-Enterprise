@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { pages } from '../../data/pages';
+import { whatsappLink } from '../../data/companyData';
 import BrandHighlights from './BrandHighlights';
 
+const heroWhatsApp = whatsappLink('Hello Aquahevan Enterprise, I would like to enquire about ORESA bathroom fittings.');
 const editorial = '/assets/editorial/';
 const chapters = [
-  { number: '01', name: 'Precision', lines: ['Precision', 'engineered.'], subtitle: 'Designed to inspire.' },
+  { number: '01', name: 'ORESA', lines: ['Water,', 'perfected.'], subtitle: 'Crafted in Jamnagar.' },
   { number: '02', name: 'Craftsmanship', lines: ['Every detail.', 'Considered.'], subtitle: 'Refined craftsmanship.' },
   { number: '03', name: 'Design', lines: ['Crafted for', 'modern spaces.'], subtitle: 'Explore our collections.' },
 ];
@@ -11,7 +14,7 @@ const chapters = [
 export default function CinematicHero({ onQuote }) {
   return (
     <section className="cinematic-hero" aria-labelledby="home-heading">
-      <h1 id="home-heading" className="visually-hidden">Precision engineered. Designed to inspire.</h1>
+      <h1 id="home-heading" className="visually-hidden">ORESA — Water, perfected.</h1>
       <div className="cinematic-stage">
         <div className="cinematic-frame">
           <div className="cinematic-composition">
@@ -39,7 +42,10 @@ export default function CinematicHero({ onQuote }) {
             </div>
           </div>
           <div className="cinematic-bottom">
-            <p>ORESA</p>
+            <div className="cinematic-brand-actions">
+              <a className="cinematic-action-primary" href={pages.products.path}>Explore Products <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a href={heroWhatsApp} target="_blank" rel="noopener noreferrer">WhatsApp Enquiry</a>
+            </div>
             <a className="cinematic-skip" href="#collections" data-cinematic-cta>
               <span className="cinematic-scroll-label">Scroll<span className="visually-hidden"> to collections</span></span>
               <span className="cinematic-static-label">Explore collections</span>
