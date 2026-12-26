@@ -263,7 +263,8 @@
 }
 
 .editorial-showcase {
-  background: #111719;
+  background: #141414;
+  color: var(--editorial-ivory);
   padding-block: var(--editorial-section);
 }
 
@@ -275,13 +276,14 @@
 }
 
 .editorial-showcase-figure {
-  border: 1px solid var(--editorial-line);
+  background: #1b1b1b;
+  border: 1px solid #ffffff22;
 }
 
 .editorial-showcase-image {
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 44%, #49615e, #243933 56%, #152123 87%);
+  background: radial-gradient(ellipse at 50% 43%, #3c3c3c, #282828 53%, #181818 86%);
   aspect-ratio: 1.2;
   isolation: isolate;
   overflow: hidden;

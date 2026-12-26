@@ -1,15 +1,9 @@
 import { useState } from 'react';
 import { ArrowUpRight, Play } from 'lucide-react';
-import ProductCard from '../ProductCard';
+import GoogleReviews from './GoogleReviews';
 import { companyInfo } from '../../data/companyData';
-import { pages } from '../../data/pages';
-import { productsData } from '../../data/productsData';
 
 const assets = '/assets/oresa/';
-const featuredIds = ['aq-shower-01', 'aq-hand-04', 'aq-faucet-01'];
-const featured = featuredIds.map((id) => productsData.find((product) => product.id === id));
-const reviewsUrl = 'https://maps.app.goo.gl/VWHqzsPTDEKsx9et8?g_st=ac';
-
 const materials = [
   ['Solid Virgin Brass', 'For buyers specifying solid brass fittings, ask which ORESA models and components use solid virgin brass.'],
   ['ABS', 'An option for lightweight components. Confirm which parts are made of ABS on the model you select.'],
@@ -22,22 +16,6 @@ const questions = [
   ['Where do you supply?', 'We supply across India, primarily in Gujarat. Share your delivery location when you enquire.'],
   ['How do I enquire about becoming a dealer?', 'Choose Become a Dealer and tell us about your business, location and the collections you’re interested in. You can also start the conversation on WhatsApp.'],
 ];
-
-export function FeaturedProducts({ onQuickView, onInquire }) {
-  return (
-    <section className="oresa-section oresa-featured" aria-labelledby="oresa-featured">
-      <div className="editorial-shell">
-        <div className="oresa-section-head">
-          <h2 id="oresa-featured">Featured fittings</h2>
-          <a className="editorial-text-link" href={pages.products.path}>Explore all products <ArrowUpRight size={16} aria-hidden="true" /></a>
-        </div>
-        <div className="showroom-grid oresa-featured-grid">
-          {featured.map((product) => <ProductCard key={product.id} product={product} compact onQuickView={onQuickView} onInquire={onInquire} />)}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function MaterialSection() {
   return (
@@ -105,13 +83,7 @@ export function ReviewsAndInstagram() {
   return (
     <section className="oresa-section oresa-social" aria-labelledby="oresa-reviews">
       <div className="editorial-shell oresa-social-grid">
-        <div>
-          <h2 id="oresa-reviews">Customer reviews</h2>
-          <p>Read customer feedback on the Aquahevan Enterprise Google Business Profile.</p>
-          <a className="editorial-text-link" href={reviewsUrl} target="_blank" rel="noopener noreferrer">
-            Read reviews on Google <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
+        <GoogleReviews />
         <div>
           <h2>Find us on Instagram</h2>
           <p>Follow Aquahevan Enterprise for product updates and fittings in use.</p>

@@ -1,5 +1,3 @@
-@import './showroom.css';
-
 .cinematic-brand-actions {
   display: flex;
   align-items: center;
@@ -30,12 +28,8 @@
 .oresa-section { padding-block: clamp(3.4rem, 8vw, 7rem); }
 .oresa-section h2 { max-width: 20ch; }
 .oresa-intro { max-width: 47ch; margin-block: 1rem 1.5rem; }
-.oresa-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: clamp(1.3rem, 4vw, 3rem); }
-.oresa-featured, .oresa-supply { background: #15181a; color: var(--editorial-ivory); }
+.oresa-supply { background: #15181a; color: var(--editorial-ivory); }
 .oresa-materials, .oresa-social, .oresa-questions { background: var(--editorial-ivory); color: var(--editorial-obsidian); }
-.oresa-featured-grid { --showroom-gold: var(--editorial-champagne); --showroom-line: var(--editorial-line); --showroom-paper: var(--editorial-ivory); }
-.oresa-featured-grid .showroom-card .showroom-kicker { min-height: auto; }
-.oresa-featured-grid .showroom-card .showroom-link { color: var(--editorial-ivory); }
 
 .oresa-material-grid, .oresa-supply-grid, .oresa-social-grid, .oresa-questions-grid {
   display: grid;
@@ -95,5 +89,75 @@
 
 @media (max-width: 699px) {
   .cinematic-static-label { max-width: 10ch; }
-  .oresa-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.oresa-reviews {
+  margin-block: 1.2rem .6rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+  border: 1px solid #c9b58e;
+  background: #fbf8f2;
+  color: #1f1f1f;
+}
+
+.oresa-reviews-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--editorial-ink-line);
+}
+
+.oresa-social-grid .oresa-reviews-summary p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+  font-size: .9rem;
+}
+
+.oresa-reviews-summary svg { fill: #8b6d39; color: #8b6d39; }
+.oresa-google-attribution { display: inline-flex; padding: 10px 10px 5px; }
+.oresa-google-attribution img { height: 17px; width: auto; max-width: none; }
+
+.oresa-review-slides { display: grid; touch-action: pan-y; }
+.oresa-review-slide { grid-area: 1 / 1; min-width: 0; padding-block: 1rem; }
+.oresa-review-slide[data-active="false"] { visibility: hidden; }
+.oresa-review-author { display: flex; align-items: center; gap: .65rem; }
+.oresa-review-author img { border-radius: 50%; object-fit: cover; }
+.oresa-review-author span { display: block; font-size: .8rem; }
+.oresa-review-slide blockquote {
+  margin: .75rem 0;
+  max-height: 11rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+.oresa-review-source, .oresa-review-author a, .oresa-review-policy a, .oresa-review-credits a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.oresa-review-source { font-size: .84rem; }
+.oresa-review-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .83rem; }
+.oresa-review-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--editorial-ink-line);
+}
+.oresa-review-controls button:hover { background: var(--editorial-ivory); }
+.oresa-review-credits, .oresa-review-policy { font-size: .8rem; }
+.oresa-review-policy { margin-top: .6rem; }
+.oresa-review-policy summary { cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .oresa-review-slide[data-active="true"] { animation: oresa-review-in 250ms ease-out; }
+  @keyframes oresa-review-in {
+    from { opacity: .35; transform: translateX(.35rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
 }

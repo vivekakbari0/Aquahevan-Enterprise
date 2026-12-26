@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { ArrowRight, ArrowUpRight, Eye, MessageSquare } from 'lucide-react';
 import CinematicHero from '../components/home/CinematicHero';
 import CollectionRail from '../components/home/CollectionRail';
-import { BuyerQuestions, FeaturedProducts, MaterialSection, ReviewsAndInstagram, ShowerDemonstration, SupplySection } from '../components/home/OresaHomeSections';
+import { BuyerQuestions, MaterialSection, ReviewsAndInstagram, ShowerDemonstration, SupplySection } from '../components/home/OresaHomeSections';
 import { useHomeMotion } from '../components/home/useHomeMotion';
 import { whatsappLink } from '../data/companyData';
 import { masterpieceLogoSrcSet, masterpieceLogo, masterpieceProductsHref } from '../data/masterpieceBrand';
@@ -61,7 +61,6 @@ export default function Home({ onQuickView, onInquire, onOpenMasterpiece, motion
         </div>
       </section>
 
-      <FeaturedProducts onQuickView={onQuickView} onInquire={onInquire} />
       <MaterialSection />
 
       <section className="editorial-origin" aria-labelledby="origin-heading">
